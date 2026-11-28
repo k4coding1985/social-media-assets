@@ -1,0 +1,248 @@
+{
+ "slug": "git-committed-to-main-move-to-branch",
+ "series": "GIT MISTAKES #8",
+ "next": 9,
+ "handle": "@K4CODING",
+ "title": "Committed to main? Move it to a branch",
+ "hook": "3 COMMITS ON MAIN. WRONG BRANCH.",
+ "accent": "#FFC857",
+ "watermark": "GIT",
+ "topic_card": 1.8,
+ "question": "Branch first, or commit and move later?",
+ "fact_source": "https://git-scm.com/docs/git-reset (Examples: 'Undo a commit, making it a topic branch': git branch topic/wip; git reset --hard HEAD~3; git switch topic/wip. --hard: overwrite all files with the version from <commit>) + https://git-scm.com/docs/git-branch (new branch head points to the current HEAD); outputs reproduced with git 2.47.3",
+ "voice": {
+  "ref": "/workspace/ingress/work/tts2/ref_am_michael.wav",
+  "exaggeration": 0.45,
+  "cfg_weight": 0.4,
+  "seed": 900
+ },
+ "scenes": [
+  {
+   "id": "hook",
+   "bg": "#1F3A5F",
+   "icon": "git",
+   "motion": "popin",
+   "tags": [
+    "THE BUG"
+   ],
+   "headline": "Your commits landed on main",
+   "sub": "git status: ahead of 'origin/main' by 3 commits.",
+   "voice": "Three commits just landed on main instead of your feature branch?",
+   "caption": "3 commits just landed on main instead of your feature branch?",
+   "illustration": {
+    "type": "terminal",
+    "title": "bash",
+    "lines": [
+     "$ git status",
+     "On branch main",
+     "ahead of 'origin/main'",
+     "by 3 commits."
+    ],
+    "chips": [
+     {
+      "text": "BRANCH: main",
+      "color": "red"
+     },
+     {
+      "text": "3 COMMITS",
+      "color": "cyan"
+     }
+    ]
+   }
+  },
+  {
+   "id": "why",
+   "bg": "#7A2E4D",
+   "icon": "bug",
+   "motion": "slide",
+   "tags": [
+    "WHY",
+    "GIT DOCS"
+   ],
+   "headline": "You never switched branches",
+   "code": {
+    "file": "terminal",
+    "lines": [
+     "$ git commit -m \"login 3\"",
+     "On branch main",
+     "ahead by 3 commits"
+    ],
+    "bad": [
+     1
+    ],
+    "mark_at": 1.6,
+    "stamp": {
+     "text": "WRONG BRANCH",
+     "color": "red"
+    }
+   },
+   "voice": "You forgot to switch branches. Git status says you are three commits ahead of origin main.",
+   "caption": "You forgot to switch branches. git status says you are 3 commits ahead of origin/main.",
+   "illustration": {
+    "type": "git_branch",
+    "main": "main",
+    "branch": "login?",
+    "chips": [
+     {
+      "text": "+3 ON main",
+      "color": "red"
+     }
+    ]
+   }
+  },
+  {
+   "id": "fix",
+   "bg": "#1E6F5C",
+   "icon": "check",
+   "motion": "rotate",
+   "tags": [
+    "THE FIX"
+   ],
+   "headline": "Branch, reset, switch",
+   "code": {
+    "file": "terminal",
+    "lines": [
+     "$ git branch login",
+     "$ git reset --hard HEAD~3",
+     "$ git switch login"
+    ],
+    "good": [
+     0,
+     1,
+     2
+    ],
+    "mark_at": 1.2,
+    "stamp": {
+     "text": "3 COMMITS MOVED",
+     "color": "green"
+    }
+   },
+   "voice": "Run git branch login. Then git reset hard, back three commits. Then git switch login.",
+   "caption": "Run git branch login. Then git reset --hard HEAD~3 (back 3 commits). Then git switch login.",
+   "illustration": {
+    "type": "git_branch",
+    "main": "main",
+    "branch": "login",
+    "chips": [
+     {
+      "text": "3 COMMITS ON login",
+      "color": "green"
+     }
+    ]
+   },
+   "seed": 931
+  },
+  {
+   "id": "payoff",
+   "bg": "#17408B",
+   "icon": "warning",
+   "motion": "zoom",
+   "tags": [
+    "PRO TIP"
+   ],
+   "headline": "Stash edits before --hard",
+   "code": {
+    "file": "terminal",
+    "lines": [
+     "$ git switch main",
+     "$ git status",
+     "up to date with 'origin/main'"
+    ],
+    "good": [
+     2
+    ],
+    "mark_at": 1.4
+   },
+   "voice": "Main is clean, and all three commits now live on login. Stash any unsaved edits first, hard reset discards them.",
+   "caption": "main is clean, and all 3 commits now live on login. Stash any unsaved edits first: --hard discards them.",
+   "illustration": {
+    "type": "laptop",
+    "ok": true,
+    "chips": [
+     {
+      "text": "main: CLEAN",
+      "color": "green"
+     },
+     {
+      "text": "0 COMMITS LOST",
+      "color": "accent"
+     }
+    ]
+   }
+  },
+  {
+   "id": "bait",
+   "type": "question",
+   "bg": "#4A2C6B",
+   "icon": "question",
+   "tags": [
+    "YOUR TURN"
+   ],
+   "voice": "Starting a feature, do you create the branch first, or commit and move it later? Comment your answer.",
+   "caption": "Starting a feature, do you create the branch first, or commit and move it later? Comment your answer.",
+   "yes": "BRANCH 1ST",
+   "no": "MOVE LATER"
+  },
+  {
+   "id": "follow",
+   "type": "end",
+   "bg": "#12233B",
+   "icon": "follow",
+   "voice": "Follow K four coding for part nine.",
+   "caption": "Follow K4Coding for part 9.",
+   "illustration": {
+    "type": "terminal",
+    "title": "bash",
+    "lines": [
+     "$ git status",
+     "On branch main",
+     "ahead of 'origin/main'",
+     "by 3 commits."
+    ],
+    "chips": [
+     {
+      "text": "BRANCH: main",
+      "color": "red"
+     },
+     {
+      "text": "3 COMMITS",
+      "color": "cyan"
+     }
+    ]
+   }
+  }
+ ],
+ "variants": {
+  "facebook": {
+   "title": "Fix: I committed to main by mistake",
+   "hook": "MAIN IS 3 COMMITS AHEAD. OOPS.",
+   "scenes": {
+    "hook": {
+     "voice": "You built a whole feature, then noticed every commit went straight onto main.",
+     "caption": "You built a whole feature, then noticed every commit went straight onto main.",
+     "headline": "Every commit went to main"
+    }
+   }
+  }
+ },
+ "cover_illustration": {
+  "type": "terminal",
+  "title": "bash",
+  "lines": [
+   "$ git status",
+   "On branch main",
+   "ahead of 'origin/main'",
+   "by 3 commits."
+  ],
+  "chips": [
+   {
+    "text": "BRANCH: main",
+    "color": "red"
+   },
+   {
+    "text": "3 COMMITS",
+    "color": "cyan"
+   }
+  ]
+ }
+}
