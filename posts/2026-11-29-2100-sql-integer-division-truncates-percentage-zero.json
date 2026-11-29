@@ -1,0 +1,234 @@
+{
+ "slug": "sql-integer-division-truncates-percentage-zero",
+ "series": "SQL BUGS #10",
+ "next": 11,
+ "handle": "@K4CODING",
+ "title": "Why 2/5 in SQL returns 0",
+ "hook": "2 OF 5 PAID. SQL SAYS 0%.",
+ "accent": "#FFC857",
+ "watermark": "SQL",
+ "topic_card": 1.8,
+ "question": "100.0 or CAST AS numeric?",
+ "fact_source": "https://www.postgresql.org/docs/current/functions-math.html (\"Division (for integral types, division truncates the result towards zero) ... 5 / 2 → 2\"; 5.0 / 2 → 2.5)",
+ "voice": {
+  "ref": "/workspace/ingress/work/tts2/ref_am_michael.wav",
+  "exaggeration": 0.45,
+  "cfg_weight": 0.4,
+  "seed": 1010
+ },
+ "scenes": [
+  {
+   "id": "hook",
+   "bg": "#1F3A5F",
+   "icon": "code",
+   "motion": "popin",
+   "tags": [
+    "THE BUG"
+   ],
+   "headline": "Paid rate shows 0%",
+   "sub": "2 of 5 users paid.",
+   "voice": "Two of five users paid, but your query says the paid rate is zero percent?",
+   "caption": "2 of 5 users paid, but your query says the paid rate is 0%?",
+   "illustration": {
+    "type": "terminal",
+    "title": "psql",
+    "lines": [
+     "=# SELECT paid / users * 100",
+     "   FROM stats;",
+     " ?column?",
+     "        0"
+    ],
+    "chips": [
+     {
+      "text": "EXPECTED 40%",
+      "color": "cyan"
+     },
+     {
+      "text": "GOT 0%",
+      "color": "red"
+     }
+    ]
+   }
+  },
+  {
+   "id": "why",
+   "bg": "#7A2E4D",
+   "icon": "bug",
+   "motion": "slide",
+   "tags": [
+    "WHY",
+    "POSTGRES DOCS"
+   ],
+   "headline": "int / int drops the decimal",
+   "code": {
+    "file": "rate.sql",
+    "lines": [
+     "SELECT paid / users * 100",
+     "FROM stats;",
+     "-- 2 / 5 = 0, then 0 * 100 = 0"
+    ],
+    "bad": [
+     0
+    ],
+    "mark_at": 1.6,
+    "stamp": {
+     "text": "2 / 5 = 0",
+     "color": "red"
+    }
+   },
+   "voice": "Both columns are integers, so division truncates. Two divided by five becomes zero, and zero times one hundred is still zero.",
+   "caption": "Both columns are integers, so division truncates. 2 / 5 becomes 0, and 0 × 100 is still 0.",
+   "illustration": {
+    "type": "database",
+    "chips": [
+     {
+      "text": "INTEGER MATH",
+      "color": "red"
+     }
+    ]
+   }
+  },
+  {
+   "id": "fix",
+   "bg": "#1E6F5C",
+   "icon": "check",
+   "motion": "rotate",
+   "tags": [
+    "THE FIX"
+   ],
+   "headline": "Multiply by 100.0 first",
+   "code": {
+    "file": "rate.sql",
+    "lines": [
+     "SELECT paid * 100.0 / users",
+     "FROM stats;"
+    ],
+    "good": [
+     0
+    ],
+    "mark_at": 1.2,
+    "stamp": {
+     "text": "DECIMAL MATH",
+     "color": "green"
+    }
+   },
+   "voice": "Multiply by one hundred point zero first. The decimal makes it numeric math, so nothing gets cut off.",
+   "caption": "Multiply by 100.0 first. The decimal makes it numeric math, so nothing gets cut off.",
+   "illustration": {
+    "type": "laptop",
+    "ok": true,
+    "chips": [
+     {
+      "text": "NUMERIC",
+      "color": "green"
+     }
+    ]
+   }
+  },
+  {
+   "id": "payoff",
+   "bg": "#17408B",
+   "icon": "code",
+   "motion": "zoom",
+   "tags": [
+    "PAYOFF"
+   ],
+   "headline": "0% becomes 40%",
+   "code": {
+    "file": "rate.sql",
+    "lines": [
+     "paid / users * 100     -- 0",
+     "paid * 100.0 / users   -- 40.0"
+    ],
+    "bad": [
+     0
+    ],
+    "good": [
+     1
+    ],
+    "mark_at": 1.4
+   },
+   "voice": "Now you get the real answer. Zero percent becomes forty percent.",
+   "caption": "Now you get the real answer. 0% becomes 40%.",
+   "illustration": {
+    "type": "table",
+    "columns": [
+     "query",
+     "result"
+    ],
+    "rows": [
+     [
+      "paid / users * 100",
+      "0"
+     ],
+     [
+      "paid * 100.0 / users",
+      "40.0"
+     ]
+    ],
+    "chips": [
+     {
+      "text": "0% → 40%",
+      "color": "green"
+     }
+    ]
+   },
+   "seed": 2027
+  },
+  {
+   "id": "bait",
+   "type": "question",
+   "bg": "#4A2C6B",
+   "icon": "question",
+   "tags": [
+    "YOUR TURN"
+   ],
+   "voice": "Which do you use: one hundred point zero, or cast as numeric? Comment your answer.",
+   "caption": "Which do you use: 100.0, or CAST AS numeric? Comment your answer.",
+   "yes": "100.0",
+   "no": "CAST NUMERIC",
+   "seed": 3031
+  },
+  {
+   "id": "follow",
+   "type": "end",
+   "bg": "#12233B",
+   "icon": "follow",
+   "voice": "Follow K four coding for part eleven.",
+   "caption": "Follow K4Coding for part 11.",
+   "illustration": {
+    "type": "terminal",
+    "title": "psql",
+    "lines": [
+     "=# SELECT paid / users * 100",
+     "   FROM stats;",
+     " ?column?",
+     "        0"
+    ],
+    "chips": [
+     {
+      "text": "EXPECTED 40%",
+      "color": "cyan"
+     },
+     {
+      "text": "GOT 0%",
+      "color": "red"
+     }
+    ]
+   }
+  }
+ ],
+ "variants": {
+  "facebook": {
+   "title": "Fix: SQL percentage always shows 0",
+   "hook": "WHY IS MY SQL PERCENTAGE 0?",
+   "scenes": {
+    "hook": {
+     "voice": "Your report says zero percent of users paid, even though two of five did.",
+     "caption": "Your report says 0% of users paid, even though 2 of 5 did.",
+     "headline": "The report says 0%"
+    }
+   }
+  }
+ }
+}
