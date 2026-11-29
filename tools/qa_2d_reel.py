@@ -3,7 +3,10 @@
 (system python3 on the box):  python3 tools/qa_2d_reel.py OUT/slug.mp4 --spec spec.json [--variant facebook]
 Checks: 1080x1920 + audio stream, mean_volume > -35 dB, voice-only (pauses are silent),
 Whisper transcript matches the script, K4Coding badge present on EVERY frame,
-no 'illustrative' in any on-screen text. Exit 1 on failure. Writes <mp4>.qa.json"""
+no 'illustrative' in any on-screen text, terminal segment present (unless the spec says
+"terminal": false) with every terminal line <= 34 chars, the window inside the safe margins (checked from the
+layout AND from decoded frames: no text pixels in the window's right margin, window above the captions) and the
+badge on each terminal beat. Exit 1 on failure. Writes <mp4>.qa.json"""
 import argparse, difflib, json, os, re, subprocess, sys
 import numpy as np
 from PIL import Image
@@ -17,10 +20,9 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument('mp4'); ap.add_argument('--spec', required=True); ap.add_argument('--variant', default='instagram')
     ap.add_argument('--whisper', default='small'); ap.add_argument('--min-ratio', type=float, default=0.85)
     a = ap.parse_args(); res = {}; ok = True
-    sys.path.insert(0, HERE); spec = json.load(open(a.spec))
-    if a.variant != 'instagram':
-        ov = spec['variants'][a.variant]; sc = ov.get('scenes', {}); spec.update({k: v for k, v in ov.items() if k != 'scenes'})
-        for s in spec['scenes']: s.update(sc.get(s['id'], {}))
+    sys.path.insert(0, HERE)
+    import render_2d_reel as R2
+    spec = R2.load_spec(a.spec, a.variant)   # same variant merge + terminal expansion as the renderer
     pr = json.loads(run('ffprobe', '-v', 'error', '-show_streams', '-show_format', '-of', 'json', a.mp4).stdout)
     v = [s for s in pr['streams'] if s['codec_type'] == 'video'][0]; au = [s for s in pr['streams'] if s['codec_type'] == 'audio']
     dur = float(pr['format']['duration'])
@@ -61,13 +63,43 @@ def main():
     n = len(fr) // (bw * badge.height * 3); arr = np.frombuffer(fr, np.uint8)[:n * bw * badge.height * 3].reshape(n, badge.height, bw, 3).astype(np.float32)
     diffs = np.abs(arr[:, msk, :] - ref_px[msk][:, :3][None]).mean(axis=(1, 2))
     res['badge_frames'] = int(n); res['badge_worst_diff'] = round(float(diffs.max()), 1); res['badge_every_frame'] = bool((diffs < 30).all()); ok &= res['badge_every_frame']
+    # terminal segment (Nov 30, 2026): required for new Reels unless the spec opts out with "terminal": false
+    tsc = [s for s in spec['scenes'] if s.get('type') == 'terminal']
+    res['terminal_segment'] = bool(tsc); res['terminal_required'] = json.load(open(a.spec)).get('terminal', None) is not False
+    ok &= res['terminal_segment'] or not res['terminal_required']
+    if tsc:
+        tlines = R2.terminal_lines(spec); res['terminal_max_cols'] = max(len(l) for _, l in tlines)
+        res['terminal_wrap_ok_34'] = res['terminal_max_cols'] <= 34; ok &= res['terminal_wrap_ok_34']
+        lay = json.load(open(tlp)).get('terminal', []) if os.path.exists(tlp) else []
+        SAFE_X0, SAFE_X1, SAFE_Y0, SAFE_Y1 = 30, W - 30, 300, 1400   # inside the frame, under the header, above captions (y 1440)
+        geo = [dict(id=g['id'], ok=bool(g['x0'] >= SAFE_X0 and g['x1'] <= SAFE_X1 and g['y0'] >= SAFE_Y0 and g['y1'] <= SAFE_Y1 and g['text_x1'] <= g['x1'] - 24)) for g in lay]
+        res['terminal_layout_ok'] = bool(lay) and len(lay) == len(tsc) and all(g['ok'] for g in geo)
+        # decoded frames: last frame of each terminal beat (all output visible)
+        def grab(t):
+            raw = subprocess.run(['ffmpeg', '-v', 'error', '-ss', f'{t:.3f}', '-i', a.mp4, '-frames:v', '1', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], capture_output=True).stdout
+            return np.frombuffer(raw, np.uint8)[:W * H * 3].reshape(H, W, 3).astype(np.float32)
+        fchk = []
+        for g in lay:
+            fr_ = grab(max(g['start'] + 0.3, g['end'] - 0.12))
+            bd = float(np.abs(fr_[by:by + badge.height, bx:bx + bw][msk] - ref_px[msk][:, :3]).mean())
+            # terminal window is drawn there: grey title bar (38,38,44) + dark body right of the text (highlight bars end at the text)
+            tb = fr_[g['y0'] + 10:g['y0'] + 40, g['x0'] + 120:g['x0'] + 260].reshape(-1, 3)
+            title_ok = bool(np.abs(np.median(tb, axis=0) - np.array([38, 38, 44])).max() < 18)
+            bx0 = min(g['text_x1'] + 30, g['x1'] - 40); body = fr_[g['y0'] + 70:g['y1'] - 14, bx0:g['x1'] - 12].reshape(-1, 3)
+            dark = title_ok and bool(np.median(body, axis=0).max() < 45)
+            strip = fr_[g['y0'] + 60:g['y1'] - 12, g['x1'] - 22:g['x1'] - 6]            # inner right margin: must hold no text
+            margin_clear = bool((strip.max(axis=2) > 170).sum() < 20)
+            fchk.append(dict(id=g['id'], t=round(max(g['start'] + 0.3, g['end'] - 0.12), 2), badge_diff=round(bd, 1), badge_ok=bd < 30,
+                             window_drawn=dark, right_margin_clear=margin_clear))
+        res['terminal_frames'] = fchk
+        res['terminal_frames_ok'] = bool(fchk) and all(f['badge_ok'] and f['window_drawn'] and f['right_margin_clear'] for f in fchk)
+        ok &= res['terminal_layout_ok'] and res['terminal_frames_ok']
     # banned on-screen words (all on-screen text comes from the spec)
-    texts = [spec.get(k, '') for k in ('title', 'hook', 'series', 'question')] + [str(s.get(k, '')) for s in spec['scenes'] for k in ('headline', 'sub', 'caption', 'voice', 'code', 'tags', 'question', 'illustration')]
+    texts = [spec.get(k, '') for k in ('title', 'hook', 'series', 'question')] + [str(s.get(k, '')) for s in spec['scenes'] for k in ('headline', 'sub', 'caption', 'voice', 'code', 'tags', 'question', 'illustration', 'term')]
     res['no_illustrative_text'] = not any(re.search('illustrat', t, re.I) for t in texts) and 'illustrat' not in hyp.lower(); ok &= res['no_illustrative_text']
     # no photos: spec lint + the engine opens no image except the K4 badge
-    import render_2d_reel as R2
     lint = R2.lint_no_photos(json.load(open(a.spec))); res['no_photo_lint_errors'] = lint
-    src = open(os.path.join(HERE, 'render_2d_reel.py')).read() + open(os.path.join(HERE, 'flat_illustrations.py')).read()
+    src = ''.join(open(os.path.join(HERE, f)).read() for f in ('render_2d_reel.py', 'flat_illustrations.py', 'terminal_panel.py'))
     res['engine_image_opens'] = src.count('Image.open(')
     res['no_photos'] = not lint and res['engine_image_opens'] == 1; ok &= res['no_photos']
     res['PASS'] = bool(ok); json.dump(res, open(a.mp4 + '.qa.json', 'w'), indent=1); print(json.dumps(res, indent=1)); sys.exit(0 if ok else 1)

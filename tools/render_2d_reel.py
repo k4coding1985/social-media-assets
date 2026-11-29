@@ -3,7 +3,9 @@
 
 Flat 2D motion graphics (PIL + ffmpeg) with built-in flat vector illustrations
 (NO photos: specs with a photo/image are rejected), Chatterbox voice
-(ref_am_michael), voice only. See tools/TWO_D_REEL_TEMPLATE.md.
+(ref_am_michael), voice only. Optional "terminal" block (Nov 30, 2026): a dark macOS terminal
+segment after the 2D explainer beat (broken command -> red error output -> fix -> green success
+output), drawn by terminal_panel.py. See tools/TWO_D_REEL_TEMPLATE.md.
 
   CB=/workspace/ingress/work/tts2/cbvenv/bin/python
   $CB tools/render_2d_reel.py spec.json --out-dir OUT                 # Instagram variant
@@ -17,6 +19,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import flat_illustrations as FLAT
+import terminal_panel as TP
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FONTS = os.path.join(HERE, 'fonts')
@@ -185,14 +188,102 @@ class Voice:
 
 def log(*a): print('[2d]', *a, flush=True)
 
+# ---------------------------------------------------------------- terminal segment
+TERM_PHASES = ('broken', 'error', 'fix', 'success')
+TERM_DEFAULTS = {   # per-beat defaults; override any of them in terminal.beats.<phase>
+    'broken':  dict(bg='#173F7F', tags=['RUN IT'], headline='Run the command', icon='code'),
+    'error':   dict(bg='#5B1F2E', tags=['THE ERROR'], headline='Read the error', icon='cross'),
+    'fix':     dict(bg='#0F5A47', tags=['THE FIX'], headline='Apply the fix', icon='check'),
+    'success': dict(bg='#0F5A47', tags=['IT WORKS'], headline='Fixed', icon='check'),
+}
+TERM_ERR_RE = re.compile(r'error|exception|fatal|fail|denied|rejected|not found|cannot|can\'t|refused|traceback|panic|invalid|undefined|nan\b', re.I)
+TERM_TOP_MIN, TERM_BOTTOM_MAX, TERM_X = 400, 1395, (W - TP.WIN_W) // 2   # window stays above captions (y 1440) and inside the frame
+
+def _term_cmd(cmd):
+    """Command -> list of display lines (<=34 chars). Long commands wrap with a shell ' \\' continuation."""
+    if isinstance(cmd, list): return [str(x) for x in cmd]
+    cmd = str(cmd)
+    if len(cmd) <= TP.MAX_COLS: return [cmd]
+    out, cur = [], ''
+    for w in cmd.split(' '):
+        lim = TP.MAX_COLS - 2 if not out else TP.MAX_COLS - 5   # room for ' \\' and the 3-space continuation indent
+        if cur and len(cur + ' ' + w) > lim: out.append(cur + ' \\'); cur = w
+        else: cur = (cur + ' ' + w).strip()
+    out.append(cur); return out
+
+def _term_lines(items, default_hl, auto):
+    """Output items (str or {"text", "hl"}) -> wrapped lines + {index: colour}."""
+    lines, hls = [], {}
+    for it in items or []:
+        txt, hl = (it.get('text', ''), it.get('hl')) if isinstance(it, dict) else (str(it), None)
+        if hl is None: hl = default_hl if auto(txt) else None
+        if hl in (False, 'none', ''): hl = None
+        for piece in TP.wrap_cols(txt, hanging=2):
+            if hl: hls[len(lines)] = hl
+            lines.append(piece)
+    return lines, hls
+
+def expand_terminal(spec):
+    """Insert the terminal beats (scenes of type "terminal") after the 2D explainer scene.
+    Specs without a "terminal" block (or with "terminal": false) render exactly as before."""
+    T = spec.get('terminal')
+    if not T: return spec
+    beats = T.get('beats', {})
+    berr, ok = T.get('error_highlight'), T.get('success_highlight')
+    err_lines, err_hl = _term_lines(T.get('error_lines', []), 'red', lambda x: bool(TERM_ERR_RE.search(x)) and not re.match(r'\s*(hint|note|help):', x, re.I))
+    if not err_hl and err_lines and berr is None: err_hl = {len(err_lines) - 1: 'red'}
+    if isinstance(berr, list): err_hl = {i: 'red' for i in berr}
+    ok_lines, ok_hl = _term_lines(T.get('success_lines', []), 'green', lambda x: True)
+    if isinstance(ok, list): ok_hl = {i: 'green' for i in ok}
+    pair = {'broken': ('error', _term_cmd(T['broken_cmd']), err_lines, err_hl, None),
+            'fix': ('success', _term_cmd(T['fix_cmd']), ok_lines, ok_hl, 'green')}
+    for cmd_phase, (out_phase, cmd, lines, hls, chl) in pair.items():
+        if not beats.get(out_phase, {}).get('voice'): sys.exit(f'terminal.beats.{out_phase}.voice is required')
+    scenes = []
+    for ph in TERM_PHASES:
+        b = beats.get(ph) or {}
+        if not b.get('voice'): continue   # broken/fix beats are optional: then the error/success beat types the command itself
+        cmd_phase = ph if ph in pair else {'error': 'broken', 'success': 'fix'}[ph]
+        _, cmd, lines, hls, chl = pair[cmd_phase]
+        sc = dict(TERM_DEFAULTS[ph]); sc.update({k: v for k, v in b.items()})
+        sc.update(id=b.get('id', 'term_' + ph), type='terminal', term=dict(
+            phase=ph, cmd=cmd, out=lines if ph in ('error', 'success') else [], hl=hls, cmd_hl=chl,
+            rows=len(cmd) + len(lines),                      # same window height for a command beat and its output beat
+            typed_before=ph in ('error', 'success') and bool((beats.get(cmd_phase) or {}).get('voice')),
+            enter=ph == 'broken' or (ph == 'error' and not (beats.get('broken') or {}).get('voice')) or ph == 'fix'
+                  or (ph == 'success' and not (beats.get('fix') or {}).get('voice')),
+            title=T.get('title', 'k4coding  —  zsh')))
+        scenes.append(sc)
+    ids = [s['id'] for s in spec['scenes']]
+    after = T.get('after', 'why' if 'why' in ids else (ids[1] if len(ids) > 1 else ids[0]))
+    if after not in ids: sys.exit(f'terminal.after: no scene {after!r}')
+    k = ids.index(after) + 1
+    spec['scenes'] = spec['scenes'][:k] + scenes + spec['scenes'][k:]
+    return spec
+
+def terminal_lines(spec):
+    """All display lines of the terminal segment (for QA wrap checks)."""
+    out = []
+    for s in spec['scenes']:
+        if s.get('type') == 'terminal': out += [('cmd', l) for l in s['term']['cmd']] + [('out', l) for l in s['term']['out']]
+    return out
+
 # ---------------------------------------------------------------- spec
 def load_spec(path, variant):
     spec = json.load(open(path)); base = os.path.dirname(os.path.abspath(path))
     if variant and variant != 'instagram':
         ov = spec.get('variants', {}).get(variant)
         if ov is None: sys.exit(f'spec has no variants.{variant}')
-        ov = copy.deepcopy(ov); sc_ov = ov.pop('scenes', {})
+        ov = copy.deepcopy(ov); sc_ov = ov.pop('scenes', {}); t_ov = ov.pop('terminal', None)
         spec.update(ov)
+        if t_ov is not None:   # variant may override terminal keys; beats merge per phase
+            if not t_ov or not spec.get('terminal'): spec['terminal'] = t_ov
+            else:
+                tb = t_ov.pop('beats', {}); spec['terminal'].update(t_ov)
+                for ph, o in tb.items():
+                    base_b = spec['terminal'].setdefault('beats', {}).setdefault(ph, {})
+                    if 'voice' in o and 'caption' not in o: base_b.pop('caption', None)
+                    base_b.update(o)
         for s in spec['scenes']:
             if s['id'] in sc_ov:
                 o = sc_ov[s['id']]
@@ -201,6 +292,7 @@ def load_spec(path, variant):
     errs = lint_no_photos(spec)
     if errs: sys.exit('NO-PHOTO lint failed:\n  ' + '\n  '.join(errs))
     spec['_base'] = base
+    expand_terminal(spec)
     for k in ('title', 'hook', 'series', 'question'):
         if k in spec and BANNED.search(str(spec[k])): sys.exit(f'banned word in {k}')
     for s in spec['scenes']:
@@ -208,6 +300,11 @@ def load_spec(path, variant):
             if BANNED.search(str(s.get(k, ''))): sys.exit(f'banned word "illustrative" on screen in scene {s["id"]}.{k}')
         for t in s.get('tags', []):
             if BANNED.search(t): sys.exit('banned word in tag')
+        if s.get('type') == 'terminal':
+            for l in s['term']['cmd'] + s['term']['out']:
+                if BANNED.search(l): sys.exit(f'banned word "illustrative" in terminal scene {s["id"]}')
+            try: TP.check_widths(*s['term']['cmd'], *s['term']['out'])
+            except ValueError as e: sys.exit(f'terminal scene {s["id"]}: {e}')
         ill = s.get('illustration')
         if ill is not None:
             typ = ill if isinstance(ill, str) else ill.get('type')
@@ -237,18 +334,18 @@ class Reel:
         self.badge = self.badge.resize((bw, int(self.badge.height * bw / self.badge.width)), Image.LANCZOS)
         self.accent = hexrgb(spec.get('accent', '#FFC857'))
         self.series = pill(spec['series'].upper(), F('ExtraBold', 34), INK, self.accent + (255,), padx=26, pady=10) if spec.get('series') else None
-        self.scenes = []
+        self.scenes = []; self.term_layout = []
         n = len(spec['scenes'])
         for i, (s, L) in enumerate(zip(spec['scenes'], tl)):
             st = 0.0 if i == 0 else L['start'] - 0.06
             en = (tl[i + 1]['start'] - 0.06) if i + 1 < n else total
-            self.scenes.append(dict(s=s, st=st, en=en, a=self.prep(s, i)))
+            self.scenes.append(dict(s=s, st=st, en=en, a=self.prep(s, i, L, st, en)))
         self.caps = self.prep_captions()
         self.topic_dur = clamp(spec.get('topic_card', 1.8), 1.5, 2.0)
         self.prep_topic()
 
     # ---- assets per scene
-    def prep(self, s, i):
+    def prep(self, s, i, L=None, st=0.0, en=0.0):
         a = {}; typ = s.get('type', 'scene'); typ = 'scene' if typ == 'photo' else typ
         a['bg'] = hexrgb(s.get('bg', PALETTE[i % len(PALETTE)]))
         bgim = Image.new('RGBA', (W, H), a['bg'] + (255,))
@@ -271,6 +368,7 @@ class Reel:
             a['panel_size'] = size; a['panel_items'] = FLAT.build(s['illustration'], size[0], size[1], self.accent)
             a['panel_base'] = self.panel_base(size, a['bg']); a['panel_shadow'] = shadow_for(size, r=34, alpha=90)
         if has_code: a['code'] = self.prep_code(s['code'])
+        if typ == 'terminal': a['term'] = self.prep_terminal(s, a, L, st, en)
         if typ == 'question':
             q = s.get('question', self.spec.get('question', ''))
             a['q'] = multiline(q, fit_font(q, 'ExtraBold', 88, W - 140, 3, 56), WHITE, W - 140, 1.1, 'center')
@@ -284,6 +382,32 @@ class Reel:
             a['follow_icon'] = icon('follow', RED, 120)
             a['hook_small'] = multiline(self.spec['hook'], fit_font(self.spec['hook'], 'ExtraBold', 64, W - 160, 2, 44), WHITE, W - 160, 1.08, 'center')
         return a
+
+    def prep_terminal(self, s, a, L, st, en):
+        """Terminal beat timing, synced to this scene's voice line: the command types during the first part
+        of the line, output lines reveal one by one over the rest."""
+        T = s['term']; v0, v1 = (L['start'], L['end']) if L else (st, en); dur = max(0.8, v1 - v0)
+        hdr = 180 + (a['tags'][0].height + 18 if a['tags'] else 0) + (a['head'].height + 14 if 'head' in a else 0) + (a['sub'].height + 10 if 'sub' in a else 0)
+        h = TP.height_for(T['rows']); top = max(TERM_TOP_MIN, hdr + 30)
+        top = int(max(top, top + (TERM_BOTTOM_MAX - top - h) * 0.3))   # nudge short windows toward the middle of the free area
+        if top + h > TERM_BOTTOM_MAX: sys.exit(f'terminal scene {s["id"]}: {T["rows"]} rows do not fit above the captions; trim lines or the header')
+        clen = sum(len(c) for c in T['cmd'][:1]) or 1; nout = len(T['out'])
+        if T['typed_before']:            # command already on screen from the previous beat; output starts with the voice
+            t0 = st - 60.0; out_at = v0 + 0.05; cps = TP.CPS
+        else:
+            type_win = dur * (0.55 if not nout else 0.4)
+            cps = clamp(clen / type_win, 16.0, 34.0); t0 = v0 + 0.05; out_at = None
+        typed_at = t0 + clen / cps
+        o0 = out_at if out_at is not None else typed_at + 0.12
+        delay = clamp((v1 - o0) * 0.8 / max(1, nout), 0.06, 0.4)
+        beat = TP.Beat(T['cmd'], T['out'], {i: c for i, c in T['hl'].items()} if nout else {}, cps=cps, delay=delay,
+                       out_gap=0.12, title=T['title'], height=h, cmd_highlight=T['cmd_hl'])
+        f = TP.FJ(TP.FONT_SIZE, 700)
+        widest = max([f.getlength('$  ' + T['cmd'][0])] + [f.getlength('   ' + c) for c in T['cmd'][1:]] + [f.getlength(o) for o in T['out']])
+        self.term_layout.append(dict(id=s['id'], phase=T['phase'], x0=TERM_X, y0=top, x1=TERM_X + TP.WIN_W - 8, y1=top + h - 10,
+                                     text_x1=round(TERM_X + TP.PAD_X + widest), max_cols=max(len(x) for x in T['cmd'] + T['out']),
+                                     rows=T['rows'], start=round(st, 3), end=round(en, 3)))
+        return dict(beat=beat, t0=t0, out_at=out_at, top=top, h=h, enter=T['enter'])
 
     def panel_base(self, size, bg):
         w, h = size; k = 3; im = Image.new('RGBA', (w * k, h * k), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
@@ -414,6 +538,11 @@ class Reel:
                 self.draw_panel(c, a, s, t, W / 2, cy); y = cy + ph[1] / 2 + 40
             if has_code:
                 cd = a['code']; cy = min(max(y + 10, 880) + cd['size'][1] / 2, 1385 - cd['size'][1] / 2); self.draw_code(c, cd, t, W / 2, cy)
+        elif typ == 'terminal':
+            self.header(c, a, t); tm = a['term']
+            img = tm['beat'].render(t_abs, tm['t0'], out_at=tm['out_at'])
+            p = eo3((t - 0.02) / 0.35) if tm['enter'] else 1.0
+            paste_t(c, img, W / 2 + (1 - p) * 60, tm['top'] + tm['h'] / 2, 1.0, 0, p)
         elif typ == 'question':
             y = self.header(c, a, t)
             if 'panel_items' in a: self.draw_panel(c, a, s, t, W / 2, 640); qy = 1000
@@ -530,12 +659,13 @@ def main():
     import soundfile as sf
     wav = os.path.join(a.out_dir, slug + '-voice.wav'); sf.write(wav, audio, SR)
     r = Reel(spec, tl, total)
-    json.dump(dict(total=total, lines=tl), open(os.path.join(a.out_dir, slug + '-timeline.json'), 'w'), indent=1)
+    json.dump(dict(total=total, lines=tl, terminal=r.term_layout), open(os.path.join(a.out_dir, slug + '-timeline.json'), 'w'), indent=1)
     # srt
     def ts(x): return f'{int(x // 3600):02d}:{int(x % 3600 // 60):02d}:{int(x % 60):02d},{int(round((x % 1) * 1000)) % 1000:03d}'
     open(os.path.join(a.out_dir, slug + '.srt'), 'w').write('\n'.join(f"{i + 1}\n{ts(c['st'])} --> {ts(c['en'])}\n{' '.join(w for w, _, _ in c['words'])}\n" for i, c in enumerate(r.caps)))
     # credits
     cr = [f"{spec.get('series', '')} {spec['title']}".strip(), '', 'Graphics: built-in flat 2D vector illustrations drawn in PIL (tools/flat_illustrations.py). No photos used.']
+    if r.term_layout: cr.append('Terminal segment: drawn with PIL (tools/terminal_panel.py), JetBrains Mono.')
     cr += ['Voice: Chatterbox TTS (Resemble AI, MIT), reference voice ref_am_michael. Voice only, no music.', 'Fonts: Poppins, JetBrains Mono (SIL OFL 1.1).']
     open(os.path.join(a.out_dir, slug + '-credits.txt'), 'w').write('\n'.join(cr) + '\n')
     r.cover(os.path.join(a.out_dir, slug + '-cover.jpg'))

@@ -1,0 +1,67 @@
+{
+ "slug": "git-push-rejected-fetch-first-pull-rebase",
+ "series": "Git Mistakes #9",
+ "next": 10,
+ "handle": "@K4CODING",
+ "title": "git push rejected? Pull with rebase",
+ "hook": "PUSH REJECTED. DON'T FORCE IT.",
+ "accent": "#FFC857",
+ "watermark": "GIT",
+ "topic_card": 1.8,
+ "question": "Push rejected: rebase or merge?",
+ "fact_source": "https://git-scm.com/docs/git-push#_note_about_fast_forwards (a push that is not a fast-forward is rejected; integrate the remote work first instead of forcing) + https://git-scm.com/docs/git-pull (--rebase: rebase the current branch on top of the upstream branch after fetching); terminal output reproduced with git 2.47.3",
+ "voice": {"ref": "/workspace/ingress/work/tts2/ref_am_michael.wav", "exaggeration": 0.45, "cfg_weight": 0.4, "seed": 900},
+ "scenes": [
+  {"id": "hook", "bg": "#1F3A5F", "icon": "git", "motion": "popin", "tags": ["THE BUG"],
+   "headline": "Your push got rejected", "sub": "! [rejected] main -> main (fetch first)",
+   "illustration": {"type": "git_branch", "main": "origin/main", "branch": "your main", "chips": [{"text": "REJECTED", "color": "red"}]},
+   "voice": "Your git push just got rejected. Do not force it.",
+   "caption": "Your git push just got rejected. Don't force it."},
+  {"id": "why", "bg": "#7A2E4D", "icon": "bug", "motion": "slide", "tags": ["WHY", "GIT DOCS"],
+   "headline": "The remote has a new commit",
+   "illustration": {"type": "git_branch", "main": "teammate pushed", "branch": "your commit", "chips": [{"text": "NOT FAST-FORWARD", "color": "red"}]},
+   "voice": "A teammate pushed first, so the remote has a commit you do not have. Git refuses to overwrite it.",
+   "caption": "A teammate pushed first, so the remote has a commit you don't have. Git refuses to overwrite it."},
+  {"id": "bait", "type": "question", "bg": "#4A2C6B", "icon": "question", "tags": ["YOUR TURN"],
+   "voice": "When a push is rejected, do you rebase, or merge? Comment below.",
+   "caption": "When a push is rejected, do you rebase or merge? Comment below.",
+   "yes": "REBASE", "no": "MERGE"},
+  {"id": "follow", "type": "end", "bg": "#12233B", "icon": "follow",
+   "illustration": {"type": "git_branch", "main": "origin/main", "branch": "your main", "chips": [{"text": "REJECTED", "color": "red"}]},
+   "voice": "Follow K four coding for part ten.", "caption": "Follow K4Coding for part 10."}
+ ],
+ "terminal": {
+  "after": "why",
+  "title": "my-app  —  zsh  —  git",
+  "broken_cmd": "git push origin main",
+  "error_lines": [
+   "To github.com:k4/app.git",
+   " ! [rejected]  main -> main",
+   {"text": "   (fetch first)", "hl": "red"},
+   "error: failed to push some refs",
+   "hint: Updates were rejected because the remote contains work that you do not have locally."
+  ],
+  "fix_cmd": "git pull --rebase && git push",
+  "success_lines": [
+   "Successfully rebased and updated refs/heads/main.",
+   "To github.com:k4/app.git",
+   "   87e97e7..f9feb15  main -> main"
+  ],
+  "beats": {
+   "broken":  {"headline": "Run the push", "voice": "You run git push origin main.", "caption": "You run git push origin main."},
+   "error":   {"headline": "Rejected: fetch first", "voice": "Rejected, fetch first. The remote has work you do not have.", "caption": "Rejected (fetch first). The remote has work you don't have."},
+   "fix":     {"headline": "Pull with rebase", "voice": "Pull with rebase, then push again.", "caption": "git pull --rebase, then push again."},
+   "success": {"headline": "Pushed", "voice": "Your commit now sits on top of theirs, and the push goes through.", "caption": "Your commit now sits on top of theirs, and the push goes through."}
+  }
+ },
+ "variants": {
+  "facebook": {
+   "title": "Fix: git push rejected (fetch first)",
+   "hook": "GIT SAYS NO. HERE'S WHY.",
+   "scenes": {
+    "hook": {"voice": "Git refused your push. Here is the safe fix, no force needed.", "caption": "Git refused your push. Here's the safe fix, no force needed.", "headline": "Git refused your push"}
+   }
+  }
+ },
+ "cover_illustration": {"type": "terminal", "title": "zsh", "lines": ["$ git push origin main", "! [rejected] main -> main", "(fetch first)"], "chips": [{"text": "REJECTED", "color": "red"}]}
+}
