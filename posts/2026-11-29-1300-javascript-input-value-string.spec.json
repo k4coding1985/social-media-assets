@@ -1,0 +1,244 @@
+{
+ "slug": "javascript-input-value-string-plus-concatenates",
+ "series": "JS Gotchas #8",
+ "next": 9,
+ "handle": "@K4CODING",
+ "title": "input.value is always a string",
+ "hook": "TOTAL: 10050. EXPECTED: 150.",
+ "accent": "#F7DF1E",
+ "watermark": "\"100\"",
+ "topic_card": 1.8,
+ "question": "Number() or valueAsNumber: which do you use?",
+ "fact_source": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/value (value is a string); https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/valueAsNumber (number or NaN); https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Addition (string + concatenates)",
+ "voice": {
+  "ref": "/workspace/ingress/work/tts2/ref_am_michael.wav",
+  "exaggeration": 0.45,
+  "cfg_weight": 0.4,
+  "seed": 908
+ },
+ "scenes": [
+  {
+   "id": "hook",
+   "bg": "#1F3A5F",
+   "icon": "bug",
+   "motion": "popin",
+   "tags": [
+    "THE BUG"
+   ],
+   "headline": "Your cart total is 10050",
+   "sub": "price 100 + 50 should be 150.",
+   "voice": "You add a shipping fee to the price, and your cart total explodes?",
+   "caption": "You add a ₹50 fee to the ₹100 price, and your cart total explodes to 10050?",
+   "illustration": {
+    "type": "laptop",
+    "ok": false,
+    "chips": [
+     {
+      "text": "price: 100",
+      "color": "cyan"
+     },
+     {
+      "text": "+ 50",
+      "color": "cyan"
+     },
+     {
+      "text": "TOTAL: 10050",
+      "color": "red"
+     }
+    ]
+   },
+   "seed": 2908
+  },
+  {
+   "id": "why",
+   "bg": "#7A2E4D",
+   "icon": "code",
+   "motion": "slide",
+   "tags": [
+    "WHY",
+    "JAVASCRIPT"
+   ],
+   "headline": "input.value is a string",
+   "code": {
+    "file": "cart.js",
+    "lines": [
+     "const price = input.value; // \"100\"",
+     "total = price + 50;",
+     "// \"10050\": text join"
+    ],
+    "bad": [
+     1
+    ],
+    "mark_at": 1.6,
+    "stamp": {
+     "text": "\"10050\"",
+     "color": "red"
+    }
+   },
+   "voice": "Input value is always a string. And plus with a string glues the text together instead of adding the numbers.",
+   "caption": "input.value is always a string. And + with a string glues the text together instead of adding the numbers.",
+   "illustration": {
+    "type": "terminal",
+    "title": "console",
+    "lines": [
+     "> typeof input.value",
+     "'string'",
+     "> \"100\" + 50",
+     "'10050'"
+    ],
+    "chips": [
+     {
+      "text": "STRING",
+      "color": "red"
+     }
+    ]
+   },
+   "seed": 1908
+  },
+  {
+   "id": "fix",
+   "bg": "#1E6F5C",
+   "icon": "check",
+   "motion": "rotate",
+   "tags": [
+    "THE FIX"
+   ],
+   "headline": "Convert first, then add",
+   "code": {
+    "file": "cart.js",
+    "lines": [
+     "const price = Number(input.value);",
+     "total = price + 50;",
+     "// 150"
+    ],
+    "good": [
+     0
+    ],
+    "mark_at": 1.2,
+    "stamp": {
+     "text": "150",
+     "color": "green"
+    }
+   },
+   "voice": "Convert first. Wrap it in Number, then add. Now the total is one hundred fifty.",
+   "caption": "Convert first. Wrap it in Number(), then add. Now the total is 150.",
+   "illustration": {
+    "type": "laptop",
+    "ok": true,
+    "chips": [
+     {
+      "text": "TOTAL: 150",
+      "color": "green"
+     }
+    ]
+   }
+  },
+  {
+   "id": "payoff",
+   "bg": "#17408B",
+   "icon": "code",
+   "motion": "zoom",
+   "tags": [
+    "PRO TIP"
+   ],
+   "headline": "Or use valueAsNumber",
+   "code": {
+    "file": "cart.js",
+    "lines": [
+     "total = input.valueAsNumber + 50;",
+     "// 150 on type=\"number\"",
+     "// empty field: NaN, check it"
+    ],
+    "good": [
+     0
+    ],
+    "mark_at": 1.4
+   },
+   "voice": "On number inputs, value as number returns a real number. An empty field gives not a number, so check it.",
+   "caption": "On number inputs, valueAsNumber returns a real number. An empty field gives NaN, so check it.",
+   "illustration": {
+    "type": "terminal",
+    "title": "console",
+    "lines": [
+     "> input.valueAsNumber",
+     "150"
+    ],
+    "chips": [
+     {
+      "text": "NUMBER",
+      "color": "green"
+     }
+    ]
+   }
+  },
+  {
+   "id": "bait",
+   "type": "question",
+   "bg": "#4A2C6B",
+   "icon": "question",
+   "tags": [
+    "YOUR TURN"
+   ],
+   "voice": "Number, or value as number? Which one do you use? Comment your answer.",
+   "caption": "Number() or valueAsNumber: which do you use? Comment your answer."
+  },
+  {
+   "id": "follow",
+   "type": "end",
+   "bg": "#12233B",
+   "icon": "follow",
+   "voice": "Follow K four coding for part nine.",
+   "caption": "Follow K4Coding for part 9.",
+   "illustration": {
+    "type": "laptop",
+    "ok": false,
+    "chips": [
+     {
+      "text": "price: 100",
+      "color": "cyan"
+     },
+     {
+      "text": "+ 50",
+      "color": "cyan"
+     },
+     {
+      "text": "TOTAL: 10050",
+      "color": "red"
+     }
+    ]
+   }
+  }
+ ],
+ "variants": {
+  "facebook": {
+   "title": "Why \"100\" + 50 = \"10050\" in JS",
+   "hook": "100 + 50 = 10050? BLAME THE INPUT.",
+   "scenes": {
+    "hook": {
+     "voice": "Your form adds the fee like text, not like math. Here is why your total looks huge.",
+     "caption": "Your form adds the fee like text, not math. That is why 100 + 50 shows 10050.",
+     "headline": "100 + 50 = 10050?!",
+     "seed": 2909
+    }
+   }
+  }
+ },
+ "cover_illustration": {
+  "type": "laptop",
+  "ok": false,
+  "chips": [
+   {
+    "text": "price: 100",
+    "color": "cyan"
+   },
+   {
+    "text": "+ 50",
+    "color": "cyan"
+   },
+   {
+    "text": "TOTAL: 10050",
+    "color": "red"
+   }
+  ]
+ }
+}
