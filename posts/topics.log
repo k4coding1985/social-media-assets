@@ -43,3 +43,4 @@
 2026-11-28 1800 SQL Bugs #9 sql-between-timestamp-misses-last-day-half-open-range 2D
 2026-11-28 2100 Git Mistakes #8 git-committed-to-main-move-to-branch-reset-hard 2D
 2026-11-29 1300 JS Gotchas #8 javascript-input-value-string-plus-concatenates-number 2D
+2026-11-29 1800 Backend Basics #8 python-mutable-default-argument-none 2D

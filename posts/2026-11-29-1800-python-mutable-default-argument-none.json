@@ -1,0 +1,234 @@
+{
+ "slug": "python-mutable-default-argument-none",
+ "series": "BACKEND BASICS #8",
+ "next": 9,
+ "handle": "@K4CODING",
+ "title": "Why items=[] remembers old calls",
+ "hook": "CALL 2 RETURNED 2 ITEMS, NOT 1.",
+ "accent": "#FFC857",
+ "watermark": "PY",
+ "topic_card": 1.8,
+ "question": "None default or required argument?",
+ "fact_source": "https://docs.python.org/3/reference/compound_stmts.html#function-definitions (\"Default parameter values are evaluated from left to right when the function definition is executed... the same pre-computed value is used for each call\"; fix: default None and create the list in the body) and https://docs.python.org/3/tutorial/controlflow.html#default-argument-values (\"The default value is evaluated only once\")",
+ "voice": {
+  "ref": "/workspace/ingress/work/tts2/ref_am_michael.wav",
+  "exaggeration": 0.45,
+  "cfg_weight": 0.4,
+  "seed": 900
+ },
+ "scenes": [
+  {
+   "id": "hook",
+   "bg": "#1F3A5F",
+   "icon": "code",
+   "motion": "popin",
+   "tags": [
+    "THE BUG"
+   ],
+   "headline": "Second call got old data",
+   "sub": "add('b') returned ['a', 'b'].",
+   "voice": "You call add twice, and the second call returns two items instead of one?",
+   "caption": "You call add() twice, and the 2nd call returns 2 items instead of 1?",
+   "illustration": {
+    "type": "terminal",
+    "title": "python",
+    "lines": [
+     "$ python",
+     "> add('a')  # ['a']",
+     "> add('b')",
+     "['a', 'b']"
+    ],
+    "chips": [
+     {
+      "text": "EXPECTED ['b']",
+      "color": "cyan"
+     },
+     {
+      "text": "GOT ['a', 'b']",
+      "color": "red"
+     }
+    ]
+   }
+  },
+  {
+   "id": "why",
+   "bg": "#7A2E4D",
+   "icon": "bug",
+   "motion": "slide",
+   "tags": [
+    "WHY",
+    "PYTHON DOCS"
+   ],
+   "headline": "items=[] is built only once",
+   "code": {
+    "file": "cart.py",
+    "lines": [
+     "def add(item, items=[]):",
+     "    items.append(item)",
+     "    return items"
+    ],
+    "bad": [
+     0
+    ],
+    "mark_at": 1.6,
+    "stamp": {
+     "text": "1 LIST, ALL CALLS",
+     "color": "red"
+    }
+   },
+   "voice": "The default list is created once, when the function is defined. Every call shares that same list.",
+   "caption": "The default list is created once, when the function is defined. Every call shares that same list.",
+   "illustration": {
+    "type": "laptop",
+    "ok": false,
+    "chips": [
+     {
+      "text": "SHARED LIST",
+      "color": "red"
+     }
+    ]
+   }
+  },
+  {
+   "id": "fix",
+   "bg": "#1E6F5C",
+   "icon": "check",
+   "motion": "rotate",
+   "tags": [
+    "THE FIX"
+   ],
+   "headline": "Default to None",
+   "code": {
+    "file": "cart.py",
+    "lines": [
+     "def add(item, items=None):",
+     "    if items is None:",
+     "        items = []",
+     "    items.append(item)"
+    ],
+    "good": [
+     0,
+     1,
+     2
+    ],
+    "mark_at": 1.2,
+    "stamp": {
+     "text": "NEW LIST EACH CALL",
+     "color": "green"
+    }
+   },
+   "voice": "Default to None, then create a new list inside the function when items is None.",
+   "caption": "Default to None, then create a new list inside the function when items is None.",
+   "illustration": {
+    "type": "laptop",
+    "ok": true,
+    "chips": [
+     {
+      "text": "FRESH LIST",
+      "color": "green"
+     }
+    ]
+   }
+  },
+  {
+   "id": "payoff",
+   "bg": "#17408B",
+   "icon": "code",
+   "motion": "zoom",
+   "tags": [
+    "PAYOFF"
+   ],
+   "headline": "Call 2 = 1 item",
+   "code": {
+    "file": "cart.py",
+    "lines": [
+     "add('a')  # ['a']",
+     "add('b')  # ['b']"
+    ],
+    "good": [
+     1
+    ],
+    "mark_at": 1.4
+   },
+   "voice": "Now each call gets its own list. The second call returns one item, not two.",
+   "caption": "Now each call gets its own list. The 2nd call returns 1 item, not 2.",
+   "illustration": {
+    "type": "table",
+    "columns": [
+     "call",
+     "returns"
+    ],
+    "rows": [
+     [
+      "add('a')",
+      "['a']"
+     ],
+     [
+      "add('b')",
+      "['b']"
+     ]
+    ],
+    "chips": [
+     {
+      "text": "1 ITEM, NOT 2",
+      "color": "green"
+     }
+    ]
+   }
+  },
+  {
+   "id": "bait",
+   "type": "question",
+   "bg": "#4A2C6B",
+   "icon": "question",
+   "tags": [
+    "YOUR TURN"
+   ],
+   "voice": "For optional lists, which do you use: None as the default, or a required argument? Comment your answer.",
+   "caption": "For optional lists, which do you use: None as the default, or a required argument? Comment your answer.",
+   "yes": "NONE DEFAULT",
+   "no": "REQUIRED ARG"
+  },
+  {
+   "id": "follow",
+   "type": "end",
+   "bg": "#12233B",
+   "icon": "follow",
+   "voice": "Follow K four coding for part nine.",
+   "caption": "Follow K4Coding for part 9.",
+   "illustration": {
+    "type": "terminal",
+    "title": "python",
+    "lines": [
+     "$ python",
+     "> add('a')  # ['a']",
+     "> add('b')",
+     "['a', 'b']"
+    ],
+    "chips": [
+     {
+      "text": "EXPECTED ['b']",
+      "color": "cyan"
+     },
+     {
+      "text": "GOT ['a', 'b']",
+      "color": "red"
+     }
+    ]
+   }
+  }
+ ],
+ "variants": {
+  "facebook": {
+   "title": "Fix: Python default list keeps old data",
+   "hook": "WHY DOES MY LIST KEEP OLD ITEMS?",
+   "scenes": {
+    "hook": {
+     "voice": "Your Python function should start with an empty list, but it keeps items from the last call.",
+     "caption": "Your Python function should start with an empty list, but it keeps items from the last call.",
+     "headline": "The list kept old items"
+    }
+   }
+  }
+ }
+}
