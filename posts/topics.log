@@ -47,3 +47,4 @@
 2026-11-29 2100 SQL Bugs #10 sql-integer-division-truncates-percentage-zero 2D
 2026-11-30 2100 Git Mistakes #9 git-push-rejected-fetch-first-pull-rebase 2D
 2026-12-01 2100 JS Gotchas #9 javascript-date-month-zero-indexed 2D
+2026-12-02 2100 Backend Basics #9 python-dict-changed-size-during-iteration-list-copy 2D
