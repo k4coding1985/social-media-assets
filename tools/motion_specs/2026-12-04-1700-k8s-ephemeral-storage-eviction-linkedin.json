@@ -1,0 +1,573 @@
+{
+ "slug": "2026-12-04-1700-k8s-ephemeral-storage-eviction-linkedin",
+ "watermark": "",
+ "voice": {
+  "name": "en-IN-NeerjaExpressiveNeural",
+  "rate": "+5%",
+  "pitch": "+0Hz"
+ },
+ "captions": {
+  "enabled": true,
+  "keywords": [
+   "evicted",
+   "disk",
+   "ephemeral",
+   "kubelet",
+   "limits",
+   "emptyDir"
+  ],
+  "keyword_color": "yellow",
+  "max_chars": 30
+ },
+ "cover_at": "why@kubelet+0.3",
+ "tail": 1.8,
+ "chapters": [
+  {
+   "id": "hook",
+   "text": "{{EVICTED}} FOR DISK",
+   "color": "red"
+  },
+  {
+   "id": "bug",
+   "at": "bug:start",
+   "text": "LOCAL {{DISK}}",
+   "color": "red"
+  },
+  {
+   "id": "why",
+   "at": "why:start",
+   "text": "KUBELET {{EVICTS}}",
+   "color": "red"
+  },
+  {
+   "id": "fix",
+   "at": "fix:start",
+   "text": "{{STORAGE LIMITS}}",
+   "color": "purple"
+  },
+  {
+   "id": "payoff",
+   "at": "fix@size",
+   "text": "{{SIZE LIMIT}}",
+   "color": "cyan"
+  },
+  {
+   "id": "bait",
+   "at": "bait:start",
+   "text": "DISK {{LIMITS}}?",
+   "color": "yellow"
+  }
+ ],
+ "voiceover": [
+  {
+   "id": "hook",
+   "text": "Your pod was evicted. The node ran out of ephemeral storage."
+  },
+  {
+   "id": "bug",
+   "text": "Logs, writable layers, and empty dir volumes share the node's disk. One noisy pod fills it."
+  },
+  {
+   "id": "why",
+   "text": "Under disk pressure, the kubelet evicts pods. Pods over their request go first."
+  },
+  {
+   "id": "fix",
+   "text": "Set ephemeral storage requests and limits. Give empty dir a size limit. Write logs to standard output, not files."
+  },
+  {
+   "id": "bait",
+   "text": "Disk limits, or only CPU and memory? Comment below."
+  },
+  {
+   "id": "follow",
+   "text": "Follow me for one DevOps fix every day."
+  }
+ ],
+ "elements": [
+  {
+   "id": "sub",
+   "type": "text",
+   "x": 540,
+   "y": 430,
+   "text": "Status: {{Evicted}}",
+   "font": "sans",
+   "size": 44,
+   "weight": "ExtraBold",
+   "color": "white",
+   "hl": "red",
+   "upper": true,
+   "start_visible": true
+  },
+  {
+   "id": "term",
+   "type": "code",
+   "x": 540,
+   "y": 860,
+   "w": 1020,
+   "size": 40,
+   "min_lines": 3,
+   "title": "terminal",
+   "hl": "red",
+   "border": "red",
+   "lines": [
+    "$ kubectl get pod api",
+    "{{api   0/1   Evicted}}",
+    "# low on ephemeral-storage"
+   ],
+   "start_visible": true
+  },
+  {
+   "id": "xmark",
+   "type": "badge",
+   "kind": "x",
+   "x": 540,
+   "y": 560,
+   "r": 56,
+   "color": "red"
+  },
+  {
+   "id": "panic",
+   "type": "text",
+   "x": 540,
+   "y": 760,
+   "text": "{{disk}} pressure",
+   "font": "sans",
+   "size": 52,
+   "weight": "ExtraBold",
+   "color": "white",
+   "hl": "red",
+   "upper": true
+  },
+  {
+   "id": "gone",
+   "type": "badge",
+   "kind": "stamp",
+   "text": "EVICTED",
+   "x": 540,
+   "y": 560,
+   "size": 48,
+   "color": "red"
+  },
+  {
+   "id": "ok",
+   "type": "badge",
+   "kind": "check",
+   "x": 540,
+   "y": 520,
+   "r": 48,
+   "color": "cyan",
+   "label": "Limits set",
+   "label_size": 44
+  },
+  {
+   "id": "plan",
+   "type": "window",
+   "x": 540,
+   "y": 1240,
+   "w": 960,
+   "h": 200,
+   "title": "Cap scratch space",
+   "status": "cyan",
+   "body": "{{emptyDir sizeLimit}}",
+   "body_size": 42,
+   "hl": "cyan",
+   "border": "cyan"
+  },
+  {
+   "id": "gen",
+   "type": "code",
+   "x": 540,
+   "y": 900,
+   "w": 1020,
+   "size": 38,
+   "min_lines": 3,
+   "title": "terminal",
+   "hl": "purple",
+   "border": "purple",
+   "lines": [
+    "# write logs to",
+    "{{stdout, not files}}",
+    "# kubelet rotates them"
+   ]
+  },
+  {
+   "id": "baitq",
+   "type": "text",
+   "x": 540,
+   "y": 560,
+   "text": "{{disk}} limits too?",
+   "font": "marker",
+   "size": 50,
+   "color": "white",
+   "hl": "yellow",
+   "upper": true
+  },
+  {
+   "id": "yesbox",
+   "type": "window",
+   "x": 330,
+   "y": 880,
+   "w": 380,
+   "h": 200,
+   "title": "",
+   "body": "{{YES}}",
+   "body_size": 56,
+   "hl": "cyan",
+   "border": "cyan",
+   "status": "cyan"
+  },
+  {
+   "id": "nobox",
+   "type": "window",
+   "x": 750,
+   "y": 880,
+   "w": 380,
+   "h": 200,
+   "title": "",
+   "body": "{{NOT YET}}",
+   "body_size": 56,
+   "hl": "yellow",
+   "border": "yellow",
+   "status": "yellow"
+  },
+  {
+   "id": "follow",
+   "type": "text",
+   "x": 540,
+   "y": 1110,
+   "text": "Follow me for {{one DevOps fix}} every day",
+   "font": "sans",
+   "size": 44,
+   "weight": "ExtraBold",
+   "color": "white",
+   "hl": "cyan",
+   "upper": false
+  },
+  {
+   "id": "tags",
+   "type": "text",
+   "x": 540,
+   "y": 1240,
+   "text": "#Kubernetes #DevOps #SRE",
+   "font": "sans",
+   "size": 44,
+   "weight": "Bold",
+   "color": "white",
+   "hl": "purple",
+   "upper": false
+  }
+ ],
+ "timeline": [
+  {
+   "at": 0,
+   "do": "type",
+   "target": "term",
+   "dur": 0.01
+  },
+  {
+   "at": 0.15,
+   "do": "color",
+   "target": [
+    "term",
+    "term:hl"
+   ],
+   "color": "red",
+   "dur": 0.25,
+   "sfx": "alert"
+  },
+  {
+   "at": 0.3,
+   "do": "shake",
+   "target": "term",
+   "dur": 0.45
+  },
+  {
+   "at": "hook@evicted",
+   "do": "pulse",
+   "target": "sub"
+  },
+  {
+   "at": "hook@ephemeral",
+   "do": "pulse",
+   "target": "term"
+  },
+  {
+   "at": "bug:start",
+   "do": "hide",
+   "target": [
+    "sub",
+    "term"
+   ],
+   "dur": 0.2
+  },
+  {
+   "at": "bug:start",
+   "do": "show",
+   "target": [
+    "xmark",
+    "panic"
+   ],
+   "anim": "pop",
+   "dur": 0.4,
+   "sfx": "whoosh",
+   "stagger": 0.08
+  },
+  {
+   "at": "bug@writable",
+   "do": "pulse",
+   "target": "xmark"
+  },
+  {
+   "at": "bug@disk",
+   "do": "pulse",
+   "target": "panic"
+  },
+  {
+   "at": "bug@noisy",
+   "do": "shake",
+   "target": "panic",
+   "dur": 0.45
+  },
+  {
+   "at": "why:start",
+   "do": "hide",
+   "target": [
+    "xmark",
+    "panic"
+   ],
+   "dur": 0.25
+  },
+  {
+   "at": "why:start",
+   "do": "show",
+   "target": "term",
+   "anim": "slide_up",
+   "dur": 0.4
+  },
+  {
+   "at": "why:start",
+   "do": "swap",
+   "target": "term",
+   "type_dur": 1,
+   "lines": [
+    "# logs + writable layer",
+    "{{+ emptyDir volumes}}",
+    "# all on node disk"
+   ]
+  },
+  {
+   "at": "why@kubelet",
+   "do": "show",
+   "target": "gone",
+   "anim": "pop",
+   "dur": 0.4,
+   "sfx": "alert"
+  },
+  {
+   "at": "why@first",
+   "do": "shake",
+   "target": "term",
+   "dur": 0.5
+  },
+  {
+   "at": "why@request",
+   "do": "pulse",
+   "target": "gone"
+  },
+  {
+   "at": "fix:start",
+   "do": "hide",
+   "target": "gone",
+   "dur": 0.25
+  },
+  {
+   "at": "fix:start",
+   "do": "swap",
+   "target": "term",
+   "type_dur": 1,
+   "lines": [
+    "resources:",
+    "  requests: {{ephemeral-storage: 1Gi}}",
+    "  limits: ephemeral-storage: 2Gi"
+   ]
+  },
+  {
+   "at": "fix:start",
+   "do": "color",
+   "target": [
+    "term",
+    "term:hl"
+   ],
+   "color": "cyan",
+   "dur": 0.35
+  },
+  {
+   "at": "fix@limits",
+   "do": "show",
+   "target": "ok",
+   "anim": "pop",
+   "dur": 0.4,
+   "sfx": "ding"
+  },
+  {
+   "at": "fix@size",
+   "do": "show",
+   "target": "plan",
+   "anim": "pop",
+   "dur": 0.4
+  },
+  {
+   "at": "fix@limit",
+   "do": "pulse",
+   "target": "plan"
+  },
+  {
+   "at": "fix@Write",
+   "do": "hide",
+   "target": [
+    "ok",
+    "term"
+   ],
+   "dur": 0.3
+  },
+  {
+   "at": "fix@Write",
+   "do": "show",
+   "target": "gen",
+   "anim": "slide_up",
+   "dur": 0.45
+  },
+  {
+   "at": "fix@output",
+   "do": "pulse",
+   "target": [
+    "gen",
+    "plan"
+   ]
+  },
+  {
+   "at": "fix@files",
+   "do": "pulse",
+   "target": "gen"
+  },
+  {
+   "at": "bait:start",
+   "do": "hide",
+   "target": [
+    "gen",
+    "plan"
+   ],
+   "dur": 0.25
+  },
+  {
+   "at": "bait:start",
+   "do": "show",
+   "target": "baitq",
+   "anim": "pop",
+   "dur": 0.4
+  },
+  {
+   "at": "bait@memory",
+   "do": "show",
+   "target": [
+    "yesbox",
+    "nobox"
+   ],
+   "anim": "slide_up",
+   "dur": 0.4,
+   "stagger": 0.1
+  },
+  {
+   "at": "bait@Comment",
+   "do": "pulse",
+   "target": [
+    "yesbox",
+    "nobox"
+   ]
+  },
+  {
+   "at": "bait@below",
+   "do": "pulse",
+   "target": "baitq"
+  },
+  {
+   "at": "follow:start",
+   "do": "show",
+   "target": [
+    "follow",
+    "tags"
+   ],
+   "anim": "slide_up",
+   "dur": 0.4,
+   "stagger": 0.1
+  },
+  {
+   "at": "follow@DevOps",
+   "do": "pulse",
+   "target": [
+    "follow",
+    "tags"
+   ]
+  },
+  {
+   "at": "follow@every+0.8",
+   "do": "pulse",
+   "target": [
+    "yesbox",
+    "nobox"
+   ]
+  },
+  {
+   "at": "follow@every+1.8",
+   "do": "pulse",
+   "target": "tags"
+  },
+  {
+   "at": "hook@node",
+   "do": "pulse",
+   "target": "sub"
+  },
+  {
+   "at": "bug@volumes",
+   "do": "pulse",
+   "target": "xmark"
+  },
+  {
+   "at": "bug@fills",
+   "do": "pulse",
+   "target": "xmark"
+  },
+  {
+   "at": "why@pressure",
+   "do": "pulse",
+   "target": "term"
+  },
+  {
+   "at": "why@pods",
+   "do": "pulse",
+   "target": "term"
+  },
+  {
+   "at": "fix@requests",
+   "do": "pulse",
+   "target": "term"
+  },
+  {
+   "at": "fix@Give",
+   "do": "pulse",
+   "target": "ok"
+  },
+  {
+   "at": "bait@CPU",
+   "do": "pulse",
+   "target": "baitq"
+  }
+ ],
+ "end_card": {
+  "segment": "follow",
+  "line1": "FOLLOW ME",
+  "line2": "{{1 DEVOPS FIX DAILY}}",
+  "line3": "#Kubernetes #DevOps #SRE"
+ }
+}
