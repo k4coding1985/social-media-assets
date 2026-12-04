@@ -1,0 +1,58 @@
+{
+ "slug": "javascript-array-n-map-empty-slots-array-from",
+ "series": "JS Gotchas #10",
+ "next": 11,
+ "handle": "@K4CODING",
+ "title": "Array(5).map() returns empty slots",
+ "hook": "5 SLOTS. MAP RAN 0 TIMES.",
+ "accent": "#FFC857",
+ "watermark": "JS",
+ "topic_card": 1.8,
+ "question": "Array.from or fill().map()?",
+ "fact_source": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map (callbackFn is invoked only for array indexes which have assigned values; it is not invoked for empty slots in sparse arrays) + https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/Array (Array(arrayLength) creates an array of empty slots) + https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/from (Array.from({ length }, mapFn) sequence generator); terminal output reproduced with node v24.22.1",
+ "voice": {"ref": "/workspace/ingress/work/tts2/ref_am_michael.wav", "exaggeration": 0.45, "cfg_weight": 0.4, "seed": 900},
+ "scenes": [
+  {"id": "hook", "bg": "#1F3A5F", "icon": "bug", "motion": "popin", "tags": ["THE BUG"],
+   "headline": "Your map never ran", "sub": "Array(5).map(...) -> [ <5 empty items> ]",
+   "illustration": {"type": "terminal", "title": "node", "lines": ["$ Array(5).map((_, i) => i + 1)", "[ <5 empty items> ]"], "chips": [{"text": "EMPTY", "color": "red"}]},
+   "voice": "You mapped over Array of five, and got back nothing but empty slots.",
+   "caption": "You mapped over Array(5), and got back nothing but empty slots."},
+  {"id": "why", "bg": "#7A2E4D", "icon": "code", "motion": "slide", "tags": ["WHY", "MDN DOCS"],
+   "headline": "map skips empty slots",
+   "illustration": {"type": "laptop", "ok": false, "chips": [{"text": "LENGTH: 5", "color": "cyan"}, {"text": "VALUES: NONE", "color": "red"}, {"text": "MAP CALLS: 0", "color": "red"}]},
+   "code": {"file": "pages.js", "lines": ["Array(5)", "  .map((_, i) => i + 1)", "// callback never runs"], "bad": [1], "mark_at": 1.6, "stamp": {"text": "0 CALLS", "color": "red"}},
+   "voice": "Array of five only sets the length. The slots are empty, and map skips empty slots completely.",
+   "caption": "Array(5) only sets the length. The slots are empty, and map skips empty slots completely."},
+  {"id": "bait", "type": "question", "bg": "#4A2C6B", "icon": "question", "tags": ["YOUR TURN"],
+   "voice": "Do you reach for Array dot from, or fill then map? Comment your answer.",
+   "caption": "Do you reach for Array.from, or fill() then map()? Comment your answer.",
+   "yes": "ARRAY.FROM", "no": "FILL + MAP"},
+  {"id": "follow", "type": "end", "bg": "#12233B", "icon": "follow",
+   "illustration": {"type": "terminal", "title": "node", "lines": ["$ Array(5).map((_, i) => i + 1)", "[ <5 empty items> ]"], "chips": [{"text": "EMPTY", "color": "red"}]},
+   "voice": "Follow K four coding for part eleven.", "caption": "Follow K4Coding for part 11."}
+ ],
+ "terminal": {
+  "after": "why",
+  "title": "pages  —  zsh  —  node",
+  "broken_cmd": ["node -p \"Array(5)", "  .map((_, i) => i + 1)\""],
+  "error_lines": [{"text": "[ <5 empty items> ]", "hl": "red"}],
+  "fix_cmd": ["node -p \"Array.from(", "  { length: 5 },", "  (_, i) => i + 1)\""],
+  "success_lines": ["[ 1, 2, 3, 4, 5 ]"],
+  "beats": {
+   "broken":  {"headline": "Map over Array(5)", "voice": "You run Array of five, dot map.", "caption": "You run Array(5).map()."},
+   "error":   {"headline": "5 empty items", "voice": "Node prints five empty items. Your callback never ran.", "caption": "Node prints [ <5 empty items> ]. Your callback never ran."},
+   "fix":     {"headline": "Use Array.from", "voice": "Use Array dot from, with a length and a callback.", "caption": "Use Array.from, with a length and a callback."},
+   "success": {"headline": "[ 1, 2, 3, 4, 5 ]", "voice": "Now you get one through five, every slot filled.", "caption": "Now you get 1 through 5, every slot filled."}
+  }
+ },
+ "variants": {
+  "facebook": {
+   "title": "Why Array(5).map() never runs",
+   "hook": "YOUR MAP CALLBACK NEVER RAN.",
+   "scenes": {
+    "hook": {"voice": "Your map callback never ran, not even once. Here is why, and the clean fix.", "caption": "Your map callback never ran, not even once. Here's why, and the clean fix.", "headline": "map() did nothing"}
+   }
+  }
+ },
+ "cover_illustration": {"type": "terminal", "title": "node", "lines": ["$ Array(5).map((_, i) => i + 1)", "[ <5 empty items> ]"], "chips": [{"text": "EMPTY", "color": "red"}]}
+}
