@@ -10,39 +10,164 @@
  "topic_card": 1.8,
  "question": "Dates in JSON: ISO string or Unix time?",
  "fact_source": "https://docs.python.org/3/library/json.html (conversion table: dict, list, tuple, str, int, float, True/False/None; default: a function called for objects that can't otherwise be serialized, should return a JSON encodable version) ; terminal output reproduced with Python 3.13.5 on the box",
- "voice": {"ref": "/workspace/ingress/work/tts2/ref_am_michael.wav", "exaggeration": 0.45, "cfg_weight": 0.4, "seed": 900},
+ "voice": {
+  "ref": "/workspace/ingress/work/tts2/ref_am_michael.wav",
+  "exaggeration": 0.45,
+  "cfg_weight": 0.4,
+  "seed": 900
+ },
  "scenes": [
-  {"id": "hook", "bg": "#1F3A5F", "icon": "bug", "motion": "popin", "tags": ["THE BUG"],
-   "headline": "Your API crashed on a date", "sub": "json.dumps(row) -> TypeError",
-   "illustration": {"type": "terminal", "title": "python3", "lines": ["$ python3 api.py", "TypeError: Object of type", "datetime is not JSON serializable"], "chips": [{"text": "500 ERROR", "color": "red"}]},
+  {
+   "id": "hook",
+   "bg": "#1F3A5F",
+   "icon": "bug",
+   "motion": "popin",
+   "tags": [
+    "THE BUG"
+   ],
+   "headline": "Your API crashed on a date",
+   "sub": "json.dumps(row) -> TypeError",
+   "illustration": {
+    "type": "terminal",
+    "title": "python3",
+    "lines": [
+     "$ python3 api.py",
+     "TypeError: Object of type",
+     "datetime is not JSON serializable"
+    ],
+    "chips": [
+     {
+      "text": "500 ERROR",
+      "color": "red"
+     }
+    ]
+   },
    "voice": "Your API just crashed, returning one simple date field.",
-   "caption": "Your API just crashed, returning one simple date field."},
-  {"id": "why", "bg": "#7A2E4D", "icon": "code", "motion": "slide", "tags": ["WHY", "PYTHON DOCS"],
+   "caption": "Your API just crashed, returning one simple date field."
+  },
+  {
+   "id": "why",
+   "bg": "#7A2E4D",
+   "icon": "code",
+   "motion": "slide",
+   "tags": [
+    "WHY",
+    "PYTHON DOCS"
+   ],
    "headline": "json only knows basic types",
-   "illustration": {"type": "laptop", "ok": false, "chips": [{"text": "DICT, LIST, STR, NUMBER: OK", "color": "cyan"}, {"text": "DATETIME: NO", "color": "red"}]},
-   "code": {"file": "api.py", "lines": ["row = {\"at\": datetime(...)}", "json.dumps(row)", "# TypeError"], "bad": [1], "mark_at": 1.6, "stamp": {"text": "CRASH", "color": "red"}},
-   "voice": "Python's json module only knows basic types, like dicts, lists, strings and numbers. A datetime is not one of them.",
-   "caption": "Python's json module only knows basic types, like dicts, lists, strings and numbers. A datetime is not one of them."},
-  {"id": "bait", "type": "question", "bg": "#4A2C6B", "icon": "question", "tags": ["YOUR TURN"],
-   "voice": "In your API, do you send dates as strings, or as Unix timestamps? Comment your answer.",
-   "caption": "In your API, do you send dates as ISO strings, or as Unix timestamps? Comment your answer.",
-   "yes": "ISO STRING", "no": "UNIX TIME"},
-  {"id": "follow", "type": "end", "bg": "#12233B", "icon": "follow",
-   "illustration": {"type": "terminal", "title": "python3", "lines": ["$ python3 api.py", "TypeError: Object of type", "datetime is not JSON serializable"], "chips": [{"text": "500 ERROR", "color": "red"}]},
-   "voice": "Follow K four coding for part eleven.", "caption": "Follow K4Coding for part 11."}
+   "illustration": {
+    "type": "laptop",
+    "ok": false,
+    "chips": [
+     {
+      "text": "DICT, LIST, STR, NUMBER: OK",
+      "color": "cyan"
+     },
+     {
+      "text": "DATETIME: NO",
+      "color": "red"
+     }
+    ]
+   },
+   "code": {
+    "file": "api.py",
+    "lines": [
+     "row = {\"at\": datetime(...)}",
+     "json.dumps(row)",
+     "# TypeError"
+    ],
+    "bad": [
+     1
+    ],
+    "mark_at": 1.6,
+    "stamp": {
+     "text": "CRASH",
+     "color": "red"
+    }
+   },
+   "voice": "The json module only handles basic types, like dicts, lists, strings and numbers. A datetime is not one.",
+   "caption": "The json module only handles basic types, like dicts, lists, strings and numbers. A datetime is not one."
+  },
+  {
+   "id": "bait",
+   "type": "question",
+   "bg": "#4A2C6B",
+   "icon": "question",
+   "tags": [
+    "YOUR TURN"
+   ],
+   "voice": "Do you send API dates as strings, or Unix timestamps? Comment your answer.",
+   "caption": "Do you send API dates as ISO strings, or Unix timestamps? Comment your answer.",
+   "yes": "ISO STRING",
+   "no": "UNIX TIME"
+  },
+  {
+   "id": "follow",
+   "type": "end",
+   "bg": "#12233B",
+   "icon": "follow",
+   "illustration": {
+    "type": "terminal",
+    "title": "python3",
+    "lines": [
+     "$ python3 api.py",
+     "TypeError: Object of type",
+     "datetime is not JSON serializable"
+    ],
+    "chips": [
+     {
+      "text": "500 ERROR",
+      "color": "red"
+     }
+    ]
+   },
+   "voice": "Follow K four coding for part eleven.",
+   "caption": "Follow K4Coding for part 11."
+  }
  ],
  "terminal": {
   "after": "why",
   "title": "api  —  zsh  —  python3",
-  "broken_cmd": ["python3 -c \"from api import *;", "  print(json.dumps(row))\""],
-  "error_lines": ["Traceback (most recent call last):", {"text": "TypeError: Object of type datetime is not JSON serializable", "hl": "red"}],
-  "fix_cmd": ["python3 -c \"from api import *;", "  print(json.dumps(row,", "  default=str))\""],
-  "success_lines": ["{\"id\": 7, \"at\": \"2026-12-05 13:00:00\"}"],
+  "broken_cmd": [
+   "python3 -c \"from api import *;",
+   "  print(json.dumps(row))\""
+  ],
+  "error_lines": [
+   "Traceback (most recent call last):",
+   {
+    "text": "TypeError: Object of type datetime is not JSON serializable",
+    "hl": "red"
+   }
+  ],
+  "fix_cmd": [
+   "python3 -c \"from api import *;",
+   "  print(json.dumps(row,",
+   "  default=str))\""
+  ],
+  "success_lines": [
+   "{\"id\": 7, \"at\": \"2026-12-05 13:00:00\"}"
+  ],
   "beats": {
-   "broken":  {"headline": "Dump the row", "voice": "You dump the row to JSON.", "caption": "You dump the row with json.dumps."},
-   "error":   {"headline": "TypeError", "voice": "Type error. Object of type datetime is not JSON serializable.", "caption": "TypeError: Object of type datetime is not JSON serializable."},
-   "fix":     {"headline": "Add default=str", "voice": "Pass default equals string to json dumps.", "caption": "Pass default=str to json.dumps."},
-   "success": {"headline": "Clean JSON", "voice": "Now the date becomes a string, and the response is clean JSON.", "caption": "Now the date becomes a string, and the response is clean JSON."}
+   "broken": {
+    "headline": "Dump the row",
+    "voice": "You dump the row to JSON.",
+    "caption": "You dump the row with json.dumps."
+   },
+   "error": {
+    "headline": "TypeError",
+    "voice": "Type error. Object of type datetime is not JSON serializable.",
+    "caption": "TypeError: Object of type datetime is not JSON serializable."
+   },
+   "fix": {
+    "headline": "Add default=str",
+    "voice": "Pass default equals string to json dumps.",
+    "caption": "Pass default=str to json.dumps."
+   },
+   "success": {
+    "headline": "Clean JSON",
+    "voice": "Now the date becomes a string, and the response is clean JSON.",
+    "caption": "Now the date becomes a string, and the response is clean JSON."
+   }
   }
  },
  "variants": {
@@ -50,9 +175,27 @@
    "title": "Fix: json.dumps crashes on datetime",
    "hook": "YOUR JSON DUMP JUST CRASHED.",
    "scenes": {
-    "hook": {"voice": "Your JSON dump crashed on a single date. Here is the one line fix.", "caption": "Your JSON dump crashed on a single date. Here's the one-line fix.", "headline": "json.dumps() crashed"}
+    "hook": {
+     "voice": "Your JSON dump crashed on one date. Here is the one line fix.",
+     "caption": "Your JSON dump crashed on one date. Here's the one-line fix.",
+     "headline": "json.dumps() crashed"
+    }
    }
   }
  },
- "cover_illustration": {"type": "terminal", "title": "python3", "lines": ["$ python3 api.py", "TypeError: Object of type", "datetime is not JSON serializable"], "chips": [{"text": "500 ERROR", "color": "red"}]}
+ "cover_illustration": {
+  "type": "terminal",
+  "title": "python3",
+  "lines": [
+   "$ python3 api.py",
+   "TypeError: Object of type",
+   "datetime is not JSON serializable"
+  ],
+  "chips": [
+   {
+    "text": "500 ERROR",
+    "color": "red"
+   }
+  ]
+ }
 }
