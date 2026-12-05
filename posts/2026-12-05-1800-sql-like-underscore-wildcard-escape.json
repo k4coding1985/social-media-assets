@@ -1,0 +1,244 @@
+{
+ "slug": "sql-like-underscore-wildcard-escape",
+ "series": "SQL BUGS #12",
+ "next": 13,
+ "handle": "@K4CODING",
+ "title": "SQL LIKE: the underscore is a wildcard",
+ "hook": "SEARCHED DEV_. GOT DEVOPS.",
+ "accent": "#5BC0EB",
+ "watermark": "SQL",
+ "topic_card": 1.8,
+ "question": "Literal _: ESCAPE or regex?",
+ "fact_source": "https://www.sqlite.org/lang_expr.html#like (an underscore in the LIKE pattern matches any single character; the optional ESCAPE clause makes the following _ or % match literally) + https://www.postgresql.org/docs/current/functions-matching.html#FUNCTIONS-LIKE (_ matches any single character; to match a literal underscore precede it with the escape character); terminal output reproduced with sqlite3 3.46.1 on the box",
+ "voice": {
+  "ref": "/workspace/ingress/work/tts2/ref_am_michael.wav",
+  "exaggeration": 0.45,
+  "cfg_weight": 0.4,
+  "seed": 1205
+ },
+ "scenes": [
+  {
+   "id": "hook",
+   "bg": "#1F3A5F",
+   "icon": "database",
+   "motion": "popin",
+   "tags": [
+    "THE BUG"
+   ],
+   "headline": "Your search matched devops",
+   "sub": "LIKE 'dev_%' = 4 rows, not 2",
+   "illustration": {
+    "type": "table",
+    "columns": [
+     "name",
+     "wanted?"
+    ],
+    "rows": [
+     [
+      "dev_anna",
+      "yes"
+     ],
+     [
+      "devops",
+      "NO"
+     ],
+     [
+      "dev_raj",
+      "yes"
+     ],
+     [
+      "developer",
+      "NO"
+     ]
+    ],
+    "chips": [
+     {
+      "text": "4 ROWS, NOT 2",
+      "color": "red"
+     }
+    ]
+   },
+   "voice": "Your search for dev underscore names also matched developer by mistake.",
+   "caption": "Your search for dev_ names also matched developer by mistake."
+  },
+  {
+   "id": "why",
+   "bg": "#7A2E4D",
+   "icon": "bug",
+   "motion": "slide",
+   "tags": [
+    "WHY",
+    "SQL DOCS"
+   ],
+   "headline": "_ matches ANY one character",
+   "illustration": {
+    "type": "database",
+    "bubble": "_",
+    "chips": [
+     {
+      "text": "_ = ANY CHAR",
+      "color": "red"
+     }
+    ]
+   },
+   "code": {
+    "file": "search.sql",
+    "lines": [
+     "SELECT name FROM users",
+     "WHERE name LIKE 'dev_%';",
+     "-- _ is a wildcard"
+    ],
+    "bad": [
+     1
+    ],
+    "mark_at": 1.4,
+    "stamp": {
+     "text": "devops MATCHES",
+     "color": "red"
+    }
+   },
+   "voice": "In like patterns, the underscore is a wildcard. It matches any single character.",
+   "caption": "In LIKE patterns, _ is a wildcard. It matches any single character."
+  },
+  {
+   "id": "bait",
+   "type": "question",
+   "bg": "#4A2C6B",
+   "icon": "question",
+   "tags": [
+    "YOUR TURN"
+   ],
+   "voice": "For a literal underscore, do you use escape, or a regex? Comment your answer.",
+   "caption": "For a literal underscore, do you use ESCAPE or a regex? Comment your answer.",
+   "yes": "ESCAPE",
+   "no": "REGEX"
+  },
+  {
+   "id": "follow",
+   "type": "end",
+   "bg": "#12233B",
+   "icon": "follow",
+   "illustration": {
+    "type": "table",
+    "columns": [
+     "name",
+     "wanted?"
+    ],
+    "rows": [
+     [
+      "dev_anna",
+      "yes"
+     ],
+     [
+      "devops",
+      "NO"
+     ],
+     [
+      "dev_raj",
+      "yes"
+     ],
+     [
+      "developer",
+      "NO"
+     ]
+    ],
+    "chips": [
+     {
+      "text": "4 ROWS, NOT 2",
+      "color": "red"
+     }
+    ]
+   },
+   "voice": "Follow K four coding for part thirteen.",
+   "caption": "Follow K4Coding for part 13."
+  }
+ ],
+ "terminal": {
+  "after": "why",
+  "title": "app  —  zsh  —  sqlite3",
+  "broken_cmd": [
+   "sqlite3 a.db \"SELECT name",
+   " FROM users",
+   " WHERE name LIKE 'dev_%'\""
+  ],
+  "error_lines": [
+   {
+    "text": "dev_anna",
+    "hl": false
+   },
+   {
+    "text": "devops",
+    "hl": "red"
+   },
+   {
+    "text": "dev_raj",
+    "hl": false
+   },
+   {
+    "text": "developer",
+    "hl": "red"
+   }
+  ],
+  "fix_cmd": [
+   "sqlite3 a.db \"SELECT name",
+   " FROM users WHERE name",
+   " LIKE 'dev\\_%' ESCAPE '\\'\""
+  ],
+  "success_lines": [
+   "dev_anna",
+   "dev_raj"
+  ],
+  "beats": {
+   "broken": {
+    "headline": "Search dev_ names",
+    "voice": "You search names like dev underscore percent.",
+    "caption": "You search names LIKE 'dev_%'."
+   },
+   "error": {
+    "headline": "4 rows, 2 are wrong",
+    "voice": "Four rows come back. Devops and developer sneak in.",
+    "caption": "4 rows come back. devops and developer sneak in."
+   },
+   "fix": {
+    "headline": "Escape the underscore",
+    "voice": "Escape the underscore with a backslash and an escape clause.",
+    "caption": "Escape the _ with a backslash and an ESCAPE clause."
+   },
+   "success": {
+    "headline": "Only 2 real matches",
+    "voice": "Now only the two real dev underscore names match.",
+    "caption": "Now only the 2 real dev_ names match."
+   }
+  }
+ },
+ "variants": {
+  "facebook": {
+   "title": "Why LIKE 'dev_%' also matches devops",
+   "hook": "WANTED 2 ROWS. GOT 4.",
+   "scenes": {
+    "hook": {
+     "voice": "You wanted two users, but your like search returned four.",
+     "caption": "You wanted 2 users, but your LIKE search returned 4.",
+     "headline": "Wanted 2 rows, got 4"
+    }
+   }
+  }
+ },
+ "cover_illustration": {
+  "type": "terminal",
+  "title": "sqlite3",
+  "lines": [
+   "$ ... WHERE name LIKE 'dev_%'",
+   "dev_anna",
+   "devops",
+   "dev_raj",
+   "developer"
+  ],
+  "chips": [
+   {
+    "text": "4 ROWS, NOT 2",
+    "color": "red"
+   }
+  ]
+ }
+}
