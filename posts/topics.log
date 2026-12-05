@@ -51,3 +51,4 @@
 2026-12-03 2100 SQL Bugs #11 sql-null-concat-wipes-string-concat-ws 2D
 2026-12-04 1800 Git Mistakes #10 git-push-src-refspec-main-does-not-match-any-branch-m 2D
 2026-12-04 2100 JS Gotchas #10 javascript-array-n-map-empty-slots-array-from 2D
+2026-12-05 1300 Backend Basics #10 python-json-datetime-not-serializable-default-str 2D
