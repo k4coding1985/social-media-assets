@@ -1,0 +1,61 @@
+{
+ "slug": "sql-upsert-on-conflict-unique-constraint-failed",
+ "series": "SQL BUGS #13",
+ "next": 14,
+ "handle": "@K4CODING",
+ "title": "SQL upsert: fix UNIQUE constraint failed",
+ "hook": "SAME EMAIL. INSERT CRASHED.",
+ "accent": "#5BC0EB",
+ "watermark": "SQL",
+ "topic_card": 1.8,
+ "question": "Upsert or select first?",
+ "fact_source": "https://www.sqlite.org/lang_upsert.html (ON CONFLICT DO UPDATE runs instead of failing when the insert would violate the conflict target uniqueness constraint; SQLite 3.24.0+) + https://www.postgresql.org/docs/current/sql-insert.html#SQL-ON-CONFLICT ; terminal output reproduced with sqlite3 3.46.1 on the box",
+ "voice": {"ref": "/workspace/ingress/work/tts2/ref_am_michael.wav", "exaggeration": 0.45, "cfg_weight": 0.4, "seed": 1206},
+ "scenes": [
+  {"id": "hook", "bg": "#1F3A5F", "icon": "database", "motion": "popin", "tags": ["THE BUG"],
+   "headline": "Second signup crashed", "sub": "UNIQUE constraint failed",
+   "illustration": {"type": "table", "columns": ["email", "visits"], "rows": [["raj@k4.dev", "1"], ["raj@k4.dev", "CRASH"]],
+     "chips": [{"text": "UNIQUE FAILED", "color": "red"}]},
+   "voice": "Your second signup crashed with a unique constraint error.",
+   "caption": "Your second signup crashed with a UNIQUE constraint error."},
+  {"id": "why", "bg": "#7A2E4D", "icon": "bug", "motion": "slide", "tags": ["WHY", "SQL DOCS"],
+   "headline": "email is UNIQUE",
+   "illustration": {"type": "database", "bubble": "1 ROW", "chips": [{"text": "DUPLICATE KEY", "color": "red"}]},
+   "code": {"file": "signup.sql", "lines": ["CREATE TABLE users(", "  email TEXT UNIQUE,", "  visits INT);"], "bad": [1], "mark_at": 1.4,
+     "stamp": {"text": "NO DUPLICATES", "color": "red"}},
+   "voice": "The email column is unique, so a plain insert of the same email fails the whole statement.",
+   "caption": "The email column is UNIQUE, so a plain INSERT of the same email fails the whole statement."},
+  {"id": "bait", "type": "question", "bg": "#4A2C6B", "icon": "question", "tags": ["YOUR TURN"],
+   "voice": "For duplicates, do you upsert, or select first, then insert? Comment your answer.",
+   "caption": "For duplicates, do you UPSERT, or SELECT first, then INSERT? Comment your answer.",
+   "yes": "UPSERT", "no": "SELECT FIRST"},
+  {"id": "follow", "type": "end", "bg": "#12233B", "icon": "follow",
+   "illustration": {"type": "table", "columns": ["email", "visits"], "rows": [["raj@k4.dev", "1"], ["raj@k4.dev", "CRASH"]],
+     "chips": [{"text": "UNIQUE FAILED", "color": "red"}]},
+   "voice": "Follow K four coding for part fourteen.", "caption": "Follow K4Coding for part 14."}
+ ],
+ "terminal": {
+  "after": "why",
+  "title": "app  —  zsh  —  sqlite3",
+  "broken_cmd": ["sqlite3 a.db \"INSERT INTO users", " VALUES('raj@k4.dev',1)\""],
+  "error_lines": [{"text": "Error: stepping, UNIQUE", "hl": "red"}, {"text": "  constraint failed:", "hl": "red"}, {"text": "  users.email (19)", "hl": "red"}],
+  "fix_cmd": ["sqlite3 a.db \"INSERT INTO users", " VALUES('raj@k4.dev',1)", " ON CONFLICT(email) DO UPDATE", " SET visits=visits+1", " RETURNING *\""],
+  "success_lines": ["raj@k4.dev|2"],
+  "beats": {
+   "broken": {"headline": "Insert the same email", "voice": "You insert the same email again.", "caption": "You INSERT the same email again."},
+   "error": {"headline": "UNIQUE constraint failed", "voice": "Unique constraint failed. The row already exists.", "caption": "UNIQUE constraint failed. The row already exists."},
+   "fix": {"headline": "ON CONFLICT DO UPDATE", "voice": "Add on conflict, do update, and bump the visits counter.", "caption": "Add ON CONFLICT DO UPDATE and bump the visits counter."},
+   "success": {"headline": "No crash: visits = 2", "voice": "No crash. The same row now shows two visits.", "caption": "No crash. The same row now shows 2 visits."}
+  }
+ },
+ "variants": {
+  "facebook": {
+   "title": "Stop duplicate inserts from crashing your app",
+   "hook": "2ND SIGNUP BLEW UP.",
+   "scenes": {
+    "hook": {"voice": "A returning user signed up again, and your insert blew up.", "caption": "A returning user signed up again, and your INSERT blew up.", "headline": "Returning user, crash"}
+   }
+  }
+ },
+ "cover_illustration": {"type": "terminal", "title": "sqlite3", "lines": ["$ INSERT INTO users ...", "Error: UNIQUE", "constraint failed"], "chips": [{"text": "CRASH", "color": "red"}]}
+}

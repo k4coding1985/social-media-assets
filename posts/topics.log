@@ -55,3 +55,4 @@
 2026-12-05 1800 SQL Bugs #12 sql-like-underscore-wildcard-escape 2D
 2026-12-05 2100 Git Mistakes #11 git-refusing-to-merge-unrelated-histories 2D
 2026-12-06 1300 JS Gotchas #11 javascript-typeof-null-object-check-null-first 2D
+2026-12-06 1800 SQL Bugs #13 sql-upsert-on-conflict-unique-constraint-failed 2D
