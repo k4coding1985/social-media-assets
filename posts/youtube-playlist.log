@@ -11,3 +11,4 @@
 2026-12-03 | n8ZXTbOAim0 | How Kubernetes Survives Massive Traffic Spikes | FB 6b10f6b3f0f85dd52c57cd07 | LinkedIn 6b10f6b36393f7b525ded8cd
 2026-12-04 | PD-OeKWQ4lA | Stop Scaling Kubernetes Blindly: HPA vs VPA Explained | FB 6b1246b0714919c4a86c2a64 | LinkedIn 6b1246b15d26d3b54c0603de
 2026-12-05 | 7w7_DRv_AZ4 | Stop Managing State in Pods: The Stateless Architecture Guide | FB 6b1398f9440ea31429601adb | LinkedIn 6b1398fc553e4aa09ceb9320
+2026-12-06 | 5UPCp-xOCQY | The Right Way to Run Stateful Apps in Kubernetes | FB 6b14e99e917a597feb8b8668 | LinkedIn 6b14e9a1b4760ec00e4789fd
