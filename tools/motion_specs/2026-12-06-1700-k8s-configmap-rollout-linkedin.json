@@ -1,0 +1,558 @@
+{
+ "slug": "2026-12-06-1700-k8s-configmap-rollout-linkedin",
+ "watermark": "",
+ "voice": {
+  "name": "en-IN-NeerjaExpressiveNeural",
+  "rate": "+5%",
+  "pitch": "+0Hz"
+ },
+ "captions": {
+  "enabled": true,
+  "keywords": [
+   "ConfigMap",
+   "restart",
+   "subPath",
+   "rollout",
+   "checksum",
+   "environment variables"
+  ],
+  "keyword_color": "yellow",
+  "max_chars": 30
+ },
+ "cover_at": "fix@checksum+0.3",
+ "tail": 1.8,
+ "chapters": [
+  {
+   "id": "hook",
+   "text": "{{STALE}} CONFIG",
+   "color": "red"
+  },
+  {
+   "id": "bug",
+   "at": "bug:start",
+   "text": "{{NO}} RESTART",
+   "color": "red"
+  },
+  {
+   "id": "why",
+   "at": "why:start",
+   "text": "{{SUBPATH}} TRAP",
+   "color": "red"
+  },
+  {
+   "id": "fix",
+   "at": "fix:start",
+   "text": "{{ROLL}} PODS",
+   "color": "purple"
+  },
+  {
+   "id": "payoff",
+   "at": "fix@checksum",
+   "text": "{{CHECKSUM}}",
+   "color": "cyan"
+  },
+  {
+   "id": "bait",
+   "at": "bait:start",
+   "text": "WHICH {{ONE}}?",
+   "color": "yellow"
+  }
+ ],
+ "voiceover": [
+  {
+   "id": "hook",
+   "text": "You changed the ConfigMap. Your pods still run the old config."
+  },
+  {
+   "id": "bug",
+   "text": "Pods do not restart when a ConfigMap changes. Environment variables are read only when the container starts."
+  },
+  {
+   "id": "why",
+   "text": "Mounted volumes refresh after a short delay, but a subPath mount never updates."
+  },
+  {
+   "id": "fix",
+   "text": "Roll the pods. Run kubectl rollout restart, or add a checksum annotation so every config change triggers a rollout."
+  },
+  {
+   "id": "bait",
+   "text": "Rollout restart, or checksum annotation? Comment below."
+  },
+  {
+   "id": "follow",
+   "text": "Follow me for one DevOps fix every day."
+  }
+ ],
+ "elements": [
+  {
+   "id": "sub",
+   "type": "text",
+   "x": 540,
+   "y": 430,
+   "text": "ConfigMap: {{updated}}",
+   "font": "sans",
+   "size": 44,
+   "weight": "ExtraBold",
+   "color": "white",
+   "hl": "red",
+   "upper": true,
+   "start_visible": true
+  },
+  {
+   "id": "term",
+   "type": "code",
+   "x": 540,
+   "y": 860,
+   "w": 1020,
+   "size": 40,
+   "min_lines": 3,
+   "title": "terminal",
+   "hl": "red",
+   "border": "red",
+   "lines": [
+    "kubectl apply -f cm.yaml",
+    "{{configmap/app configured}}",
+    "# pods: old config"
+   ],
+   "start_visible": true
+  },
+  {
+   "id": "xmark",
+   "type": "badge",
+   "kind": "x",
+   "x": 540,
+   "y": 560,
+   "r": 56,
+   "color": "red"
+  },
+  {
+   "id": "panic",
+   "type": "text",
+   "x": 540,
+   "y": 760,
+   "text": "{{no}} restart",
+   "font": "sans",
+   "size": 52,
+   "weight": "ExtraBold",
+   "color": "white",
+   "hl": "red",
+   "upper": true
+  },
+  {
+   "id": "gone",
+   "type": "badge",
+   "kind": "stamp",
+   "text": "STALE",
+   "x": 540,
+   "y": 560,
+   "size": 48,
+   "color": "red"
+  },
+  {
+   "id": "ok",
+   "type": "badge",
+   "kind": "check",
+   "x": 540,
+   "y": 520,
+   "r": 48,
+   "color": "cyan",
+   "label": "Roll the pods",
+   "label_size": 44
+  },
+  {
+   "id": "plan",
+   "type": "window",
+   "x": 540,
+   "y": 1240,
+   "w": 960,
+   "h": 200,
+   "title": "Deployment template",
+   "status": "cyan",
+   "body": "{{checksum/config}}",
+   "body_size": 42,
+   "hl": "cyan",
+   "border": "cyan"
+  },
+  {
+   "id": "gen",
+   "type": "code",
+   "x": 540,
+   "y": 900,
+   "w": 1020,
+   "size": 38,
+   "min_lines": 3,
+   "title": "terminal",
+   "hl": "purple",
+   "border": "purple",
+   "lines": [
+    "# config changed",
+    "{{new pods roll out}}",
+    "# old pods drain"
+   ]
+  },
+  {
+   "id": "baitq",
+   "type": "text",
+   "x": 540,
+   "y": 560,
+   "text": "{{restart}} or checksum?",
+   "font": "marker",
+   "size": 50,
+   "color": "white",
+   "hl": "yellow",
+   "upper": true
+  },
+  {
+   "id": "yesbox",
+   "type": "window",
+   "x": 330,
+   "y": 880,
+   "w": 380,
+   "h": 200,
+   "title": "",
+   "body": "{{RESTART}}",
+   "body_size": 56,
+   "hl": "cyan",
+   "border": "cyan",
+   "status": "cyan"
+  },
+  {
+   "id": "nobox",
+   "type": "window",
+   "x": 750,
+   "y": 880,
+   "w": 380,
+   "h": 200,
+   "title": "",
+   "body": "{{CHECKSUM}}",
+   "body_size": 56,
+   "hl": "yellow",
+   "border": "yellow",
+   "status": "yellow"
+  },
+  {
+   "id": "follow",
+   "type": "text",
+   "x": 540,
+   "y": 1110,
+   "text": "Follow me for {{one DevOps fix}} every day",
+   "font": "sans",
+   "size": 44,
+   "weight": "ExtraBold",
+   "color": "white",
+   "hl": "cyan",
+   "upper": false
+  },
+  {
+   "id": "tags",
+   "type": "text",
+   "x": 540,
+   "y": 1240,
+   "text": "#Kubernetes #DevOps #Helm",
+   "font": "sans",
+   "size": 44,
+   "weight": "Bold",
+   "color": "white",
+   "hl": "purple",
+   "upper": false
+  }
+ ],
+ "timeline": [
+  {
+   "at": 0,
+   "do": "type",
+   "target": "term",
+   "dur": 0.01
+  },
+  {
+   "at": 0.15,
+   "do": "color",
+   "target": [
+    "term",
+    "term:hl"
+   ],
+   "color": "red",
+   "dur": 0.25,
+   "sfx": "alert"
+  },
+  {
+   "at": 0.3,
+   "do": "shake",
+   "target": "term",
+   "dur": 0.45
+  },
+  {
+   "at": "hook@ConfigMap",
+   "do": "pulse",
+   "target": "sub"
+  },
+  {
+   "at": "hook@old",
+   "do": "pulse",
+   "target": "term"
+  },
+  {
+   "at": "bug:start",
+   "do": "hide",
+   "target": [
+    "sub",
+    "term"
+   ],
+   "dur": 0.2
+  },
+  {
+   "at": "bug:start",
+   "do": "show",
+   "target": [
+    "xmark",
+    "panic"
+   ],
+   "anim": "pop",
+   "dur": 0.4,
+   "sfx": "whoosh",
+   "stagger": 0.08
+  },
+  {
+   "at": "bug@restart",
+   "do": "pulse",
+   "target": "xmark"
+  },
+  {
+   "at": "bug@Environment",
+   "do": "pulse",
+   "target": "panic"
+  },
+  {
+   "at": "bug@starts",
+   "do": "shake",
+   "target": "panic",
+   "dur": 0.45
+  },
+  {
+   "at": "bug@read",
+   "do": "pulse",
+   "target": "xmark"
+  },
+  {
+   "at": "why:start",
+   "do": "hide",
+   "target": [
+    "xmark",
+    "panic"
+   ],
+   "dur": 0.25
+  },
+  {
+   "at": "why:start",
+   "do": "show",
+   "target": "term",
+   "anim": "slide_up",
+   "dur": 0.4
+  },
+  {
+   "at": "why:start",
+   "do": "swap",
+   "target": "term",
+   "type_dur": 1,
+   "lines": [
+    "# env vars: need restart",
+    "{{volume: refreshes later}}",
+    "# subPath: never updates"
+   ]
+  },
+  {
+   "at": "why@subPath",
+   "do": "show",
+   "target": "gone",
+   "anim": "pop",
+   "dur": 0.4,
+   "sfx": "alert"
+  },
+  {
+   "at": "why@never",
+   "do": "shake",
+   "target": "term",
+   "dur": 0.5
+  },
+  {
+   "at": "why@updates",
+   "do": "pulse",
+   "target": "gone"
+  },
+  {
+   "at": "fix:start",
+   "do": "hide",
+   "target": "gone",
+   "dur": 0.25
+  },
+  {
+   "at": "fix:start",
+   "do": "swap",
+   "target": "term",
+   "type_dur": 1,
+   "lines": [
+    "kubectl rollout restart",
+    "{{deployment/app}}",
+    "# or checksum annotation"
+   ]
+  },
+  {
+   "at": "fix:start",
+   "do": "color",
+   "target": [
+    "term",
+    "term:hl"
+   ],
+   "color": "cyan",
+   "dur": 0.35
+  },
+  {
+   "at": "fix@Roll",
+   "do": "show",
+   "target": "ok",
+   "anim": "pop",
+   "dur": 0.4,
+   "sfx": "ding"
+  },
+  {
+   "at": "fix@kubectl",
+   "do": "pulse",
+   "target": "term"
+  },
+  {
+   "at": "fix@checksum",
+   "do": "show",
+   "target": "plan",
+   "anim": "pop",
+   "dur": 0.4
+  },
+  {
+   "at": "fix@every",
+   "do": "hide",
+   "target": [
+    "ok",
+    "term"
+   ],
+   "dur": 0.3
+  },
+  {
+   "at": "fix@every",
+   "do": "show",
+   "target": "gen",
+   "anim": "slide_up",
+   "dur": 0.45
+  },
+  {
+   "at": "fix@triggers",
+   "do": "pulse",
+   "target": [
+    "gen",
+    "plan"
+   ]
+  },
+  {
+   "at": "bait:start",
+   "do": "hide",
+   "target": [
+    "gen",
+    "plan"
+   ],
+   "dur": 0.25
+  },
+  {
+   "at": "bait:start",
+   "do": "show",
+   "target": "baitq",
+   "anim": "pop",
+   "dur": 0.4
+  },
+  {
+   "at": "bait@checksum",
+   "do": "show",
+   "target": [
+    "yesbox",
+    "nobox"
+   ],
+   "anim": "slide_up",
+   "dur": 0.4,
+   "stagger": 0.1
+  },
+  {
+   "at": "bait@Comment",
+   "do": "pulse",
+   "target": [
+    "yesbox",
+    "nobox"
+   ]
+  },
+  {
+   "at": "bait@below",
+   "do": "pulse",
+   "target": "baitq"
+  },
+  {
+   "at": "follow:start",
+   "do": "show",
+   "target": [
+    "follow",
+    "tags"
+   ],
+   "anim": "slide_up",
+   "dur": 0.4,
+   "stagger": 0.1
+  },
+  {
+   "at": "follow@DevOps",
+   "do": "pulse",
+   "target": [
+    "follow",
+    "tags"
+   ]
+  },
+  {
+   "at": "follow@every+0.8",
+   "do": "pulse",
+   "target": [
+    "yesbox",
+    "nobox"
+   ]
+  },
+  {
+   "at": "follow@every+1.8",
+   "do": "pulse",
+   "target": "tags"
+  },
+  {
+   "at": "hook@still",
+   "do": "pulse",
+   "target": "sub"
+  },
+  {
+   "at": "why@Mounted",
+   "do": "pulse",
+   "target": "term"
+  },
+  {
+   "at": "fix@annotation",
+   "do": "pulse",
+   "target": "plan"
+  },
+  {
+   "at": "fix@rollout",
+   "do": "pulse",
+   "target": "term"
+  },
+  {
+   "at": "fix@pods",
+   "do": "pulse",
+   "target": "ok"
+  }
+ ],
+ "end_card": {
+  "segment": "follow",
+  "line1": "FOLLOW ME",
+  "line2": "{{1 DEVOPS FIX DAILY}}",
+  "line3": "#Kubernetes #DevOps #Helm"
+ }
+}
