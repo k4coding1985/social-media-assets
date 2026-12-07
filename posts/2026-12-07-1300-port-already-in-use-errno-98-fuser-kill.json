@@ -1,0 +1,203 @@
+{
+ "slug": "port-already-in-use-errno-98-fuser-kill",
+ "series": "Backend Basics #11",
+ "next": 12,
+ "handle": "@K4CODING",
+ "title": "Port 8000: Address already in use",
+ "hook": "SERVER WON'T START. PORT TAKEN.",
+ "accent": "#FFC857",
+ "watermark": "PORT",
+ "topic_card": 1.8,
+ "question": "Port busy: kill the old process or switch port?",
+ "fact_source": "https://man7.org/linux/man-pages/man1/fuser.1.html (fuser NAME/tcp shows PIDs using a port; -k kills processes accessing the file, SIGKILL by default) ; https://man7.org/linux/man-pages/man2/bind.2.html (EADDRINUSE: the given address is already in use) ; https://docs.python.org/3/library/http.server.html ; terminal output reproduced with Python 3.13.5 + psmisc fuser on the box",
+ "voice": {
+  "ref": "/workspace/ingress/work/tts2/ref_am_michael.wav",
+  "exaggeration": 0.45,
+  "cfg_weight": 0.4,
+  "seed": 900
+ },
+ "scenes": [
+  {
+   "id": "hook",
+   "bg": "#1F3A5F",
+   "icon": "bug",
+   "motion": "popin",
+   "tags": [
+    "THE BUG"
+   ],
+   "headline": "Your server won't start",
+   "sub": "port 8000 is already taken",
+   "illustration": {
+    "type": "terminal",
+    "title": "zsh",
+    "lines": [
+     "$ python3 -m http.server 8000",
+     "OSError: [Errno 98]",
+     "Address already in use"
+    ],
+    "chips": [
+     {
+      "text": "PORT TAKEN",
+      "color": "red"
+     }
+    ]
+   },
+   "voice": "Your server will not start, because port eight thousand is already taken.",
+   "caption": "Your server will not start, because port 8000 is already taken."
+  },
+  {
+   "id": "why",
+   "bg": "#7A2E4D",
+   "icon": "code",
+   "motion": "slide",
+   "tags": [
+    "WHY",
+    "ONE PORT, ONE PROCESS"
+   ],
+   "headline": "An old copy is still running",
+   "illustration": {
+    "type": "server_rack",
+    "chips": [
+     {
+      "text": "OLD APP: PORT 8000",
+      "color": "red"
+     },
+     {
+      "text": "NEW APP: BLOCKED",
+      "color": "red"
+     }
+    ]
+   },
+   "code": {
+    "file": "terminal",
+    "lines": [
+     "$ python3 app.py &   # old",
+     "$ python3 app.py     # new",
+     "# bind() -> EADDRINUSE"
+    ],
+    "bad": [
+     1
+    ],
+    "mark_at": 1.6,
+    "stamp": {
+     "text": "BLOCKED",
+     "color": "red"
+    }
+   },
+   "voice": "An old copy of your app is still running in the background, and only one process can listen on a port.",
+   "caption": "An old copy of your app is still running in the background, and only one process can listen on a port."
+  },
+  {
+   "id": "bait",
+   "type": "question",
+   "bg": "#4A2C6B",
+   "icon": "question",
+   "tags": [
+    "YOUR TURN"
+   ],
+   "voice": "Port busy: do you kill the old process, or switch to a new port? Comment your answer.",
+   "caption": "Port busy: do you kill the old process, or switch to a new port? Comment your answer.",
+   "yes": "KILL IT",
+   "no": "NEW PORT"
+  },
+  {
+   "id": "follow",
+   "type": "end",
+   "bg": "#12233B",
+   "icon": "follow",
+   "illustration": {
+    "type": "terminal",
+    "title": "zsh",
+    "lines": [
+     "$ python3 -m http.server 8000",
+     "OSError: [Errno 98]",
+     "Address already in use"
+    ],
+    "chips": [
+     {
+      "text": "PORT TAKEN",
+      "color": "red"
+     }
+    ]
+   },
+   "voice": "Follow K four coding for part twelve.",
+   "caption": "Follow K4Coding for part 12."
+  }
+ ],
+ "terminal": {
+  "after": "why",
+  "title": "api  —  zsh  —  linux",
+  "broken_cmd": "python3 -m http.server 8000",
+  "error_lines": [
+   "Traceback (most recent call last):",
+   "    self.socket.bind(...)",
+   {
+    "text": "OSError: [Errno 98] Address",
+    "hl": "red"
+   },
+   {
+    "text": "  already in use",
+    "hl": "red"
+   }
+  ],
+  "fix_cmd": [
+   "fuser -k 8000/tcp && \\",
+   "  python3 -m http.server 8000"
+  ],
+  "success_lines": [
+   "8000/tcp:            1197006",
+   "Serving HTTP on 0.0.0.0 port 8000",
+   "(http://0.0.0.0:8000/) ..."
+  ],
+  "beats": {
+   "broken": {
+    "headline": "Start the server",
+    "voice": "You start the server again.",
+    "caption": "You start the server again."
+   },
+   "error": {
+    "headline": "Address already in use",
+    "voice": "Python crashes. Address already in use.",
+    "caption": "Python crashes: Address already in use."
+   },
+   "fix": {
+    "headline": "fuser -k 8000/tcp",
+    "voice": "Kill the old process holding that port, then start again.",
+    "caption": "Kill the old process holding that port, then start again."
+   },
+   "success": {
+    "headline": "Serving on port 8000",
+    "voice": "Now the server starts cleanly on port eight thousand.",
+    "caption": "Now the server starts cleanly on port 8000."
+   }
+  }
+ },
+ "variants": {
+  "facebook": {
+   "title": "Fix: Address already in use (port 8000)",
+   "hook": "PORT 8000 IS ALREADY TAKEN.",
+   "scenes": {
+    "hook": {
+     "voice": "Address already in use? Here is the quick fix for a busy port.",
+     "caption": "Address already in use? Here's the quick fix for a busy port.",
+     "headline": "Address already in use"
+    }
+   }
+  }
+ },
+ "cover_illustration": {
+  "type": "terminal",
+  "title": "zsh",
+  "lines": [
+   "$ python3 -m http.server 8000",
+   "OSError: [Errno 98]",
+   "Address already in use"
+  ],
+  "chips": [
+   {
+    "text": "PORT TAKEN",
+    "color": "red"
+   }
+  ]
+ }
+}
