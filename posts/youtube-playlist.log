@@ -12,3 +12,4 @@
 2026-12-04 | PD-OeKWQ4lA | Stop Scaling Kubernetes Blindly: HPA vs VPA Explained | FB 6b1246b0714919c4a86c2a64 | LinkedIn 6b1246b15d26d3b54c0603de
 2026-12-05 | 7w7_DRv_AZ4 | Stop Managing State in Pods: The Stateless Architecture Guide | FB 6b1398f9440ea31429601adb | LinkedIn 6b1398fc553e4aa09ceb9320
 2026-12-06 | 5UPCp-xOCQY | The Right Way to Run Stateful Apps in Kubernetes | FB 6b14e99e917a597feb8b8668 | LinkedIn 6b14e9a1b4760ec00e4789fd
+2026-12-07 | eRFWO3QVLFU | How Kubernetes Controls Thousands of Microservices Silently | FB 6b163c3933eb5c4cdc73b5cb | LinkedIn 6b163c3a1a952c2c384fd293
