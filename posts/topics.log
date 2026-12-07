@@ -58,3 +58,4 @@
 2026-12-06 1800 SQL Bugs #13 sql-upsert-on-conflict-unique-constraint-failed 2D
 2026-12-06 2100 Git Mistakes #12 git-switch-local-changes-overwritten-stash 2D
 2026-12-07 1300 Backend Basics #11 port-already-in-use-errno-98-fuser-kill 2D
+2026-12-07 1800 JS Gotchas #12 javascript-or-default-zero-nullish-coalescing 2D

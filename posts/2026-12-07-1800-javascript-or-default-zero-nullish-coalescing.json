@@ -1,0 +1,58 @@
+{
+ "slug": "javascript-or-default-zero-nullish-coalescing",
+ "series": "JS Gotchas #12",
+ "next": 13,
+ "handle": "@K4CODING",
+ "title": "|| turns your 0 into the default",
+ "hook": "VOLUME 0. IT PLAYS AT 50.",
+ "accent": "#F7DF1E",
+ "watermark": "JS",
+ "topic_card": 1.8,
+ "question": "?? or default parameters?",
+ "fact_source": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing (|| returns the right operand for any falsy left value incl. 0; ?? only for null or undefined) ; terminal output reproduced with node v24.22.1",
+ "voice": {"ref": "/workspace/ingress/work/tts2/ref_am_michael.wav", "exaggeration": 0.45, "cfg_weight": 0.4, "seed": 900},
+ "scenes": [
+  {"id": "hook", "bg": "#1F3A5F", "icon": "bug", "motion": "popin", "tags": ["THE BUG"],
+   "headline": "Volume 0 plays at 50", "sub": "0 || 50  ->  50",
+   "illustration": {"type": "laptop", "ok": false, "chips": [{"text": "volume = 0", "color": "cyan"}, {"text": "PLAYS AT 50", "color": "red"}]},
+   "voice": "You set the volume to zero, but your app plays at fifty.",
+   "caption": "You set the volume to 0, but your app plays at 50."},
+  {"id": "why", "bg": "#7A2E4D", "icon": "code", "motion": "slide", "tags": ["WHY", "MDN"],
+   "headline": "|| skips every falsy value",
+   "illustration": {"type": "database", "bubble": "0", "chips": [{"text": "0 IS FALSY", "color": "red"}]},
+   "code": {"file": "player.js", "lines": ["const vol = volume || 50;", "// 0 is falsy -> 50"], "bad": [0], "mark_at": 1.4, "stamp": {"text": "0 LOST", "color": "red"}},
+   "voice": "The or operator treats zero as falsy, so it swaps your real zero for the default.",
+   "caption": "The || operator treats 0 as falsy, so it swaps your real 0 for the default."},
+  {"id": "bait", "type": "question", "bg": "#4A2C6B", "icon": "question", "tags": ["YOUR TURN"],
+   "voice": "For defaults, do you use double question mark, or default parameters? Comment your answer.",
+   "caption": "For defaults, do you use ??, or default parameters? Comment your answer.",
+   "yes": "??", "no": "DEFAULT PARAMS"},
+  {"id": "follow", "type": "end", "bg": "#12233B", "icon": "follow",
+   "illustration": {"type": "laptop", "ok": false, "chips": [{"text": "volume = 0", "color": "cyan"}, {"text": "PLAYS AT 50", "color": "red"}]},
+   "voice": "Follow K four coding for part thirteen.", "caption": "Follow K4Coding for part 13."}
+ ],
+ "terminal": {
+  "after": "why",
+  "title": "my-app  —  zsh  —  node",
+  "broken_cmd": ["node -p \"volume = 0;", "  volume || 50\""],
+  "error_lines": [{"text": "50", "hl": "red"}],
+  "fix_cmd": ["node -p \"volume = 0;", "  volume ?? 50\""],
+  "success_lines": ["0"],
+  "beats": {
+   "broken":  {"headline": "Default with ||", "voice": "You default the volume with the or operator.", "caption": "You default the volume with ||."},
+   "error":   {"headline": "It prints 50", "voice": "It prints fifty. Your zero is gone.", "caption": "It prints 50. Your 0 is gone."},
+   "fix":     {"headline": "Use ?? instead", "voice": "Swap it for the nullish operator, double question mark.", "caption": "Swap it for the nullish operator: ??"},
+   "success": {"headline": "0 stays 0", "voice": "Now it prints zero. Only null or undefined get the default.", "caption": "Now it prints 0. Only null or undefined get the default."}
+  }
+ },
+ "variants": {
+  "facebook": {
+   "title": "Why || replaces your 0 with a default",
+   "hook": "YOUR 0 BECAME 50?!",
+   "scenes": {
+    "hook": {"voice": "Your zero just turned into fifty, and one operator did it.", "caption": "Your 0 just turned into 50, and one operator did it.", "headline": "0 turned into 50"}
+   }
+  }
+ },
+ "cover_illustration": {"type": "terminal", "title": "node", "lines": ["$ node -p \"0 || 50\"", "50"], "chips": [{"text": "0 LOST", "color": "red"}]}
+}
