@@ -1,0 +1,216 @@
+{
+ "slug": "python-str-dict-json-loads-double-quotes-json-dumps",
+ "series": "Backend Basics #12",
+ "next": 13,
+ "handle": "@K4CODING",
+ "title": "JSONDecodeError: use json.dumps",
+ "hook": "PYTHON CAN'T READ ITS OWN JSON.",
+ "accent": "#FFC857",
+ "watermark": "JSON",
+ "topic_card": 1.8,
+ "question": "Bad JSON: fix the writer or patch the reader?",
+ "fact_source": "https://docs.python.org/3/library/json.html (json.dumps serializes obj to a JSON formatted str; json.loads raises JSONDecodeError if the data is not a valid JSON document) ; https://www.rfc-editor.org/rfc/rfc8259#section-7 (a JSON string begins and ends with quotation marks, i.e. double quotes; object names are strings) ; https://docs.python.org/3/library/functions.html#repr (str() of a dict uses repr, which shows single-quoted strings) ; terminal output reproduced with Python 3.13.5 on the box",
+ "voice": {
+  "ref": "/workspace/ingress/work/tts2/ref_am_michael.wav",
+  "exaggeration": 0.45,
+  "cfg_weight": 0.4,
+  "seed": 1200
+ },
+ "scenes": [
+  {
+   "id": "hook",
+   "bg": "#1F3A5F",
+   "icon": "bug",
+   "motion": "popin",
+   "tags": [
+    "THE BUG"
+   ],
+   "headline": "Python can't read its own JSON",
+   "sub": "JSONDecodeError on data you just saved",
+   "illustration": {
+    "type": "terminal",
+    "title": "zsh",
+    "lines": [
+     "$ python3 load.py",
+     "JSONDecodeError: Expecting",
+     "property name enclosed",
+     "in double quotes"
+    ],
+    "chips": [
+     {
+      "text": "CRASH",
+      "color": "red"
+     }
+    ]
+   },
+   "voice": "Python crashes reading the JSON you just saved. Here is why.",
+   "caption": "Python crashes reading the JSON you just saved. Here's why."
+  },
+  {
+   "id": "why",
+   "bg": "#7A2E4D",
+   "icon": "code",
+   "motion": "slide",
+   "tags": [
+    "WHY",
+    "JSON NEEDS \" \""
+   ],
+   "headline": "str() is not JSON",
+   "illustration": {
+    "type": "laptop",
+    "chips": [
+     {
+      "text": "str: {'id': 7}",
+      "color": "red"
+     },
+     {
+      "text": "JSON: {\"id\": 7}",
+      "color": "green"
+     }
+    ]
+   },
+   "code": {
+    "file": "load.py",
+    "lines": [
+     "body = str({\"id\": 7})",
+     "# -> {'id': 7}",
+     "json.loads(body)  # crash"
+    ],
+    "bad": [
+     0
+    ],
+    "mark_at": 1.6,
+    "stamp": {
+     "text": "NOT JSON",
+     "color": "red"
+    }
+   },
+   "voice": "You saved the dict as plain text. That gives single quotes, but JSON only allows double quotes.",
+   "caption": "You saved the dict with str(). That gives single quotes, but JSON only allows double quotes."
+  },
+  {
+   "id": "bait",
+   "type": "question",
+   "bg": "#4A2C6B",
+   "icon": "question",
+   "tags": [
+    "YOUR TURN"
+   ],
+   "voice": "Bad JSON in your app: do you fix the writer, or patch the reader? Comment your answer.",
+   "caption": "Bad JSON in your app: do you fix the writer, or patch the reader? Comment your answer.",
+   "yes": "FIX WRITER",
+   "no": "PATCH READER"
+  },
+  {
+   "id": "follow",
+   "type": "end",
+   "bg": "#12233B",
+   "icon": "follow",
+   "illustration": {
+    "type": "terminal",
+    "title": "zsh",
+    "lines": [
+     "$ python3 load.py",
+     "JSONDecodeError: Expecting",
+     "property name enclosed",
+     "in double quotes"
+    ],
+    "chips": [
+     {
+      "text": "CRASH",
+      "color": "red"
+     }
+    ]
+   },
+   "voice": "Follow K four coding for part thirteen.",
+   "caption": "Follow K4Coding for part 13."
+  }
+ ],
+ "terminal": {
+  "after": "why",
+  "title": "api  —  zsh  —  python",
+  "broken_cmd": "python3 load.py",
+  "error_lines": [
+   "Traceback (most recent call last):",
+   "  File \"load.py\", line 3",
+   "    print(json.loads(body))",
+   {
+    "text": "json.decoder.JSONDecodeError:",
+    "hl": "red"
+   },
+   {
+    "text": "  Expecting property name",
+    "hl": "red"
+   },
+   {
+    "text": "  enclosed in double quotes:",
+    "hl": "red"
+   },
+   "  line 1 column 2 (char 1)"
+  ],
+  "fix_cmd": [
+   "sed -i 's/str(/json.dumps(/' \\",
+   "  load.py && python3 load.py"
+  ],
+  "success_lines": [
+   "{'id': 7}"
+  ],
+  "beats": {
+   "broken": {
+    "headline": "Load the saved data",
+    "voice": "You run load dot py.",
+    "caption": "You run load.py."
+   },
+   "error": {
+    "headline": "JSONDecodeError",
+    "voice": "It crashes. Expecting property name enclosed in double quotes.",
+    "caption": "It crashes: Expecting property name enclosed in double quotes."
+   },
+   "fix": {
+    "headline": "str() -> json.dumps()",
+    "voice": "Use json dumps instead, then run it again.",
+    "caption": "Use json.dumps() instead of str(), then run it again.",
+    "seed": 1311
+   },
+   "success": {
+    "headline": "Loads cleanly",
+    "voice": "Now it loads cleanly, and you get the dict back.",
+    "caption": "Now it loads cleanly, and you get the dict back."
+   }
+  },
+  "error_highlight": [
+   3,
+   4,
+   5
+  ]
+ },
+ "variants": {
+  "facebook": {
+   "title": "Fix: JSONDecodeError double quotes",
+   "hook": "EXPECTING PROPERTY NAME? FIX IT.",
+   "scenes": {
+    "hook": {
+     "voice": "Expecting property name in double quotes? Here is the one line fix.",
+     "caption": "Expecting property name in double quotes? Here's the one-line fix.",
+     "headline": "JSONDecodeError in Python"
+    }
+   }
+  }
+ },
+ "cover_illustration": {
+  "type": "terminal",
+  "title": "zsh",
+  "lines": [
+   "$ python3 load.py",
+   "JSONDecodeError: Expecting",
+   "property name enclosed",
+   "in double quotes"
+  ],
+  "chips": [
+   {
+    "text": "CRASH",
+    "color": "red"
+   }
+  ]
+ }
+}
