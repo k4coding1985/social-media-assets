@@ -60,3 +60,4 @@
 2026-12-07 1300 Backend Basics #11 port-already-in-use-errno-98-fuser-kill 2D
 2026-12-07 1800 JS Gotchas #12 javascript-or-default-zero-nullish-coalescing 2D
 2026-12-07 2100 SQL Bugs #14 sql-order-by-text-column-sorts-numbers-cast-integer 2D
+2026-12-08 1300 JS Gotchas #13 javascript-cannot-read-properties-of-undefined-optional-chaining 2D

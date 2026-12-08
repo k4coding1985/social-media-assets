@@ -1,0 +1,58 @@
+{
+ "slug": "javascript-cannot-read-properties-of-undefined-optional-chaining",
+ "series": "JS Gotchas #13",
+ "next": 14,
+ "handle": "@K4CODING",
+ "title": "Cannot read properties of undefined? Use ?.",
+ "hook": "ONE MISSING FIELD. APP CRASHED.",
+ "accent": "#F7DF1E",
+ "watermark": "JS",
+ "topic_card": 1.8,
+ "question": "Optional chaining or an if check?",
+ "fact_source": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Optional_chaining (?. short-circuits and returns undefined instead of throwing when the object is null or undefined) + https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Errors/Cant_access_property (TypeError: Cannot read properties of undefined) ; terminal output reproduced with node v24.22.1",
+ "voice": {"ref": "/workspace/ingress/work/tts2/ref_am_michael.wav", "exaggeration": 0.45, "cfg_weight": 0.4, "seed": 900},
+ "scenes": [
+  {"id": "hook", "bg": "#1F3A5F", "icon": "bug", "motion": "popin", "tags": ["THE BUG"],
+   "headline": "One missing field crashed it", "sub": "user.address.city  ->  TypeError",
+   "illustration": {"type": "laptop", "ok": false, "chips": [{"text": "user = {}", "color": "cyan"}, {"text": "TYPEERROR", "color": "red"}]},
+   "voice": "Your app crashed because one field was missing. Cannot read properties of undefined.",
+   "caption": "Your app crashed because one field was missing: Cannot read properties of undefined."},
+  {"id": "why", "bg": "#7A2E4D", "icon": "code", "motion": "slide", "tags": ["WHY", "MDN"],
+   "headline": "address is undefined",
+   "illustration": {"type": "database", "bubble": "undefined", "chips": [{"text": "NO ADDRESS", "color": "red"}]},
+   "code": {"file": "profile.js", "lines": ["const city = user.address.city;", "// address is undefined"], "bad": [0], "mark_at": 1.4, "stamp": {"text": "THROWS", "color": "red"}},
+   "voice": "The user has no address, so reading city from undefined throws a type error.",
+   "caption": "The user has no address, so reading city from undefined throws a TypeError."},
+  {"id": "bait", "type": "question", "bg": "#4A2C6B", "icon": "question", "tags": ["YOUR TURN"],
+   "voice": "For missing data, do you use optional chaining, or an if check? Comment your answer.",
+   "caption": "For missing data, do you use optional chaining, or an if check? Comment your answer.",
+   "yes": "?.", "no": "IF CHECK"},
+  {"id": "follow", "type": "end", "bg": "#12233B", "icon": "follow",
+   "illustration": {"type": "laptop", "ok": false, "chips": [{"text": "user = {}", "color": "cyan"}, {"text": "TYPEERROR", "color": "red"}]},
+   "voice": "Follow K four coding for part fourteen.", "caption": "Follow K4Coding for part 14."}
+ ],
+ "terminal": {
+  "after": "why",
+  "title": "my-app  —  zsh  —  node",
+  "broken_cmd": ["node -p \"user = {};", "  user.address.city\""],
+  "error_lines": [{"text": "TypeError: Cannot read", "hl": "red"}, {"text": "properties of undefined", "hl": "red"}, "(reading 'city')"],
+  "fix_cmd": ["node -p \"user = {};", "  user.address?.city", "  ?? 'unknown'\""],
+  "success_lines": ["unknown"],
+  "beats": {
+   "broken":  {"headline": "Read the city", "voice": "You read user dot address dot city.", "caption": "You read user.address.city."},
+   "error":   {"headline": "TypeError: undefined", "voice": "Type error. The whole script stops right there.", "caption": "TypeError. The whole script stops right there."},
+   "fix":     {"headline": "Add ?. and a fallback", "voice": "Add optional chaining, a question mark before the dot, with a fallback.", "caption": "Add optional chaining (?.) with a ?? fallback."},
+   "success": {"headline": "No crash", "voice": "Now it prints unknown, and your app keeps running.", "caption": "Now it prints unknown, and your app keeps running."}
+  }
+ },
+ "variants": {
+  "facebook": {
+   "title": "Fix: Cannot read properties of undefined",
+   "hook": "UNDEFINED KILLED YOUR APP?",
+   "scenes": {
+    "hook": {"voice": "One missing field took down your whole app. Here is the safe fix.", "caption": "One missing field took down your whole app. Here's the safe fix.", "headline": "Undefined took it down"}
+   }
+  }
+ },
+ "cover_illustration": {"type": "terminal", "title": "node", "lines": ["$ node -p \"user.address.city\"", "TypeError: Cannot read", "properties of undefined"], "chips": [{"text": "CRASH", "color": "red"}]}
+}
