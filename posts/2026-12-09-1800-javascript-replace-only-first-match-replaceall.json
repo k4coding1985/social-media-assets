@@ -1,0 +1,183 @@
+{
+ "slug": "javascript-replace-only-first-match-replaceall",
+ "series": "JS Gotchas #14",
+ "next": 15,
+ "handle": "@K4CODING",
+ "title": "replace() only swaps the first match",
+ "hook": "2026/12-09? ONLY ONE DASH CHANGED.",
+ "accent": "#FFC857",
+ "watermark": "/g",
+ "topic_card": 0,
+ "question": "replaceAll or a /g regex?",
+ "fact_source": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/replace (if pattern is a string, only the first occurrence is replaced) ; https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/replaceAll (replaces all matches; a regex pattern must have the g flag or a TypeError is thrown) ; terminal output reproduced with node v24.22.1 on the box (REPL: '2026/12-09' and '2026/12/09')",
+ "voice": {
+  "ref": "/workspace/ingress/work/tts2/ref_am_michael.wav",
+  "exaggeration": 0.45,
+  "cfg_weight": 0.4,
+  "seed": 1800
+ },
+ "scenes": [
+  {
+   "id": "hook",
+   "bg": "#5A1F2B",
+   "icon": "bug",
+   "motion": "popin",
+   "tags": [
+    "THE BUG"
+   ],
+   "headline": "Only one dash changed",
+   "sub": "\"2026-12-09\" -> 2026/12-09",
+   "illustration": {
+    "type": "terminal",
+    "title": "node",
+    "lines": [
+     "> \"2026-12-09\"",
+     "  .replace(\"-\", \"/\")",
+     "'2026/12-09'"
+    ],
+    "chips": [
+     {
+      "text": "1 OF 2",
+      "color": "red"
+     }
+    ]
+   },
+   "voice": "You swapped the dashes in a date, but only the first one changed?",
+   "caption": "You swapped the dashes in a date, but only the first one changed?"
+  },
+  {
+   "id": "why",
+   "bg": "#1F3A5F",
+   "icon": "code",
+   "motion": "slide",
+   "tags": [
+    "WHY",
+    "STRING PATTERN"
+   ],
+   "headline": "String pattern = first match",
+   "illustration": {
+    "type": "laptop",
+    "ok": false,
+    "chips": [
+     {
+      "text": "1ST MATCH ONLY",
+      "color": "red"
+     },
+     {
+      "text": "replaceAll",
+      "color": "green"
+     }
+    ]
+   },
+   "voice": "With a string pattern, replace only changes the first match.",
+   "caption": "With a string pattern, replace() only changes the first match."
+  },
+  {
+   "id": "bait",
+   "type": "question",
+   "bg": "#4A2C6B",
+   "icon": "question",
+   "tags": [
+    "YOUR TURN"
+   ],
+   "voice": "Do you use replace all, or a regex with the g flag? Comment your answer.",
+   "caption": "Do you use replaceAll, or a regex with the g flag? Comment your answer.",
+   "yes": "ALL()",
+   "no": "/G"
+  },
+  {
+   "id": "follow",
+   "type": "end",
+   "bg": "#12233B",
+   "icon": "follow",
+   "illustration": {
+    "type": "terminal",
+    "title": "node",
+    "lines": [
+     "> \"2026-12-09\"",
+     "  .replace(\"-\", \"/\")",
+     "'2026/12-09'"
+    ],
+    "chips": [
+     {
+      "text": "1 OF 2",
+      "color": "red"
+     }
+    ]
+   },
+   "voice": "Follow K four coding for part fifteen.",
+   "caption": "Follow K4Coding for part 15."
+  }
+ ],
+ "terminal": {
+  "after": "why",
+  "title": "my-app  —  zsh  —  node",
+  "broken_cmd": [
+   "node -p '\"2026-12-09\"",
+   "  .replace(\"-\", \"/\")'"
+  ],
+  "error_lines": [
+   {
+    "text": "2026/12-09",
+    "hl": "red"
+   }
+  ],
+  "fix_cmd": [
+   "node -p '\"2026-12-09\"",
+   "  .replaceAll(\"-\", \"/\")'"
+  ],
+  "success_lines": [
+   "2026/12/09"
+  ],
+  "beats": {
+   "broken": {
+    "headline": "Swap - for /",
+    "voice": "You replace the dash with a slash.",
+    "caption": "You replace \"-\" with \"/\"."
+   },
+   "error": {
+    "headline": "Only the first one",
+    "voice": "Only the first dash changed. The second is still there.",
+    "caption": "Only the first dash changed. The second is still there."
+   },
+   "fix": {
+    "headline": "Use replaceAll",
+    "voice": "Use replace all, or a regex with the g flag.",
+    "caption": "Use replaceAll(), or a regex with the g flag."
+   },
+   "success": {
+    "headline": "Every dash swapped",
+    "voice": "Now every dash becomes a slash.",
+    "caption": "Now every dash becomes a slash."
+   }
+  }
+ },
+ "variants": {
+  "facebook": {
+   "title": "Fix: replace() missed the other dashes",
+   "hook": "REPLACE() MISSED A DASH? FIX IT.",
+   "scenes": {
+    "hook": {
+     "voice": "Your replace call missed half the dashes? Here is the one word fix.",
+     "caption": "Your replace() call missed half the dashes? Here's the one-word fix.",
+     "headline": "replace() missed a dash"
+    }
+   }
+  }
+ },
+ "cover_illustration": {
+  "type": "terminal",
+  "title": "node",
+  "lines": [
+   "> \"2026-12-09\"",
+   "  .replace(\"-\", \"/\")",
+   "'2026/12-09'"
+  ],
+  "chips": [
+   {
+    "text": "1 OF 2",
+    "color": "red"
+   }
+  ]
+ }
+}
