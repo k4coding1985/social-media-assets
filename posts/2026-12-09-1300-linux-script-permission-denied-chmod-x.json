@@ -7,7 +7,7 @@
  "hook": "PERMISSION DENIED ON YOUR OWN SCRIPT.",
  "accent": "#FFC857",
  "watermark": "+x",
- "topic_card": 1.5,
+ "topic_card": 0,
  "question": "chmod +x or bash deploy.sh?",
  "fact_source": "https://www.gnu.org/software/coreutils/manual/html_node/chmod-invocation.html (chmod changes file mode bits; +x adds execute permission) ; https://www.gnu.org/software/bash/manual/bash.html#Exit-Status (command found but not executable returns status 126) ; terminal output reproduced with bash on the box (new file mode -rw-r--r-- with umask 0022)",
  "voice": {

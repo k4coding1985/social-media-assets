@@ -341,7 +341,9 @@ class Reel:
             en = (tl[i + 1]['start'] - 0.06) if i + 1 < n else total
             self.scenes.append(dict(s=s, st=st, en=en, a=self.prep(s, i, L, st, en)))
         self.caps = self.prep_captions()
-        self.topic_dur = clamp(spec.get('topic_card', 1.8), 1.5, 2.0)
+        # Dec 9 2026 Instagram view fix: never open on a topic card.
+        # The first frame is the hook scene, which shows the error.
+        self.topic_dur = 0.0
         self.prep_topic()
 
     # ---- assets per scene
@@ -530,6 +532,8 @@ class Reel:
 
     def scene_frame(self, k, t_abs):
         sc = self.scenes[k]; s = sc['s']; a = sc['a']; t = t_abs - sc['st']; typ = s.get('type', 'scene'); typ = 'scene' if typ == 'photo' else typ
+        # Opening scene starts fully drawn so the first frame already shows the error.
+        if k == 0: t += 2.0
         c = a['bgim'].copy()
         if typ == 'scene':
             y = self.header(c, a, t); has_code = 'code' in a
