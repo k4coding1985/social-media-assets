@@ -1,0 +1,201 @@
+{
+ "slug": "sql-join-ambiguous-column-name-table-alias",
+ "series": "SQL Bugs #15",
+ "next": 16,
+ "handle": "@K4CODING",
+ "title": "Join error: ambiguous column name",
+ "hook": "ERROR: AMBIGUOUS COLUMN NAME: ID",
+ "accent": "#FFC857",
+ "watermark": "u.id",
+ "topic_card": 0,
+ "question": "Always prefix, or only when it breaks?",
+ "fact_source": "https://www.postgresql.org/docs/current/queries-select-lists.html (If more than one table has a column of the same name, the table name must also be given) ; terminal output reproduced with sqlite3 3.46.1 on the box",
+ "voice": {
+  "ref": "/workspace/ingress/work/tts2/ref_am_michael.wav",
+  "exaggeration": 0.45,
+  "cfg_weight": 0.4,
+  "seed": 2100
+ },
+ "scenes": [
+  {
+   "id": "hook",
+   "bg": "#5A1F2B",
+   "icon": "bug",
+   "motion": "popin",
+   "tags": [
+    "THE BUG"
+   ],
+   "headline": "Your JOIN query crashed",
+   "sub": "ambiguous column name: id",
+   "illustration": {
+    "type": "terminal",
+    "title": "sqlite3",
+    "lines": [
+     "sqlite> SELECT id, name ...",
+     "Parse error: ambiguous",
+     "column name: id"
+    ],
+    "chips": [
+     {
+      "text": "ERROR",
+      "color": "red"
+     }
+    ]
+   },
+   "voice": "Your join query crashed with ambiguous column name, id?",
+   "caption": "Your JOIN query crashed with \"ambiguous column name: id\"?"
+  },
+  {
+   "id": "why",
+   "bg": "#1F3A5F",
+   "icon": "database",
+   "motion": "slide",
+   "tags": [
+    "WHY",
+    "TWO id COLUMNS"
+   ],
+   "headline": "Both tables have an id",
+   "illustration": {
+    "type": "table",
+    "columns": [
+     "users.id",
+     "orders.id"
+    ],
+    "rows": [
+     [
+      "1",
+      "10"
+     ],
+     [
+      "2",
+      "11"
+     ]
+    ],
+    "chips": [
+     {
+      "text": "WHICH id?",
+      "color": "red"
+     }
+    ]
+   },
+   "voice": "Both tables have an id column, so the database cannot guess which one you mean.",
+   "caption": "Both tables have an id column, so the database can't guess which one you mean."
+  },
+  {
+   "id": "bait",
+   "type": "question",
+   "bg": "#4A2C6B",
+   "icon": "question",
+   "tags": [
+    "YOUR TURN"
+   ],
+   "voice": "Do you always prefix columns, or only when it breaks? Comment your answer.",
+   "caption": "Do you always prefix columns, or only when it breaks? Comment your answer.",
+   "yes": "ALWAYS",
+   "no": "WHEN IT BREAKS"
+  },
+  {
+   "id": "follow",
+   "type": "end",
+   "bg": "#12233B",
+   "icon": "follow",
+   "illustration": {
+    "type": "terminal",
+    "title": "sqlite3",
+    "lines": [
+     "sqlite> SELECT id, name ...",
+     "Parse error: ambiguous",
+     "column name: id"
+    ],
+    "chips": [
+     {
+      "text": "ERROR",
+      "color": "red"
+     }
+    ]
+   },
+   "voice": "Follow K four coding for part sixteen.",
+   "caption": "Follow K4Coding for part 16."
+  }
+ ],
+ "terminal": {
+  "after": "why",
+  "title": "shop  —  zsh  —  sqlite3",
+  "broken_cmd": [
+   "sqlite3 shop.db \"SELECT id,",
+   "  name, total FROM users u",
+   "  JOIN orders o",
+   "  ON o.user_id = u.id;\""
+  ],
+  "error_lines": [
+   {
+    "text": "Error: in prepare, ambiguous",
+    "hl": "red"
+   },
+   {
+    "text": "column name: id",
+    "hl": "red"
+   }
+  ],
+  "fix_cmd": [
+   "sqlite3 shop.db \"SELECT u.id,",
+   "  name, total FROM users u",
+   "  JOIN orders o",
+   "  ON o.user_id = u.id;\""
+  ],
+  "success_lines": [
+   "1|Asha|499",
+   "2|Ravi|250"
+  ],
+  "beats": {
+   "broken": {
+    "headline": "Join users and orders",
+    "voice": "You select id, name and total from a join.",
+    "caption": "You select id, name and total from a join."
+   },
+   "error": {
+    "headline": "Ambiguous column name",
+    "voice": "Error. Ambiguous column name, id.",
+    "caption": "Error: ambiguous column name: id."
+   },
+   "fix": {
+    "headline": "Prefix with the alias",
+    "voice": "Prefix it with the table alias, u dot id.",
+    "caption": "Prefix it with the table alias: u.id"
+   },
+   "success": {
+    "headline": "Every row returns",
+    "voice": "Now every row comes back, with the user id.",
+    "caption": "Now every row comes back, with the user id."
+   }
+  }
+ },
+ "variants": {
+  "facebook": {
+   "title": "Fix: ambiguous column name in a JOIN",
+   "hook": "AMBIGUOUS COLUMN? ONE-WORD FIX.",
+   "scenes": {
+    "hook": {
+     "voice": "Your join failed with ambiguous column name? Here is the quick fix.",
+     "caption": "Your JOIN failed with \"ambiguous column name\"? Here's the quick fix.",
+     "headline": "JOIN says: ambiguous column"
+    }
+   }
+  }
+ },
+ "cover_illustration": {
+  "type": "terminal",
+  "title": "sqlite3",
+  "lines": [
+   "sqlite> SELECT id, name ...",
+   "Parse error: ambiguous",
+   "column name: id"
+  ],
+  "chips": [
+   {
+    "text": "ERROR",
+    "color": "red"
+   }
+  ]
+ }
+}
