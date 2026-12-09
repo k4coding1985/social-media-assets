@@ -1,0 +1,177 @@
+{
+ "slug": "linux-script-permission-denied-chmod-x",
+ "series": "Backend Basics #13",
+ "next": 14,
+ "handle": "@K4CODING",
+ "title": "Permission denied? chmod +x",
+ "hook": "PERMISSION DENIED ON YOUR OWN SCRIPT.",
+ "accent": "#FFC857",
+ "watermark": "+x",
+ "topic_card": 1.5,
+ "question": "chmod +x or bash deploy.sh?",
+ "fact_source": "https://www.gnu.org/software/coreutils/manual/html_node/chmod-invocation.html (chmod changes file mode bits; +x adds execute permission) ; https://www.gnu.org/software/bash/manual/bash.html#Exit-Status (command found but not executable returns status 126) ; terminal output reproduced with bash on the box (new file mode -rw-r--r-- with umask 0022)",
+ "voice": {
+  "ref": "/workspace/ingress/work/tts2/ref_am_michael.wav",
+  "exaggeration": 0.45,
+  "cfg_weight": 0.4,
+  "seed": 1300
+ },
+ "scenes": [
+  {
+   "id": "hook",
+   "bg": "#5A1F2B",
+   "icon": "bug",
+   "motion": "popin",
+   "tags": [
+    "THE BUG"
+   ],
+   "headline": "Permission denied",
+   "sub": "on a script you just wrote",
+   "illustration": {
+    "type": "terminal",
+    "title": "bash",
+    "lines": [
+     "$ ./deploy.sh",
+     "bash: ./deploy.sh:",
+     "Permission denied"
+    ],
+    "chips": [
+     {
+      "text": "DENIED",
+      "color": "red"
+     }
+    ]
+   },
+   "voice": "Permission denied, on a script you just wrote yourself?",
+   "caption": "Permission denied, on a script you just wrote yourself?"
+  },
+  {
+   "id": "why",
+   "bg": "#1F3A5F",
+   "icon": "lock",
+   "motion": "slide",
+   "tags": [
+    "WHY",
+    "NO x BIT"
+   ],
+   "headline": "New files can't run",
+   "illustration": {
+    "type": "lock",
+    "chips": [
+     {
+      "text": "-rw-r--r--",
+      "color": "red"
+     },
+     {
+      "text": "-rwxr-xr-x",
+      "color": "green"
+     }
+    ]
+   },
+   "voice": "New files are not executable. The execute bit is missing.",
+   "caption": "New files aren't executable. The x bit is missing."
+  },
+  {
+   "id": "bait",
+   "type": "question",
+   "bg": "#4A2C6B",
+   "icon": "question",
+   "tags": [
+    "YOUR TURN"
+   ],
+   "voice": "Do you make it executable, or just run it with bash? Comment your answer.",
+   "caption": "Do you chmod +x it, or just run it with bash? Comment your answer.",
+   "yes": "CHMOD +X",
+   "no": "BASH IT"
+  },
+  {
+   "id": "follow",
+   "type": "end",
+   "bg": "#12233B",
+   "icon": "follow",
+   "illustration": {
+    "type": "terminal",
+    "title": "bash",
+    "lines": [
+     "$ ./deploy.sh",
+     "bash: ./deploy.sh:",
+     "Permission denied"
+    ],
+    "chips": [
+     {
+      "text": "DENIED",
+      "color": "red"
+     }
+    ]
+   },
+   "voice": "Follow K four coding for part fourteen.",
+   "caption": "Follow K4Coding for part 14."
+  }
+ ],
+ "terminal": {
+  "after": "why",
+  "title": "api  —  bash",
+  "broken_cmd": "./deploy.sh",
+  "error_lines": [
+   {
+    "text": "bash: ./deploy.sh: Permission denied",
+    "hl": "red"
+   }
+  ],
+  "fix_cmd": "chmod +x deploy.sh && ./deploy.sh",
+  "success_lines": [
+   "Deploying api v2...",
+   "Done in 3s"
+  ],
+  "beats": {
+   "broken": {
+    "headline": "Run the script",
+    "voice": "You run your deploy script.",
+    "caption": "You run ./deploy.sh."
+   },
+   "error": {
+    "headline": "Permission denied",
+    "voice": "Bash says permission denied.",
+    "caption": "bash: Permission denied."
+   },
+   "fix": {
+    "headline": "chmod +x",
+    "voice": "Add the execute permission, then run it again.",
+    "caption": "chmod +x deploy.sh, then run it again."
+   },
+   "success": {
+    "headline": "It runs",
+    "voice": "Now it runs, and the deploy starts.",
+    "caption": "Now it runs, and the deploy starts."
+   }
+  }
+ },
+ "variants": {
+  "facebook": {
+   "title": "Fix: bash Permission denied",
+   "hook": "BASH SAYS PERMISSION DENIED? FIX IT.",
+   "scenes": {
+    "hook": {
+     "voice": "Bash says permission denied? Here is the one command fix.",
+     "caption": "Bash says Permission denied? Here's the one-command fix.",
+     "headline": "Permission denied in bash"
+    }
+   }
+  }
+ },
+ "cover_illustration": {
+  "type": "terminal",
+  "title": "bash",
+  "lines": [
+   "$ ./deploy.sh",
+   "bash: ./deploy.sh:",
+   "Permission denied"
+  ],
+  "chips": [
+   {
+    "text": "DENIED",
+    "color": "red"
+   }
+  ]
+ }
+}
