@@ -1,0 +1,197 @@
+{
+ "slug": "git-checkout-pathspec-did-not-match-fetch-remote-branch",
+ "series": "Git Mistakes #14",
+ "next": 15,
+ "handle": "@K4CODING",
+ "title": "pathspec did not match? Fetch first",
+ "hook": "ERROR: PATHSPEC DID NOT MATCH?!",
+ "accent": "#FFC857",
+ "watermark": "fetch",
+ "topic_card": 0,
+ "question": "git checkout, or git switch?",
+ "fact_source": "https://git-scm.com/docs/git-checkout (git checkout <branch>: if <branch> is not found but a tracking branch exists in exactly one remote, it is created with upstream; remote-tracking refs only exist after git fetch, https://git-scm.com/docs/git-fetch) ; terminal output reproduced with git 2.47.3 on the box (remote URL shortened)",
+ "voice": {
+  "ref": "/workspace/ingress/work/tts2/ref_am_michael.wav",
+  "exaggeration": 0.45,
+  "cfg_weight": 0.4,
+  "seed": 2100
+ },
+ "scenes": [
+  {
+   "id": "hook",
+   "bg": "#5A1F2B",
+   "icon": "bug",
+   "motion": "popin",
+   "tags": [
+    "THE BUG"
+   ],
+   "headline": "pathspec did not match?!",
+   "sub": "error: pathspec 'login-page' did not match any file(s) known to git",
+   "illustration": {
+    "type": "terminal",
+    "title": "git",
+    "lines": [
+     "$ git checkout login-page",
+     "error: pathspec",
+     "'login-page' did not",
+     "match any file(s)"
+    ],
+    "chips": [
+     {
+      "text": "ERROR",
+      "color": "red"
+     }
+    ]
+   },
+   "voice": "Git says your branch did not match any file, but it is right there on GitHub?",
+   "caption": "Git says your branch didn't match any file, but it's right there on GitHub?"
+  },
+  {
+   "id": "why",
+   "bg": "#1F3A5F",
+   "icon": "git",
+   "motion": "slide",
+   "tags": [
+    "WHY",
+    "GIT DOCS"
+   ],
+   "headline": "Your laptop never fetched it",
+   "illustration": {
+    "type": "git_branch",
+    "chips": [
+     {
+      "text": "ON GITHUB",
+      "color": "green"
+     },
+     {
+      "text": "NOT FETCHED",
+      "color": "red"
+     }
+    ]
+   },
+   "code": {
+    "file": "terminal",
+    "lines": [
+     "$ git branch -r",
+     "  origin/main",
+     "# no origin/login-page"
+    ],
+    "bad": [
+     2
+    ],
+    "mark_at": 1
+   },
+   "voice": "Your laptop has not fetched it yet, so git does not know it exists.",
+   "caption": "Your laptop hasn't fetched it yet, so git doesn't know it exists."
+  },
+  {
+   "id": "bait",
+   "type": "question",
+   "bg": "#4A2C6B",
+   "icon": "question",
+   "tags": [
+    "YOUR TURN"
+   ],
+   "voice": "Do you use git checkout, or git switch? Comment your answer.",
+   "caption": "Do you use git checkout, or git switch? Comment your answer.",
+   "yes": "CHECKOUT",
+   "no": "SWITCH"
+  },
+  {
+   "id": "follow",
+   "type": "end",
+   "bg": "#12233B",
+   "icon": "follow",
+   "illustration": {
+    "type": "terminal",
+    "title": "git",
+    "lines": [
+     "$ git checkout login-page",
+     "error: pathspec",
+     "'login-page' did not",
+     "match any file(s)"
+    ],
+    "chips": [
+     {
+      "text": "ERROR",
+      "color": "red"
+     }
+    ]
+   },
+   "voice": "Follow K four coding for part fifteen.",
+   "caption": "Follow K4Coding for part 15."
+  }
+ ],
+ "terminal": {
+  "after": "why",
+  "title": "my-app  —  zsh  —  git",
+  "broken_cmd": "git checkout login-page",
+  "error_lines": [
+   {
+    "text": "error: pathspec 'login-page' did not match any file(s) known to git",
+    "hl": "red"
+   }
+  ],
+  "fix_cmd": [
+   "git fetch origin && \\",
+   "  git checkout login-page"
+  ],
+  "success_lines": [
+   "From github.com:k4/my-app",
+   " * [new branch]  login-page -> origin/login-page",
+   "Switched to a new branch 'login-page'",
+   "branch 'login-page' set up to track 'origin/login-page'."
+  ],
+  "beats": {
+   "broken": {
+    "headline": "Check out the branch",
+    "voice": "You check out login page.",
+    "caption": "You run git checkout login-page."
+   },
+   "error": {
+    "headline": "pathspec did not match",
+    "voice": "Error. It did not match any file known to git.",
+    "caption": "error: pathspec did not match any file(s) known to git."
+   },
+   "fix": {
+    "headline": "Fetch first",
+    "voice": "Run git fetch, then check it out again.",
+    "caption": "Run git fetch origin, then check it out again."
+   },
+   "success": {
+    "headline": "Branch tracked",
+    "voice": "Git creates the branch and tracks origin.",
+    "caption": "Git creates login-page and tracks origin/login-page."
+   }
+  }
+ },
+ "variants": {
+  "facebook": {
+   "title": "Branch on GitHub but git can't find it?",
+   "hook": "BRANCH EXISTS. GIT SAYS IT DOESN'T.",
+   "scenes": {
+    "hook": {
+     "voice": "Your teammate pushed a branch, but git says it does not exist? Here is the fix.",
+     "caption": "Your teammate pushed a branch, but git says it doesn't exist? Here's the fix.",
+     "headline": "Teammate's branch missing"
+    }
+   }
+  }
+ },
+ "cover_illustration": {
+  "type": "terminal",
+  "title": "git",
+  "lines": [
+   "$ git checkout login-page",
+   "error: pathspec",
+   "'login-page' did not",
+   "match any file(s)"
+  ],
+  "chips": [
+   {
+    "text": "ERROR",
+    "color": "red"
+   }
+  ]
+ }
+}

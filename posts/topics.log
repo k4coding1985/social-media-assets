@@ -68,3 +68,4 @@
 2026-12-09 2100 SQL Bugs #15 sql-join-ambiguous-column-name-table-alias 2D
 2026-12-10 1300 JS Gotchas #15 javascript-sort-numbers-default-string-order-compare-function 2D
 2026-12-10 1800 Backend Basics #14 python-unboundlocalerror-count-plus-equals-global 2D
+2026-12-10 2100 Git Mistakes #14 git-checkout-pathspec-did-not-match-fetch-remote-branch 2D

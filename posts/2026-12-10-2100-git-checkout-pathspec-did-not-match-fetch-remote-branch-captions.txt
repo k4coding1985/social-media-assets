@@ -1,0 +1,15 @@
+INSTAGRAM:
+Git says "pathspec did not match", but the branch is right there on GitHub?
+Your laptop just hasn't fetched it yet. Run git fetch origin, then git checkout login-page: Git creates the local branch and sets it to track origin/login-page.
+Do you use git checkout, or git switch? Comment your answer.
+Save this for later.
+Git Mistakes, part 14
+#git #github #gitcommands #programming #developer
+Follow @k4coding for part 15 of Git Mistakes
+
+FACEBOOK:
+Your teammate pushed a branch, but git says it doesn't exist?
+"error: pathspec 'login-page' did not match any file(s) known to git" just means your local repo hasn't fetched that branch yet. Fix: git fetch origin, then git checkout login-page. Git creates the branch and tracks origin/login-page for you.
+Do you use git checkout, or git switch? Comment your answer.
+Git Mistakes, part 14. Follow K4coding for part 15.
+#git #github #programming
