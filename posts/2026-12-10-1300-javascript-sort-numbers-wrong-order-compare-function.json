@@ -1,0 +1,177 @@
+{
+ "slug": "javascript-sort-numbers-wrong-order-compare-function",
+ "series": "JS Gotchas #15",
+ "next": 16,
+ "handle": "@K4CODING",
+ "title": "sort() puts 9 after 25",
+ "hook": "9 AFTER 25?! SORT IS BROKEN.",
+ "accent": "#FFC857",
+ "watermark": "a-b",
+ "topic_card": 0,
+ "question": "Hit this at work or in a test?",
+ "fact_source": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort (default sort order is ascending, built upon converting the elements into strings, then comparing their sequences of UTF-16 code unit values; compare numbers with (a, b) => a - b) ; terminal output reproduced with node v24.22.1 on the box",
+ "voice": {
+  "ref": "/workspace/ingress/work/tts2/ref_am_michael.wav",
+  "exaggeration": 0.45,
+  "cfg_weight": 0.4,
+  "seed": 1300
+ },
+ "scenes": [
+  {
+   "id": "hook",
+   "bg": "#5A1F2B",
+   "icon": "bug",
+   "motion": "popin",
+   "tags": [
+    "THE BUG"
+   ],
+   "headline": "9 landed after 25",
+   "sub": "[10, 9, 1, 25].sort() -> [1, 10, 25, 9]",
+   "illustration": {
+    "type": "terminal",
+    "title": "node",
+    "lines": [
+     "> [10, 9, 1, 25].sort()",
+     "[ 1, 10, 25, 9 ]"
+    ],
+    "chips": [
+     {
+      "text": "9 IS LAST",
+      "color": "red"
+     }
+    ]
+   },
+   "voice": "You sorted some numbers, and nine landed after twenty five?",
+   "caption": "You sorted some numbers, and 9 landed after 25?"
+  },
+  {
+   "id": "why",
+   "bg": "#1F3A5F",
+   "icon": "code",
+   "motion": "slide",
+   "tags": [
+    "WHY",
+    "MDN"
+   ],
+   "headline": "Default sort compares strings",
+   "illustration": {
+    "type": "laptop",
+    "ok": false,
+    "chips": [
+     {
+      "text": "\"10\" < \"9\"",
+      "color": "red"
+     },
+     {
+      "text": "TEXT ORDER",
+      "color": "accent"
+     }
+    ]
+   },
+   "voice": "By default, sort compares numbers as strings, so ten comes before nine.",
+   "caption": "By default, sort() compares numbers as strings, so \"10\" comes before \"9\"."
+  },
+  {
+   "id": "bait",
+   "type": "question",
+   "bg": "#4A2C6B",
+   "icon": "question",
+   "tags": [
+    "YOUR TURN"
+   ],
+   "voice": "Did this bug bite you at work, or in a coding test? Comment your answer.",
+   "caption": "Did this bug bite you at work, or in a coding test? Comment your answer.",
+   "yes": "WORK",
+   "no": "TEST"
+  },
+  {
+   "id": "follow",
+   "type": "end",
+   "bg": "#12233B",
+   "icon": "follow",
+   "illustration": {
+    "type": "terminal",
+    "title": "node",
+    "lines": [
+     "> [10, 9, 1, 25].sort()",
+     "[ 1, 10, 25, 9 ]"
+    ],
+    "chips": [
+     {
+      "text": "9 IS LAST",
+      "color": "red"
+     }
+    ]
+   },
+   "voice": "Follow K four coding for part sixteen.",
+   "caption": "Follow K4Coding for part 16."
+  }
+ ],
+ "terminal": {
+  "after": "why",
+  "title": "my-app  —  zsh  —  node",
+  "broken_cmd": "node -p '[10, 9, 1, 25].sort()'",
+  "error_lines": [
+   {
+    "text": "[ 1, 10, 25, 9 ]",
+    "hl": "red"
+   }
+  ],
+  "fix_cmd": [
+   "node -p '[10, 9, 1, 25]",
+   "  .sort((a, b) => a - b)'"
+  ],
+  "success_lines": [
+   "[ 1, 9, 10, 25 ]"
+  ],
+  "beats": {
+   "broken": {
+    "headline": "Plain sort()",
+    "voice": "You call sort with no compare function.",
+    "caption": "You call sort() with no compare function."
+   },
+   "error": {
+    "headline": "Text order, not numbers",
+    "voice": "Nine lands last. That is text order, not number order.",
+    "caption": "9 lands last. That's text order, not number order."
+   },
+   "fix": {
+    "headline": "Compare a - b",
+    "voice": "Pass a compare function: a minus b.",
+    "caption": "Pass a compare function: (a, b) => a - b."
+   },
+   "success": {
+    "headline": "Sorted by value",
+    "voice": "Now it sorts by value: one, nine, ten, twenty five.",
+    "caption": "Now it sorts by value: 1, 9, 10, 25."
+   }
+  }
+ },
+ "variants": {
+  "facebook": {
+   "title": "Fix: JavaScript sort() numbers wrong",
+   "hook": "SORT() SCRAMBLED YOUR NUMBERS? FIX IT.",
+   "scenes": {
+    "hook": {
+     "voice": "Your numbers came out in the wrong order after sort? Here is the one line fix.",
+     "caption": "Your numbers came out in the wrong order after sort()? Here's the one-line fix.",
+     "headline": "sort() scrambled numbers"
+    }
+   }
+  }
+ },
+ "cover_illustration": {
+  "type": "terminal",
+  "title": "node",
+  "lines": [
+   "> [10, 9, 1, 25].sort()",
+   "[ 1, 10, 25, 9 ]"
+  ],
+  "chips": [
+   {
+    "text": "9 IS LAST",
+    "color": "red"
+   }
+  ]
+ }
+}
