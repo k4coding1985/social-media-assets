@@ -1,0 +1,201 @@
+{
+ "slug": "python-unboundlocalerror-count-plus-equals-global",
+ "series": "Backend Basics #14",
+ "next": 15,
+ "handle": "@K4CODING",
+ "title": "count += 1 crashed Python",
+ "hook": "UNBOUNDLOCALERROR ON COUNT += 1?!",
+ "accent": "#FFC857",
+ "watermark": "global",
+ "topic_card": 0,
+ "question": "global, or pass it in and return it?",
+ "fact_source": "https://docs.python.org/3/faq/programming.html#why-am-i-getting-an-unboundlocalerror-when-the-variable-has-a-value (assigning to a variable in a scope makes it local to that scope; declare it global to modify the outer variable) ; terminal output reproduced with Python 3.13.5 on the box",
+ "voice": {
+  "ref": "/workspace/ingress/work/tts2/ref_am_michael.wav",
+  "exaggeration": 0.45,
+  "cfg_weight": 0.4,
+  "seed": 1800
+ },
+ "scenes": [
+  {
+   "id": "hook",
+   "bg": "#5A1F2B",
+   "icon": "bug",
+   "motion": "popin",
+   "tags": [
+    "THE BUG"
+   ],
+   "headline": "count += 1 crashed",
+   "sub": "UnboundLocalError: cannot access local variable 'count'",
+   "illustration": {
+    "type": "terminal",
+    "title": "python3",
+    "lines": [
+     "$ python3 app.py",
+     "UnboundLocalError:",
+     "cannot access local",
+     "variable 'count'"
+    ],
+    "chips": [
+     {
+      "text": "CRASH",
+      "color": "red"
+     }
+    ]
+   },
+   "voice": "Count plus equals one just crashed your Python function?",
+   "caption": "count += 1 just crashed your Python function?"
+  },
+  {
+   "id": "why",
+   "bg": "#1F3A5F",
+   "icon": "code",
+   "motion": "slide",
+   "tags": [
+    "WHY",
+    "PYTHON DOCS"
+   ],
+   "headline": "Assignment makes it local",
+   "illustration": {
+    "type": "laptop",
+    "ok": false,
+    "chips": [
+     {
+      "text": "LOCAL count",
+      "color": "red"
+     },
+     {
+      "text": "GLOBAL SKIPPED",
+      "color": "accent"
+     }
+    ]
+   },
+   "code": {
+    "file": "app.py",
+    "lines": [
+     "count = 0",
+     "def hit():",
+     "    count += 1"
+    ],
+    "bad": [
+     2
+    ],
+    "mark_at": 1.2
+   },
+   "voice": "Assigning inside a function makes count local, so Python never reads the global one.",
+   "caption": "Assigning inside a function makes count local, so Python never reads the global one."
+  },
+  {
+   "id": "bait",
+   "type": "question",
+   "bg": "#4A2C6B",
+   "icon": "question",
+   "tags": [
+    "YOUR TURN"
+   ],
+   "voice": "Would you use global, or pass count in and return it? Comment your answer.",
+   "caption": "Would you use global, or pass count in and return it? Comment your answer.",
+   "yes": "GLOBAL",
+   "no": "RETURN"
+  },
+  {
+   "id": "follow",
+   "type": "end",
+   "bg": "#12233B",
+   "icon": "follow",
+   "illustration": {
+    "type": "terminal",
+    "title": "python3",
+    "lines": [
+     "$ python3 app.py",
+     "UnboundLocalError:",
+     "cannot access local",
+     "variable 'count'"
+    ],
+    "chips": [
+     {
+      "text": "CRASH",
+      "color": "red"
+     }
+    ]
+   },
+   "voice": "Follow K four coding for part fifteen.",
+   "caption": "Follow K4Coding for part 15."
+  }
+ ],
+ "terminal": {
+  "after": "why",
+  "title": "api  —  zsh  —  python3",
+  "broken_cmd": "python3 app.py",
+  "error_lines": [
+   {
+    "text": "Traceback (most recent call last):",
+    "hl": false
+   },
+   "    count += 1",
+   "    ^^^^^",
+   {
+    "text": "UnboundLocalError: cannot access local variable 'count' where it is not associated with a value",
+    "hl": "red"
+   }
+  ],
+  "fix_cmd": [
+   "sed -i '3i\\    global count' \\",
+   "  app.py && python3 app.py"
+  ],
+  "success_lines": [
+   "hits: 1"
+  ],
+  "beats": {
+   "broken": {
+    "headline": "Run the script",
+    "voice": "You run the script.",
+    "caption": "You run python3 app.py."
+   },
+   "error": {
+    "headline": "UnboundLocalError",
+    "voice": "It crashes. Python says count has no value yet.",
+    "caption": "It crashes: count has no value yet (UnboundLocalError)."
+   },
+   "fix": {
+    "headline": "Add global count",
+    "voice": "Add global count at the top of the function.",
+    "caption": "Add \"global count\" at the top of the function."
+   },
+   "success": {
+    "headline": "Counter works",
+    "voice": "Run it again, and the counter works.",
+    "caption": "Run it again: hits: 1."
+   }
+  }
+ },
+ "variants": {
+  "facebook": {
+   "title": "Fix: Python UnboundLocalError",
+   "hook": "PYTHON COUNTER CRASHED? 1-LINE FIX.",
+   "scenes": {
+    "hook": {
+     "voice": "Your Python counter crashes the moment it adds one? Here is the one line fix.",
+     "caption": "Your Python counter crashes the moment it adds 1? Here's the one-line fix.",
+     "headline": "Counter crashed on += 1"
+    }
+   }
+  }
+ },
+ "cover_illustration": {
+  "type": "terminal",
+  "title": "python3",
+  "lines": [
+   "$ python3 app.py",
+   "UnboundLocalError:",
+   "cannot access local",
+   "variable 'count'"
+  ],
+  "chips": [
+   {
+    "text": "CRASH",
+    "color": "red"
+   }
+  ]
+ }
+}
