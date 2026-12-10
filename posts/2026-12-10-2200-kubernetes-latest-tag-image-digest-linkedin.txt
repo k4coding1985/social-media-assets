@@ -1,0 +1,35 @@
+Same tag. Different code in prod.
+
+Why :latest quietly breaks Kubernetes rollouts and rollbacks
+
+Imagine this: CI builds a bad image and pushes it as myapp:latest. Your Deployment already says myapp:latest. You run kubectl apply and get "unchanged". No new rollout. You try to roll back, and the previous revision points at the same tag. There is nothing older to go back to.
+
+What is actually going on
+
+A tag is a pointer, and it can be pushed again. A digest (myapp@sha256:...) is a hash of the image content and never changes. If you leave the tag off, Kubernetes assumes :latest.
+
+The pull policy defaults make it worse:
+- Tag :latest or no tag: imagePullPolicy becomes Always
+- Any other tag, or a digest: IfNotPresent
+- The policy is set when the object is created. Switch a Deployment to :latest later and it does not change.
+
+So when a tag moves and pods are not restarted, the old pods keep the old image while any rescheduled pod pulls the new one. Same tag, two builds, one confusing incident. The Kubernetes docs warn about exactly this mix.
+
+Fix 1: one unique tag per build
+Tag with the git commit SHA or a release version, push it, then set that exact tag on the Deployment. A new tag changes the pod template, so you get a real rollout, and kubectl rollout undo has a real version to return to.
+
+Fix 2: pin the digest in production
+Read the digest with docker buildx imagetools inspect and deploy myapp:1.4.2@sha256:... When both are present, only the digest is used for the pull. The tag stays there for humans.
+
+Fix 3: make it impossible
+Turn on tag immutability in your registry (Amazon ECR calls it IMMUTABLE) so a release tag can't be overwritten. Add an admission policy that rejects :latest and untagged images.
+
+Rule of thumb: if you can't say which build is running from the manifest alone, the tag is lying to you.
+
+Full walkthrough in the PDF below.
+
+Git SHA tags, or full digest pinning: which does your team deploy with?
+
+Follow me for one DevOps fix every day.
+
+#Kubernetes #Docker #DevOps
