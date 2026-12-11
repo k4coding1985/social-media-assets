@@ -1,0 +1,30 @@
+Disk 40% full. Writes failing.
+
+"No space left on device."
+But df -h says there's plenty of room.
+
+Imagine this on a build server at 3 AM. The disk isn't out of bytes. It's out of inodes.
+
+Every file and directory uses one inode. Millions of tiny files can use them all up long before the bytes run out:
+• old session or cache files
+• build artifacts nobody cleans up
+• temp files and mail queues
+
+How to check in 10 seconds:
+df -i
+
+If IUse% shows 100%, find where the files are piling up:
+sudo du --inodes -x / 2>/dev/null | sort -n | tail -20
+
+Then fix it properly:
+1. Delete or archive the small-file pile (preview with find first, then add -delete once you're sure what it matches).
+2. Add a cleanup job or a systemd-tmpfiles rule so it doesn't come back.
+3. Alert on inode usage, not just bytes. Node exporter exposes node_filesystem_files_free right next to the byte metrics.
+
+One catch: on ext4 the inode count is fixed when the filesystem is created. You can't simply add more later. XFS allocates inodes dynamically, which is one reason teams pick it for small-file-heavy workloads.
+
+Does your disk alert watch inodes, or only bytes?
+
+Follow me for one DevOps fix every day.
+
+#Linux #SRE #DevOps
