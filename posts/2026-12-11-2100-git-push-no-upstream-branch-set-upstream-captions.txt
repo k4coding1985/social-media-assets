@@ -1,0 +1,17 @@
+INSTAGRAM:
+Why does git push say "fatal: The current branch main has no upstream branch"?
+
+A new branch has no upstream yet, so plain git push doesn't know where to send it. Run git push --set-upstream origin main once (or git push -u origin main), and later pushes work with plain git push.
+Set the upstream once, or turn on auto setup remote? Comment your answer.
+Save this for later.
+Git Mistakes, part 15
+#git #github #gittips #learngit #coding
+Follow @k4coding for part 16 of Git Mistakes
+
+FACEBOOK:
+Git push said your branch has no upstream? Here's the fix.
+
+When you push a brand-new branch with plain git push, Git stops with "fatal: The current branch main has no upstream branch." The branch isn't linked to a remote branch yet. Push it once with git push --set-upstream origin main. Git uploads the branch and records origin/main as its upstream, so the next plain git push works.
+Set the upstream once, or turn on auto setup remote? Comment your answer.
+Git Mistakes, part 15. Follow K4coding for part 16.
+#git #github #coding
