@@ -1,0 +1,559 @@
+{
+ "slug": "2026-12-11-1700-kubernetes-qos-oom-killer-linkedin",
+ "watermark": "",
+ "voice": {
+  "name": "en-IN-NeerjaExpressiveNeural",
+  "rate": "+5%",
+  "pitch": "+0Hz"
+ },
+ "captions": {
+  "enabled": true,
+  "keywords": [
+   "BestEffort",
+   "Guaranteed",
+   "Burstable",
+   "OOM",
+   "QoS",
+   "requests",
+   "limits"
+  ],
+  "keyword_color": "yellow",
+  "max_chars": 30
+ },
+ "cover_at": "why@BestEffort+0.6",
+ "tail": 1.8,
+ "chapters": [
+  {
+   "id": "hook",
+   "text": "NODE {{OOM}}. API GONE",
+   "color": "red"
+  },
+  {
+   "id": "bug",
+   "at": "bug:start",
+   "text": "NO {{REQUESTS}}",
+   "color": "red"
+  },
+  {
+   "id": "why",
+   "at": "why:start",
+   "text": "{{QoS}} CLASS",
+   "color": "yellow"
+  },
+  {
+   "id": "fix",
+   "at": "fix:start",
+   "text": "REQUESTS = {{LIMITS}}",
+   "color": "purple"
+  },
+  {
+   "id": "bait",
+   "at": "bait:start",
+   "text": "WHICH {{ONE}}?",
+   "color": "yellow"
+  }
+ ],
+ "voiceover": [
+  {
+   "id": "hook",
+   "text": "Node out of memory. The API is gone."
+  },
+  {
+   "id": "bug",
+   "text": "Imagine the payments Pod gets killed, while a scratch Pod on the same node keeps running. It had no CPU or memory requests."
+  },
+  {
+   "id": "why",
+   "text": "That makes it BestEffort. When the node hits OOM, the kernel picks a victim using oom score adjust: one thousand for BestEffort, minus nine nine seven for Guaranteed."
+  },
+  {
+   "id": "fix",
+   "text": "Check the QoS class. For a workload you cannot lose, set requests equal to limits on every container."
+  },
+  {
+   "id": "bait",
+   "text": "Do you check QoS class after a deploy, or only after a Pod gets killed?"
+  },
+  {
+   "id": "follow",
+   "text": "Follow me for one DevOps fix every day."
+  }
+ ],
+ "elements": [
+  {
+   "id": "sub",
+   "type": "text",
+   "x": 540,
+   "y": 430,
+   "text": "Payments Pod {{killed}}",
+   "font": "sans",
+   "size": 50,
+   "weight": "ExtraBold",
+   "color": "white",
+   "hl": "red",
+   "upper": true,
+   "start_visible": true
+  },
+  {
+   "id": "term",
+   "type": "code",
+   "x": 540,
+   "y": 860,
+   "w": 1020,
+   "size": 44,
+   "min_lines": 4,
+   "title": "kubectl get pods",
+   "hl": "red",
+   "border": "red",
+   "lines": [
+    "payments-7d9f   {{OOMKilled}}",
+    "scratch-debug   Running",
+    "# node: out of memory"
+   ],
+   "start_visible": true
+  },
+  {
+   "id": "xmark",
+   "type": "badge",
+   "kind": "x",
+   "x": 540,
+   "y": 540,
+   "r": 54,
+   "color": "red"
+  },
+  {
+   "id": "panic",
+   "type": "text",
+   "x": 540,
+   "y": 720,
+   "text": "Scratch Pod: {{no requests}}",
+   "font": "sans",
+   "size": 50,
+   "weight": "ExtraBold",
+   "color": "white",
+   "hl": "red",
+   "upper": true
+  },
+  {
+   "id": "tmpl",
+   "type": "code",
+   "x": 540,
+   "y": 1060,
+   "w": 1020,
+   "size": 44,
+   "min_lines": 4,
+   "title": "scratch-debug.yaml",
+   "hl": "red",
+   "border": "red",
+   "lines": [
+    "containers:",
+    "- name: debug",
+    "  image: busybox:1.36",
+    "  {{# no resources set}}"
+   ]
+  },
+  {
+   "id": "qos",
+   "type": "code",
+   "x": 540,
+   "y": 1060,
+   "w": 1020,
+   "size": 44,
+   "min_lines": 4,
+   "title": "QoS classes",
+   "hl": "yellow",
+   "border": "yellow",
+   "lines": [
+    "{{BestEffort}}  no requests/limits",
+    "Burstable   some set",
+    "Guaranteed  requests = limits"
+   ]
+  },
+  {
+   "id": "oom",
+   "type": "window",
+   "x": 540,
+   "y": 660,
+   "w": 960,
+   "h": 190,
+   "title": "oom_score_adj",
+   "status": "red",
+   "body": "{{BestEffort 1000}}",
+   "body_size": 50,
+   "hl": "red",
+   "border": "red"
+  },
+  {
+   "id": "ok",
+   "type": "badge",
+   "kind": "check",
+   "x": 540,
+   "y": 520,
+   "r": 48,
+   "color": "cyan",
+   "label": "Guaranteed: -997",
+   "label_size": 44
+  },
+  {
+   "id": "chk",
+   "type": "code",
+   "x": 540,
+   "y": 800,
+   "w": 1020,
+   "size": 44,
+   "min_lines": 3,
+   "title": "check",
+   "hl": "cyan",
+   "border": "cyan",
+   "lines": [
+    "kubectl get pod <name> \\",
+    "  -o custom-columns=",
+    "{{  QOS:.status.qosClass}}"
+   ]
+  },
+  {
+   "id": "gen",
+   "type": "code",
+   "x": 540,
+   "y": 1000,
+   "w": 1020,
+   "size": 44,
+   "min_lines": 7,
+   "title": "payments.yaml",
+   "hl": "purple",
+   "border": "purple",
+   "lines": [
+    "resources:",
+    "  requests:",
+    "    cpu: 500m",
+    "    memory: 512Mi",
+    "  {{limits:}}",
+    "    cpu: 500m",
+    "    memory: 512Mi"
+   ]
+  },
+  {
+   "id": "baitq",
+   "type": "text",
+   "x": 540,
+   "y": 560,
+   "text": "Check QoS class {{when}}?",
+   "font": "marker",
+   "size": 52,
+   "color": "white",
+   "hl": "yellow",
+   "upper": true
+  },
+  {
+   "id": "yesbox",
+   "type": "window",
+   "x": 320,
+   "y": 880,
+   "w": 420,
+   "h": 200,
+   "title": "",
+   "body": "{{AFTER DEPLOY}}",
+   "body_size": 48,
+   "hl": "cyan",
+   "border": "cyan",
+   "status": "cyan"
+  },
+  {
+   "id": "nobox",
+   "type": "window",
+   "x": 760,
+   "y": 880,
+   "w": 420,
+   "h": 200,
+   "title": "",
+   "body": "{{AFTER A KILL}}",
+   "body_size": 48,
+   "hl": "yellow",
+   "border": "yellow",
+   "status": "yellow"
+  },
+  {
+   "id": "follow",
+   "type": "text",
+   "x": 540,
+   "y": 1110,
+   "text": "Follow me for {{one DevOps fix}} every day",
+   "font": "sans",
+   "size": 44,
+   "weight": "ExtraBold",
+   "color": "white",
+   "hl": "cyan",
+   "upper": false
+  },
+  {
+   "id": "tags",
+   "type": "text",
+   "x": 540,
+   "y": 1240,
+   "text": "#Kubernetes #SRE #DevOps",
+   "font": "sans",
+   "size": 44,
+   "weight": "Bold",
+   "color": "white",
+   "hl": "purple",
+   "upper": false
+  }
+ ],
+ "timeline": [
+  {
+   "at": 0,
+   "do": "type",
+   "target": "term",
+   "dur": 0.01
+  },
+  {
+   "at": 0.15,
+   "do": "color",
+   "target": [
+    "term",
+    "term:hl"
+   ],
+   "color": "red",
+   "dur": 0.25,
+   "sfx": "alert"
+  },
+  {
+   "at": 0.3,
+   "do": "shake",
+   "target": "term",
+   "dur": 0.45
+  },
+  {
+   "at": "hook@gone",
+   "do": "pulse",
+   "target": "sub"
+  },
+  {
+   "at": "bug:start",
+   "do": "hide",
+   "target": [
+    "sub",
+    "term"
+   ],
+   "dur": 0.2
+  },
+  {
+   "at": "bug:start",
+   "do": "show",
+   "target": [
+    "xmark",
+    "panic"
+   ],
+   "anim": "pop",
+   "dur": 0.4,
+   "sfx": "whoosh",
+   "stagger": 0.08
+  },
+  {
+   "at": "bug@payments",
+   "do": "show",
+   "target": "tmpl",
+   "anim": "slide_up",
+   "dur": 0.4
+  },
+  {
+   "at": "bug@scratch",
+   "do": "pulse",
+   "target": "panic"
+  },
+  {
+   "at": "bug@requests",
+   "do": "pulse",
+   "target": "tmpl"
+  },
+  {
+   "at": "why:start",
+   "do": "hide",
+   "target": [
+    "xmark",
+    "panic",
+    "tmpl"
+   ],
+   "dur": 0.25
+  },
+  {
+   "at": "why:start",
+   "do": "show",
+   "target": "qos",
+   "anim": "slide_up",
+   "dur": 0.4
+  },
+  {
+   "at": "why@BestEffort",
+   "do": "show",
+   "target": "oom",
+   "anim": "pop",
+   "dur": 0.4,
+   "sfx": "alert"
+  },
+  {
+   "at": "why@thousand",
+   "do": "pulse",
+   "target": "oom"
+  },
+  {
+   "at": "why@Guaranteed",
+   "do": "swap",
+   "target": "oom",
+   "text": "{{Guaranteed -997}}"
+  },
+  {
+   "at": "fix:start",
+   "do": "hide",
+   "target": [
+    "qos",
+    "oom"
+   ],
+   "dur": 0.25
+  },
+  {
+   "at": "fix@Check",
+   "do": "show",
+   "target": "chk",
+   "anim": "slide_up",
+   "dur": 0.4
+  },
+  {
+   "at": "fix@workload",
+   "do": "show",
+   "target": "gen",
+   "anim": "slide_up",
+   "dur": 0.45
+  },
+  {
+   "at": "fix@equal",
+   "do": "show",
+   "target": "ok",
+   "anim": "pop",
+   "dur": 0.4,
+   "sfx": "ding"
+  },
+  {
+   "at": "fix@container",
+   "do": "pulse",
+   "target": "gen"
+  },
+  {
+   "at": "bait:start",
+   "do": "hide",
+   "target": [
+    "chk",
+    "gen",
+    "ok"
+   ],
+   "dur": 0.25
+  },
+  {
+   "at": "bait:start",
+   "do": "show",
+   "target": "baitq",
+   "anim": "pop",
+   "dur": 0.4
+  },
+  {
+   "at": "bait@deploy",
+   "do": "show",
+   "target": "yesbox",
+   "anim": "slide_up",
+   "dur": 0.4
+  },
+  {
+   "at": "bait@killed",
+   "do": "show",
+   "target": "nobox",
+   "anim": "slide_up",
+   "dur": 0.4
+  },
+  {
+   "at": "follow:start",
+   "do": "show",
+   "target": [
+    "follow",
+    "tags"
+   ],
+   "anim": "slide_up",
+   "dur": 0.4,
+   "stagger": 0.1
+  },
+  {
+   "at": "follow@DevOps",
+   "do": "pulse",
+   "target": [
+    "follow",
+    "tags"
+   ]
+  },
+  {
+   "at": 1.6,
+   "do": "pulse",
+   "target": "term"
+  },
+  {
+   "at": "hook@memory",
+   "do": "pulse",
+   "target": "sub"
+  },
+  {
+   "at": "bug@killed",
+   "do": "pulse",
+   "target": "xmark"
+  },
+  {
+   "at": "bug@node",
+   "do": "pulse",
+   "target": "panic"
+  },
+  {
+   "at": "bug@CPU",
+   "do": "shake",
+   "target": "tmpl",
+   "dur": 0.4
+  },
+  {
+   "at": "why@kernel",
+   "do": "pulse",
+   "target": "qos"
+  },
+  {
+   "at": "why@oom",
+   "do": "pulse",
+   "target": "oom"
+  },
+  {
+   "at": "why@adjust",
+   "do": "pulse",
+   "target": "qos"
+  },
+  {
+   "at": "why@minus",
+   "do": "pulse",
+   "target": "oom"
+  },
+  {
+   "at": "fix@QoS",
+   "do": "pulse",
+   "target": "chk"
+  },
+  {
+   "at": "fix@requests",
+   "do": "pulse",
+   "target": "gen"
+  },
+  {
+   "at": "fix@limits",
+   "do": "pulse",
+   "target": "ok"
+  },
+  {
+   "at": "fix@workload",
+   "do": "hide",
+   "target": "chk",
+   "dur": 0.25
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+Node out of memory. API gone.
+
+Imagine the payments Pod gets killed while a scratch Pod on the same node keeps running.
+
+The scratch Pod had no CPU or memory requests. Kubernetes made it BestEffort.
+
+Every Pod gets a QoS class from the CPU and memory requests and limits on its containers.
+
+BestEffort: no container sets a CPU or memory request or limit.
+
+Burstable: at least one request or limit is set, but the Pod does not qualify as Guaranteed.
+
+Guaranteed: every container sets a CPU request equal to its CPU limit, and a memory request equal to its memory limit.
+
+If the node hits OOM before the kubelet can reclaim memory, the kernel OOM killer picks a victim. The kubelet sets oom_score_adj from the QoS class: 1000 for BestEffort, -997 for Guaranteed. Containers in low QoS Pods that use a lot of memory relative to their requests are killed first.
+
+Check the class Kubernetes assigned:
+
+kubectl get pod <name> -o jsonpath='{.status.qosClass}'
+
+For a workload you cannot afford to lose, set CPU and memory requests equal to limits on every container in the Pod, sidecars included.
+
+Do you check qosClass after a deploy, or only after a Pod gets killed?
+
+Follow me for one DevOps fix every day.
+
+#Kubernetes #SRE #DevOps
