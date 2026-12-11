@@ -1,0 +1,17 @@
+INSTAGRAM:
+Why does Python round(2.5) return 2 instead of 3?
+
+Python rounds a tie to the nearest even number, so round(2.5) gives 2. For the school rule, use Decimal with ROUND_HALF_UP and 2.5 becomes 3.
+Should 2.5 round half to even, or always half up? Comment your answer.
+Save this for later.
+Backend Basics, part 15
+#python #pythonrounding #backend #coding #programming
+Follow @k4coding for part 16 of Backend Basics
+
+FACEBOOK:
+Python said round(2.5) is 2? Here's the fix.
+
+Python's built-in round() sends a tie to the nearest even number, so round(2.5) returns 2 and round(3.5) returns 4. If you want halves to round up, use Decimal with ROUND_HALF_UP, and 2.5 becomes 3.
+Should 2.5 round half to even, or always half up? Comment your answer.
+Backend Basics, part 15. Follow K4coding for part 16.
+#python #coding #programming

@@ -1,0 +1,182 @@
+{
+ "slug": "python-round-half-to-even-decimal-round-half-up",
+ "series": "Backend Basics #15",
+ "next": 16,
+ "handle": "@K4CODING",
+ "title": "round(2.5) gave 2",
+ "hook": "ROUND(2.5) GAVE 2?!",
+ "accent": "#FFC857",
+ "watermark": "round",
+ "topic_card": 0,
+ "question": "Half to even, or half up?",
+ "fact_source": "https://docs.python.org/3/library/functions.html#round (if two multiples are equally close, rounding is done toward the even choice, so round(0.5) is 0 and round(1.5) is 2) ; https://docs.python.org/3/library/decimal.html#rounding-modes (ROUND_HALF_UP) ; terminal output reproduced with Python 3.13.5 REPL on the box",
+ "voice": {
+  "ref": "/workspace/ingress/work/tts2/ref_am_michael.wav",
+  "exaggeration": 0.45,
+  "cfg_weight": 0.4,
+  "seed": 1300
+ },
+ "scenes": [
+  {
+   "id": "hook",
+   "bg": "#5A1F2B",
+   "icon": "bug",
+   "motion": "popin",
+   "tags": [
+    "THE BUG"
+   ],
+   "headline": "round(2.5) gave 2",
+   "sub": ">>> print(round(2.5))  ->  2",
+   "illustration": {
+    "type": "terminal",
+    "title": "python3",
+    "lines": [
+     ">>> print(round(2.5))",
+     "2"
+    ],
+    "chips": [
+     {
+      "text": "EXPECTED 3",
+      "color": "red"
+     }
+    ]
+   },
+   "voice": "Python rounded two point five down to two?",
+   "caption": "Python rounded 2.5 down to 2?"
+  },
+  {
+   "id": "why",
+   "bg": "#1F3A5F",
+   "icon": "code",
+   "motion": "slide",
+   "tags": [
+    "WHY",
+    "PYTHON DOCS"
+   ],
+   "headline": "Ties round to even",
+   "illustration": {
+    "type": "laptop",
+    "ok": false,
+    "chips": [
+     {
+      "text": "2.5 -> 2",
+      "color": "red"
+     },
+     {
+      "text": "3.5 -> 4",
+      "color": "accent"
+     }
+    ]
+   },
+   "voice": "Python rounds a tie to the nearest even number, so two point five becomes two.",
+   "caption": "Python rounds a tie to the nearest even number, so 2.5 becomes 2."
+  },
+  {
+   "id": "bait",
+   "type": "question",
+   "bg": "#4A2C6B",
+   "icon": "question",
+   "tags": [
+    "YOUR TURN"
+   ],
+   "voice": "Should two point five round half to even, or always half up? Comment your answer.",
+   "caption": "Should 2.5 round half to even, or always half up? Comment your answer.",
+   "yes": "HALF TO EVEN",
+   "no": "HALF UP"
+  },
+  {
+   "id": "follow",
+   "type": "end",
+   "bg": "#12233B",
+   "icon": "follow",
+   "illustration": {
+    "type": "terminal",
+    "title": "python3",
+    "lines": [
+     ">>> print(round(2.5))",
+     "2"
+    ],
+    "chips": [
+     {
+      "text": "EXPECTED 3",
+      "color": "red"
+     }
+    ]
+   },
+   "voice": "Follow K four coding for part sixteen.",
+   "caption": "Follow K4Coding for part 16."
+  }
+ ],
+ "terminal": {
+  "after": "why",
+  "title": "my-app  \u2014  zsh  \u2014  python3",
+  "broken_cmd": "python3 -c \"print(round(2.5))\"",
+  "error_lines": [
+   {
+    "text": "2",
+    "hl": "red"
+   }
+  ],
+  "fix_cmd": [
+   "python3 -c \"",
+   "from decimal import Decimal",
+   "from decimal import ROUND_HALF_UP",
+   "print(Decimal('2.5').quantize(",
+   "  Decimal('1'),",
+   "  rounding=ROUND_HALF_UP))",
+   "\""
+  ],
+  "success_lines": [
+   "3"
+  ],
+  "beats": {
+   "broken": {
+    "headline": "Round two point five",
+    "voice": "You print round of two point five.",
+    "caption": "You print round(2.5)."
+   },
+   "error": {
+    "headline": "It prints 2, not 3",
+    "voice": "It prints two, not three.",
+    "caption": "It prints 2, not 3."
+   },
+   "fix": {
+    "headline": "Decimal, round half up",
+    "voice": "Use decimal, with round half up.",
+    "caption": "Use Decimal with ROUND_HALF_UP."
+   },
+   "success": {
+    "headline": "Now it prints 3",
+    "voice": "Now it prints three, the way school taught you.",
+    "caption": "Now it prints 3, the way school taught you."
+   }
+  }
+ },
+ "variants": {
+  "facebook": {
+   "title": "Why Python round(2.5) returns 2",
+   "hook": "PYTHON SAYS ROUND(2.5) IS 2? FIX IT.",
+   "scenes": {
+    "hook": {
+     "voice": "Python said round of two point five is two? Here is the fix.",
+     "caption": "Python said round(2.5) is 2? Here's the fix.",
+     "headline": "round(2.5) returned 2"
+    }
+   }
+  }
+ },
+ "cover_illustration": {
+  "type": "terminal",
+  "title": "python3",
+  "lines": [
+   ">>> print(round(2.5))",
+   "2"
+  ],
+  "chips": [
+   {
+    "text": "EXPECTED 3",
+    "color": "red"
+   }
+  ]
+ }
+}
