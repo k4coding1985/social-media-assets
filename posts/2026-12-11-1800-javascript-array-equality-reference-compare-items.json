@@ -1,0 +1,181 @@
+{
+ "slug": "javascript-array-equality-reference-compare-items",
+ "series": "JS Gotchas #16",
+ "next": 17,
+ "handle": "@K4CODING",
+ "title": "[1, 2] === [1, 2] is false",
+ "hook": "[1, 2] === [1, 2] IS FALSE?!",
+ "accent": "#FFC857",
+ "watermark": "===",
+ "topic_card": 0,
+ "question": "Triple equals, or item by item?",
+ "fact_source": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Equality_comparisons_and_sameness (Object: return true only if both operands reference the same object) ; terminal output reproduced with Node.js v24.22.3 REPL on the box",
+ "voice": {
+  "ref": "/workspace/ingress/work/tts2/ref_am_michael.wav",
+  "exaggeration": 0.45,
+  "cfg_weight": 0.4,
+  "seed": 1800
+ },
+ "scenes": [
+  {
+   "id": "hook",
+   "bg": "#5A1F2B",
+   "icon": "bug",
+   "motion": "popin",
+   "tags": [
+    "THE BUG"
+   ],
+   "headline": "[1, 2] === [1, 2] is false",
+   "sub": "> [1, 2] === [1, 2]   ->   false",
+   "illustration": {
+    "type": "terminal",
+    "title": "node",
+    "lines": [
+     "> [1, 2] === [1, 2]",
+     "false"
+    ],
+    "chips": [
+     {
+      "text": "EXPECTED TRUE",
+      "color": "red"
+     }
+    ]
+   },
+   "voice": "Two identical arrays, and triple equals says false?",
+   "caption": "Two identical arrays, and === says false?"
+  },
+  {
+   "id": "why",
+   "bg": "#1F3A5F",
+   "icon": "code",
+   "motion": "slide",
+   "tags": [
+    "WHY",
+    "MDN"
+   ],
+   "headline": "Arrays compare by reference",
+   "illustration": {
+    "type": "laptop",
+    "ok": false,
+    "chips": [
+     {
+      "text": "SAME VALUES",
+      "color": "cyan"
+     },
+     {
+      "text": "NEW OBJECT",
+      "color": "red"
+     }
+    ]
+   },
+   "voice": "Arrays compare by reference, not by their values.",
+   "caption": "Arrays compare by reference, not by their values."
+  },
+  {
+   "id": "bait",
+   "type": "question",
+   "bg": "#4A2C6B",
+   "icon": "question",
+   "tags": [
+    "YOUR TURN"
+   ],
+   "voice": "Compare arrays with triple equals, or item by item? Comment your answer.",
+   "caption": "Compare arrays with ===, or item by item? Comment your answer.",
+   "yes": "TRIPLE EQUALS",
+   "no": "ITEM BY ITEM"
+  },
+  {
+   "id": "follow",
+   "type": "end",
+   "bg": "#12233B",
+   "icon": "follow",
+   "illustration": {
+    "type": "terminal",
+    "title": "node",
+    "lines": [
+     "> [1, 2] === [1, 2]",
+     "false"
+    ],
+    "chips": [
+     {
+      "text": "EXPECTED TRUE",
+      "color": "red"
+     }
+    ]
+   },
+   "voice": "Follow K four coding for part seventeen.",
+   "caption": "Follow K4Coding for part 17."
+  }
+ ],
+ "terminal": {
+  "after": "why",
+  "title": "my-app  \u2014  zsh  \u2014  node",
+  "broken_cmd": [
+   "const a = [1, 2]",
+   "a === [1, 2]"
+  ],
+  "error_lines": [
+   {
+    "text": "false",
+    "hl": "red"
+   }
+  ],
+  "fix_cmd": [
+   "const b = [1, 2]",
+   "a.length === b.length &&",
+   "  a.every((v, i) => v === b[i])"
+  ],
+  "success_lines": [
+   "true"
+  ],
+  "beats": {
+   "broken": {
+    "headline": "Compare two arrays",
+    "voice": "You compare a with a new array.",
+    "caption": "You compare a with a new array."
+   },
+   "error": {
+    "headline": "It prints false",
+    "voice": "False, though both hold one and two.",
+    "caption": "False, though both hold 1 and 2."
+   },
+   "fix": {
+    "headline": "Compare length and items",
+    "voice": "Check the length, then compare every item.",
+    "caption": "Check the length, then compare every item."
+   },
+   "success": {
+    "headline": "Now it prints true",
+    "voice": "Now it prints true.",
+    "caption": "Now it prints true."
+   }
+  }
+ },
+ "variants": {
+  "facebook": {
+   "title": "Why [1, 2] === [1, 2] returns false",
+   "hook": "JS SAYS [1, 2] === [1, 2] IS FALSE? FIX IT.",
+   "scenes": {
+    "hook": {
+     "voice": "JavaScript said two identical arrays are not equal? Here is the fix.",
+     "caption": "JavaScript said two identical arrays are not equal? Here's the fix.",
+     "headline": "[1, 2] === [1, 2] returned false"
+    }
+   }
+  }
+ },
+ "cover_illustration": {
+  "type": "terminal",
+  "title": "node",
+  "lines": [
+   "> [1, 2] === [1, 2]",
+   "false"
+  ],
+  "chips": [
+   {
+    "text": "EXPECTED TRUE",
+    "color": "red"
+   }
+  ]
+ }
+}

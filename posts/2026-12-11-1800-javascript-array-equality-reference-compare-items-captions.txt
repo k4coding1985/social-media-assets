@@ -1,0 +1,17 @@
+INSTAGRAM:
+Why does [1, 2] === [1, 2] return false in JavaScript?
+
+=== compares arrays by reference, not by their values, so two separate arrays are never equal. Compare the length, then check every item with every().
+Compare arrays with ===, or item by item? Comment your answer.
+Save this for later.
+JS Gotchas, part 16
+#javascript #jsarrays #javascripttips #coding #webdevelopment
+Follow @k4coding for part 17 of JS Gotchas
+
+FACEBOOK:
+JavaScript said two identical arrays are not equal? Here's the fix.
+
+With ===, two arrays are equal only if both sides are the same array object. [1, 2] and another [1, 2] are two different objects, so the result is false. To compare the values, check that the lengths match and that every item matches: a.length === b.length && a.every((v, i) => v === b[i]).
+Compare arrays with ===, or item by item? Comment your answer.
+JS Gotchas, part 16. Follow K4coding for part 17.
+#javascript #coding #programming
