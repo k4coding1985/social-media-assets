@@ -1,0 +1,35 @@
+Your pod is using the node role.
+
+On Amazon EKS, a Pod with no IAM role of its own can still reach AWS. If it can talk to the instance metadata service, it can pick up the IAM role attached to the worker node.
+
+That role is shared by the node. Every Pod on it that can reach metadata may end up with the same permissions, including rights meant for node components.
+
+IAM roles for service accounts (IRSA) replaces that sharing with one role per workload.
+
+Instead of putting AWS keys in the container, or relying on the EC2 instance role, you associate an IAM role with a Kubernetes service account. Only Pods that use that service account get that role's permissions.
+
+HOW IT WORKS
+The cluster gets an IAM OIDC provider. The kubelet mounts a projected service account token into the Pod. The AWS SDK exchanges that token with AWS STS for temporary credentials for the role.
+
+SETUP
+1. Create the IAM OIDC provider for the cluster. Once per cluster.
+2. Create an IAM role whose trust policy names one service account. The subject is system:serviceaccount:<namespace>:<name>.
+3. Annotate the service account with the role:
+   eks.amazonaws.com/role-arn
+4. Set serviceAccountName on the Pod or Deployment.
+5. Check the Pod: AWS_ROLE_ARN should match the role, and AWS_WEB_IDENTITY_TOKEN_FILE should be mounted.
+
+THE CATCH
+IRSA puts its own credentials first, but a Pod can still inherit the node instance profile if it can reach instance metadata. For Pods that do not need the node role, the EKS best practices say to block that path: require IMDSv2 and set the metadata hop limit to 1. Do not disable the metadata endpoint itself, because node components depend on it.
+
+Keep the trust policy explicit. Scope it to the service account name, not to every service account in the namespace, unless that is really what you want.
+
+Use a current AWS SDK. Older versions may not support IRSA.
+
+The PDF below walks through the same setup slide by slide.
+
+Does your app Pod use its own IAM role, or the node's?
+
+Follow me for one DevOps fix every day.
+
+#Kubernetes #AWS #DevOps
