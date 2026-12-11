@@ -1,0 +1,37 @@
+Pod stuck on Init:0/1.
+
+The app container never starts.
+kubectl logs on the Pod prints almost nothing useful.
+
+That status is not an app crash. The app has not been allowed to start yet.
+
+An init container runs before the app containers and must finish successfully. Multiple init containers run one after another. Only then does Kubernetes start the app.
+
+They can hold the app until a precondition is met:
+• wait until a dependency Service exists
+• prepare a config file on a shared volume
+• run a setup tool you do not want in the app image
+
+A common wait:
+
+initContainers:
+- name: wait-for-db
+  image: busybox:1.36
+  command: ["sh", "-c", "until nslookup mydb; do sleep 2; done"]
+
+The docs use nslookup to wait for a Service to be created. A name that resolves does not prove the database accepts connections. If that is the check you need, test the port, not just DNS.
+
+When a Pod sits in Init, inspect the init container:
+
+kubectl describe pod <name>
+kubectl logs <name> -c wait-for-db
+
+If it exits with an error, the kubelet restarts it until it succeeds, unless restartPolicy is Never. Then Kubernetes treats the Pod as failed.
+
+Regular init containers do not support liveness, readiness, or startup probes. A helper that must keep running beside the app is a sidecar.
+
+Do you hold the app with an init container, or let the app retry its dependency itself?
+
+Follow me for one DevOps fix every day.
+
+#Kubernetes #DevOps #SRE
