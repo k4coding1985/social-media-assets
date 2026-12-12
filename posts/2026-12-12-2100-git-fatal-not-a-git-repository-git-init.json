@@ -1,0 +1,174 @@
+{
+ "slug": "git-fatal-not-a-git-repository-git-init",
+ "series": "Git Mistakes #16",
+ "next": 17,
+ "handle": "@K4CODING",
+ "title": "fatal: not a git repository",
+ "hook": "FATAL: NOT A GIT REPOSITORY!",
+ "accent": "#FFC857",
+ "watermark": "GIT",
+ "topic_card": 0,
+ "question": "git init, or cd into the right folder?",
+ "fact_source": "https://git-scm.com/docs/git-init ; terminal output reproduced with git 2.47.3 on the box",
+ "voice": {
+  "ref": "/workspace/ingress/work/tts2/ref_am_michael.wav",
+  "exaggeration": 0.45,
+  "cfg_weight": 0.4,
+  "seed": 2112
+ },
+ "scenes": [
+  {
+   "id": "hook",
+   "bg": "#5A1F2B",
+   "icon": "git",
+   "motion": "popin",
+   "tags": [
+    "THE BUG"
+   ],
+   "headline": "fatal: not a git repository",
+   "sub": "fatal: not a git repository (or any of the parent directories): .git",
+   "illustration": {
+    "type": "terminal",
+    "title": "git",
+    "lines": [
+     "$ git status",
+     "fatal: not a git repository",
+     "(or any of the parent",
+     "directories): .git"
+    ],
+    "chips": [
+     {
+      "text": "NOT A REPO",
+      "color": "red"
+     }
+    ]
+   },
+   "voice": "Git says, not a git repository?",
+   "caption": "Git says: not a git repository?"
+  },
+  {
+   "id": "why",
+   "bg": "#1F3A5F",
+   "icon": "bug",
+   "motion": "slide",
+   "tags": [
+    "WHY",
+    "GIT DOCS"
+   ],
+   "headline": "No .git folder found",
+   "illustration": {
+    "type": "git_branch",
+    "main": "my-app",
+    "branch": "no .git",
+    "chips": [
+     {
+      "text": "NO REPO",
+      "color": "red"
+     }
+    ]
+   },
+   "voice": "Git looks for a dot git folder here and in every parent folder, and finds none.",
+   "caption": "Git looks for a .git folder here and in every parent folder, and finds none."
+  },
+  {
+   "id": "bait",
+   "type": "question",
+   "bg": "#4A2C6B",
+   "icon": "question",
+   "tags": [
+    "YOUR TURN"
+   ],
+   "voice": "Git init a new repo, or change into the right folder? Comment your answer.",
+   "caption": "git init a new repo, or cd into the right folder? Comment your answer.",
+   "yes": "GIT INIT",
+   "no": "CD TO REPO"
+  },
+  {
+   "id": "follow",
+   "type": "end",
+   "bg": "#12233B",
+   "icon": "follow",
+   "illustration": {
+    "type": "terminal",
+    "title": "git",
+    "lines": [
+     "$ git status",
+     "fatal: not a git repository",
+     "(or any of the parent",
+     "directories): .git"
+    ],
+    "chips": [
+     {
+      "text": "NOT A REPO",
+      "color": "red"
+     }
+    ]
+   },
+   "voice": "Follow K four coding for part seventeen.",
+   "caption": "Follow K4Coding for part 17."
+  }
+ ],
+ "terminal": {
+  "after": "why",
+  "title": "my-app  —  zsh  —  git",
+  "broken_cmd": "git status",
+  "error_lines": [
+   "fatal: not a git repository (or any of the parent directories): .git"
+  ],
+  "fix_cmd": "git init",
+  "success_lines": [
+   "Initialized empty Git repository in /tmp/my-app/.git/"
+  ],
+  "beats": {
+   "broken": {
+    "headline": "Run git status",
+    "voice": "You run git status in your project.",
+    "caption": "You run git status in your project."
+   },
+   "error": {
+    "headline": "Fatal: not a git repository",
+    "voice": "Fatal, not a git repository.",
+    "caption": "Fatal: not a git repository."
+   },
+   "fix": {
+    "headline": "Create the repo",
+    "voice": "Run git init to create the repo.",
+    "caption": "git init"
+   },
+   "success": {
+    "headline": "Repo ready",
+    "voice": "Git creates the repo, and every git command works.",
+    "caption": "Git creates the repo, and every git command works."
+   }
+  }
+ },
+ "variants": {
+  "facebook": {
+   "title": "Why Git says not a git repository",
+   "hook": "NOT A GIT REPOSITORY? FIX IT.",
+   "scenes": {
+    "hook": {
+     "voice": "Git says not a git repository? Here is the fix.",
+     "caption": "Git says not a git repository? Here's the fix.",
+     "headline": "Git said: not a git repository"
+    }
+   }
+  }
+ },
+ "cover_illustration": {
+  "type": "terminal",
+  "title": "git",
+  "lines": [
+   "$ git status",
+   "fatal: not a git repository",
+   "(or any of the parent",
+   "directories): .git"
+  ],
+  "chips": [
+   {
+    "text": "NOT A REPO",
+    "color": "red"
+   }
+  ]
+ }
+}

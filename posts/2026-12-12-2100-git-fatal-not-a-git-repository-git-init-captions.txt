@@ -1,0 +1,17 @@
+INSTAGRAM:
+Why does Git say "fatal: not a git repository (or any of the parent directories): .git"?
+
+Git looks for a .git folder in the current folder and every parent folder, and found none. If this is your project, cd into the folder that has the .git folder. For a brand-new project, run git init once to create the repo.
+git init a new repo, or cd into the right folder? Comment your answer.
+Save this for later.
+Git Mistakes, part 16
+#git #gitinit #learngit #github #coding
+Follow @k4coding for part 17 of Git Mistakes
+
+FACEBOOK:
+Git says "not a git repository"? Here's the fix.
+
+That error means Git found no .git folder in the folder you're in or any folder above it. Either you're in the wrong folder (cd into your real project), or the project was never made a repo. Run git init once and Git creates the .git folder, so git status and every other command work.
+git init a new repo, or cd into the right folder? Comment your answer.
+Git Mistakes, part 16. Follow K4coding for part 17.
+#git #github #coding
