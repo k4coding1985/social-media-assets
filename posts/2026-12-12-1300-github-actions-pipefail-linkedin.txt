@@ -1,0 +1,33 @@
+Tests failed. CI stayed green.
+
+The step was one line:
+run: npm test | tee out
+
+npm test exited 1. tee exited 0.
+Without pipefail, a pipeline returns the exit code of its last command. So the step passed.
+
+Why GitHub Actions lets this happen:
+On Linux and macOS runners, a run step with no shell set uses bash -e {0}. That stops on a failed command, but not on a failure in the middle of a pipe.
+
+Set shell: bash explicitly and the runner uses bash --noprofile --norc -eo pipefail {0}. Now a failure anywhere in the pipe fails the step.
+
+One change for the whole workflow:
+
+defaults:
+  run:
+    shell: bash
+
+Or put set -o pipefail at the top of your scripts.
+
+Pipes worth checking today:
+• test | tee out
+• build | grep -v warning
+• curl ... | sh
+
+One catch: with pipefail, a grep that matches nothing exits 1 and fails the step. Handle that case on purpose instead of letting it surprise you.
+
+Do you set pipefail once at the workflow level, or inside every script?
+
+Follow me for one DevOps fix every day.
+
+#GitHubActions #CICD #DevOps
