@@ -1,0 +1,516 @@
+{
+ "slug": "2026-12-12-1700-terraform-state-lock-force-unlock-linkedin",
+ "watermark": "",
+ "voice": {
+  "name": "en-IN-NeerjaExpressiveNeural",
+  "rate": "+5%",
+  "pitch": "+0Hz"
+ },
+ "captions": {
+  "enabled": true,
+  "keywords": [
+   "lock",
+   "state",
+   "force unlock",
+   "ID",
+   "plan",
+   "timeout"
+  ],
+  "keyword_color": "yellow",
+  "max_chars": 30
+ },
+ "cover_at": "why@info+0.6",
+ "tail": 1.8,
+ "chapters": [
+  {
+   "id": "hook",
+   "text": "STATE {{LOCKED}}",
+   "color": "red"
+  },
+  {
+   "id": "bug",
+   "at": "bug:start",
+   "text": "STALE {{LOCK}}",
+   "color": "red"
+  },
+  {
+   "id": "why",
+   "at": "why:start",
+   "text": "READ THE {{LOCK}}",
+   "color": "yellow"
+  },
+  {
+   "id": "fix",
+   "at": "fix:start",
+   "text": "{{FORCE-UNLOCK}} SAFELY",
+   "color": "purple"
+  },
+  {
+   "id": "bait",
+   "at": "bait:start",
+   "text": "WHICH {{ONE}}?",
+   "color": "yellow"
+  }
+ ],
+ "voiceover": [
+  {
+   "id": "hook",
+   "text": "Terraform said the state is locked."
+  },
+  {
+   "id": "bug",
+   "text": "Imagine a CI job gets cancelled in the middle of an apply. The lock stays behind, and every plan now fails."
+  },
+  {
+   "id": "why",
+   "text": "The lock stops two runs writing the same state at once. So before you remove it, read the lock info: the ID, who holds it, and when it was created."
+  },
+  {
+   "id": "fix",
+   "text": "Confirm that run is really dead. Then run terraform force unlock with that ID, and run a plan to see what changed. In CI, add lock timeout so queued jobs wait."
+  },
+  {
+   "id": "bait",
+   "text": "Do you force unlock straight away, or check the lock holder first?"
+  },
+  {
+   "id": "follow",
+   "text": "Follow me for one DevOps fix every day."
+  }
+ ],
+ "elements": [
+  {
+   "id": "sub",
+   "type": "text",
+   "x": 540,
+   "y": 430,
+   "text": "terraform plan {{failed}}",
+   "font": "sans",
+   "size": 50,
+   "weight": "ExtraBold",
+   "color": "white",
+   "hl": "red",
+   "upper": true,
+   "start_visible": true
+  },
+  {
+   "id": "term",
+   "type": "code",
+   "x": 540,
+   "y": 860,
+   "w": 1020,
+   "size": 44,
+   "min_lines": 3,
+   "title": "terraform plan",
+   "hl": "red",
+   "border": "red",
+   "lines": [
+    "Error: Error acquiring",
+    "the {{state lock}}",
+    "Lock Info:"
+   ],
+   "start_visible": true
+  },
+  {
+   "id": "xmark",
+   "type": "badge",
+   "kind": "x",
+   "x": 540,
+   "y": 540,
+   "r": 54,
+   "color": "red"
+  },
+  {
+   "id": "panic",
+   "type": "text",
+   "x": 540,
+   "y": 720,
+   "text": "CI job {{cancelled}}",
+   "font": "sans",
+   "size": 50,
+   "weight": "ExtraBold",
+   "color": "white",
+   "hl": "red",
+   "upper": true
+  },
+  {
+   "id": "tmpl",
+   "type": "code",
+   "x": 540,
+   "y": 1060,
+   "w": 1020,
+   "size": 44,
+   "min_lines": 3,
+   "title": "pipeline",
+   "hl": "red",
+   "border": "red",
+   "lines": [
+    "apply   {{CANCELLED}}",
+    "lock    still held",
+    "plan    {{FAILS}}"
+   ]
+  },
+  {
+   "id": "info",
+   "type": "code",
+   "x": 540,
+   "y": 900,
+   "w": 1020,
+   "size": 44,
+   "min_lines": 4,
+   "title": "Lock Info",
+   "hl": "yellow",
+   "border": "yellow",
+   "lines": [
+    "ID:        {{9f2c...}}",
+    "Operation: OperationTypeApply",
+    "Who:       ci-runner",
+    "Created:   10:42 UTC"
+   ]
+  },
+  {
+   "id": "two",
+   "type": "window",
+   "x": 540,
+   "y": 560,
+   "w": 960,
+   "h": 190,
+   "title": "why a lock",
+   "status": "yellow",
+   "body": "{{one writer at a time}}",
+   "body_size": 48,
+   "hl": "yellow",
+   "border": "yellow"
+  },
+  {
+   "id": "chk",
+   "type": "code",
+   "x": 540,
+   "y": 700,
+   "w": 1020,
+   "size": 44,
+   "min_lines": 2,
+   "title": "1. confirm",
+   "hl": "cyan",
+   "border": "cyan",
+   "lines": [
+    "run really dead?",
+    "{{check CI + Who}}"
+   ]
+  },
+  {
+   "id": "gen",
+   "type": "code",
+   "x": 540,
+   "y": 980,
+   "w": 1020,
+   "size": 44,
+   "min_lines": 3,
+   "title": "2. unlock + verify",
+   "hl": "purple",
+   "border": "purple",
+   "lines": [
+    "terraform force-unlock \\",
+    "  {{LOCK_ID}}",
+    "terraform plan"
+   ]
+  },
+  {
+   "id": "ci",
+   "type": "code",
+   "x": 540,
+   "y": 1240,
+   "w": 1020,
+   "size": 44,
+   "min_lines": 1,
+   "title": "3. CI",
+   "hl": "cyan",
+   "border": "cyan",
+   "lines": [
+    "plan {{-lock-timeout=5m}}"
+   ]
+  },
+  {
+   "id": "baitq",
+   "type": "text",
+   "x": 540,
+   "y": 560,
+   "text": "Stuck lock: {{first move}}?",
+   "font": "marker",
+   "size": 52,
+   "weight": "ExtraBold",
+   "color": "white",
+   "hl": "yellow",
+   "upper": true
+  },
+  {
+   "id": "yesbox",
+   "type": "window",
+   "x": 320,
+   "y": 880,
+   "w": 420,
+   "h": 200,
+   "title": "",
+   "body": "{{UNLOCK NOW}}",
+   "body_size": 48,
+   "hl": "yellow",
+   "border": "yellow",
+   "status": "yellow"
+  },
+  {
+   "id": "nobox",
+   "type": "window",
+   "x": 760,
+   "y": 880,
+   "w": 420,
+   "h": 200,
+   "title": "",
+   "body": "{{CHECK HOLDER}}",
+   "body_size": 48,
+   "hl": "cyan",
+   "border": "cyan",
+   "status": "cyan"
+  },
+  {
+   "id": "follow",
+   "type": "text",
+   "x": 540,
+   "y": 1110,
+   "text": "Follow me for {{one DevOps fix}} every day",
+   "font": "sans",
+   "size": 44,
+   "weight": "ExtraBold",
+   "color": "white",
+   "hl": "cyan",
+   "upper": false
+  },
+  {
+   "id": "tags",
+   "type": "text",
+   "x": 540,
+   "y": 1240,
+   "text": "#Terraform #InfrastructureAsCode #DevOps",
+   "font": "sans",
+   "size": 44,
+   "weight": "Bold",
+   "color": "white",
+   "hl": "purple",
+   "upper": false
+  }
+ ],
+ "timeline": [
+  {
+   "at": 0,
+   "do": "type",
+   "target": "term",
+   "dur": 0.01
+  },
+  {
+   "at": 0.15,
+   "do": "color",
+   "target": [
+    "term",
+    "term:hl"
+   ],
+   "color": "red",
+   "dur": 0.25,
+   "sfx": "alert"
+  },
+  {
+   "at": 0.3,
+   "do": "shake",
+   "target": "term",
+   "dur": 0.45
+  },
+  {
+   "at": "hook@locked",
+   "do": "pulse",
+   "target": "sub"
+  },
+  {
+   "at": 1.6,
+   "do": "pulse",
+   "target": "term"
+  },
+  {
+   "at": "bug:start",
+   "do": "hide",
+   "target": [
+    "sub",
+    "term"
+   ],
+   "dur": 0.2
+  },
+  {
+   "at": "bug:start",
+   "do": "show",
+   "target": [
+    "xmark",
+    "panic"
+   ],
+   "anim": "pop",
+   "dur": 0.4,
+   "sfx": "whoosh",
+   "stagger": 0.08
+  },
+  {
+   "at": "bug@apply",
+   "do": "show",
+   "target": "tmpl",
+   "anim": "slide_up",
+   "dur": 0.4
+  },
+  {
+   "at": "bug@behind",
+   "do": "pulse",
+   "target": "tmpl"
+  },
+  {
+   "at": "bug@fails",
+   "do": "shake",
+   "target": "tmpl",
+   "dur": 0.4
+  },
+  {
+   "at": "why:start",
+   "do": "hide",
+   "target": [
+    "xmark",
+    "panic",
+    "tmpl"
+   ],
+   "dur": 0.25
+  },
+  {
+   "at": "why:start",
+   "do": "show",
+   "target": "two",
+   "anim": "pop",
+   "dur": 0.4
+  },
+  {
+   "at": "why@same",
+   "do": "pulse",
+   "target": "two"
+  },
+  {
+   "at": "why@info",
+   "do": "show",
+   "target": "info",
+   "anim": "slide_up",
+   "dur": 0.4,
+   "sfx": "alert"
+  },
+  {
+   "at": "why@ID",
+   "do": "pulse",
+   "target": "info"
+  },
+  {
+   "at": "why@holds",
+   "do": "pulse",
+   "target": "info"
+  },
+  {
+   "at": "why@created",
+   "do": "pulse",
+   "target": "two"
+  },
+  {
+   "at": "fix:start",
+   "do": "hide",
+   "target": [
+    "two",
+    "info"
+   ],
+   "dur": 0.25
+  },
+  {
+   "at": "fix@Confirm",
+   "do": "show",
+   "target": "chk",
+   "anim": "slide_up",
+   "dur": 0.4
+  },
+  {
+   "at": "fix@dead",
+   "do": "pulse",
+   "target": "chk"
+  },
+  {
+   "at": "fix@terraform",
+   "do": "show",
+   "target": "gen",
+   "anim": "slide_up",
+   "dur": 0.45,
+   "sfx": "ding"
+  },
+  {
+   "at": "fix@plan",
+   "do": "pulse",
+   "target": "gen"
+  },
+  {
+   "at": "fix@CI",
+   "do": "show",
+   "target": "ci",
+   "anim": "slide_up",
+   "dur": 0.4
+  },
+  {
+   "at": "fix@wait",
+   "do": "pulse",
+   "target": "ci"
+  },
+  {
+   "at": "bait:start",
+   "do": "hide",
+   "target": [
+    "chk",
+    "gen",
+    "ci"
+   ],
+   "dur": 0.25
+  },
+  {
+   "at": "bait:start",
+   "do": "show",
+   "target": "baitq",
+   "anim": "pop",
+   "dur": 0.4
+  },
+  {
+   "at": "bait@away",
+   "do": "show",
+   "target": "yesbox",
+   "anim": "slide_up",
+   "dur": 0.4
+  },
+  {
+   "at": "bait@holder",
+   "do": "show",
+   "target": "nobox",
+   "anim": "slide_up",
+   "dur": 0.4
+  },
+  {
+   "at": "follow:start",
+   "do": "show",
+   "target": [
+    "follow",
+    "tags"
+   ],
+   "anim": "slide_up",
+   "dur": 0.4,
+   "stagger": 0.1
+  },
+  {
+   "at": "follow@DevOps",
+   "do": "pulse",
+   "target": [
+    "follow",
+    "tags"
+   ]
+  }
+ ]
+}

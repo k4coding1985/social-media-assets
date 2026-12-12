@@ -1,0 +1,30 @@
+Terraform said: state locked.
+
+Imagine this: a CI job gets cancelled halfway through terraform apply.
+
+The lock stays behind.
+Every plan after that fails with "Error acquiring the state lock".
+
+The tempting move is terraform force-unlock, right away.
+
+Pause first.
+The lock exists so two runs never write the same state at once. HashiCorp's own docs say to force-unlock only your own lock, when automatic unlocking failed.
+
+What I check, in order:
+
+1. Read the Lock Info in the error: ID, Operation, Who, Created.
+2. Confirm that run is really dead. Check the CI history and the person or runner named in Who.
+3. Only then run terraform force-unlock with that lock ID.
+4. Run terraform plan straight after. A cancelled apply may have changed some resources before it stopped.
+
+To get fewer of these:
+
+→ Add -lock-timeout=5m to plan and apply in CI, so a queued job waits instead of failing.
+→ Don't let two pipelines apply the same state in parallel.
+→ Never use -lock=false to "get past" it.
+
+When a lock is stuck, do you force-unlock straight away, or check the lock holder first?
+
+Follow me for one DevOps fix every day.
+
+#Terraform #InfrastructureAsCode #DevOps
