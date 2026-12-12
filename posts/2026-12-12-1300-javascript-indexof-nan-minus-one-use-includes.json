@@ -1,0 +1,58 @@
+{
+ "slug": "javascript-indexof-nan-minus-one-use-includes",
+ "series": "JS Gotchas #17",
+ "next": 18,
+ "handle": "@K4CODING",
+ "title": "indexOf(NaN) returns -1? Use includes",
+ "hook": "indexOf(NaN) RETURNS -1?!",
+ "accent": "#FFC857",
+ "watermark": "NaN",
+ "topic_card": 0,
+ "question": "indexOf or includes?",
+ "fact_source": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/indexOf (indexOf compares using strict equality, NaN values are never compared as equal, so indexOf always returns -1 when searchElement is NaN) + https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/includes (includes uses SameValueZero, NaN can be correctly searched for); terminal output reproduced with Node.js v24.22.3 REPL on the box",
+ "voice": {"ref": "/workspace/ingress/work/tts2/ref_am_michael.wav", "exaggeration": 0.45, "cfg_weight": 0.4, "seed": 1300},
+ "scenes": [
+  {"id": "hook", "bg": "#5A1F2B", "icon": "bug", "motion": "popin", "tags": ["THE BUG"],
+   "headline": "indexOf(NaN) returns -1",
+   "sub": "> [4, NaN, 7].indexOf(NaN)  ->  -1",
+   "illustration": {"type": "terminal", "title": "node", "lines": ["> vals.indexOf(NaN)", "-1"], "chips": [{"text": "NaN IS RIGHT THERE", "color": "red"}]},
+   "voice": "The value is right there in the array, but index of says it is missing.",
+   "caption": "The value is right there in the array, but indexOf says it's missing."},
+  {"id": "why", "bg": "#1F3A5F", "icon": "code", "motion": "slide", "tags": ["WHY", "MDN"],
+   "headline": "NaN never equals itself",
+   "illustration": {"type": "laptop", "ok": false, "chips": [{"text": "STRICT EQUALITY", "color": "cyan"}, {"text": "NaN !== NaN", "color": "red"}]},
+   "voice": "Index of uses strict equality, and not a number never equals itself.",
+   "caption": "indexOf uses strict equality, and NaN never equals itself."},
+  {"id": "bait", "type": "question", "bg": "#4A2C6B", "icon": "question", "tags": ["YOUR TURN"],
+   "voice": "Do you search with index of, or includes? Comment your answer.",
+   "caption": "Do you search with indexOf, or includes? Comment your answer.",
+   "yes": "INDEXOF", "no": "INCLUDES"},
+  {"id": "follow", "type": "end", "bg": "#12233B", "icon": "follow",
+   "illustration": {"type": "terminal", "title": "node", "lines": ["> vals.indexOf(NaN)", "-1"], "chips": [{"text": "NaN IS RIGHT THERE", "color": "red"}]},
+   "voice": "Follow K four coding for part eighteen.", "caption": "Follow K4Coding for part 18."}
+ ],
+ "terminal": {
+  "after": "why",
+  "title": "my-app  \u2014  zsh  \u2014  node",
+  "broken_cmd": ["const vals = [4, NaN, 7]", "vals.indexOf(NaN)"],
+  "error_lines": [{"text": "-1", "hl": "red"}],
+  "fix_cmd": ["vals.includes(NaN)"],
+  "success_lines": ["true"],
+  "beats": {
+   "broken": {"headline": "Search for NaN", "voice": "You search the array for not a number.", "caption": "You search the array for NaN."},
+   "error": {"headline": "It returns -1", "voice": "It reports not found, even though the value is there.", "caption": "It returns -1: not found, even though NaN is there."},
+   "fix": {"headline": "Use includes", "voice": "Swap index of for includes.", "caption": "Swap indexOf for includes."},
+   "success": {"headline": "Now it prints true", "voice": "Now it prints true, and the value is found.", "caption": "Now it prints true, and the value is found."}
+  }
+ },
+ "variants": {
+  "facebook": {
+   "title": "Why indexOf can't find NaN in JavaScript",
+   "hook": "JS CAN'T FIND NaN IN YOUR ARRAY? FIX IT.",
+   "scenes": {
+    "hook": {"voice": "JavaScript cannot find a value sitting right in your array? Here is the fix.", "caption": "JavaScript can't find a value sitting right in your array? Here's the fix.", "headline": "indexOf(NaN) can't find NaN"}
+   }
+  }
+ },
+ "cover_illustration": {"type": "terminal", "title": "node", "lines": ["> vals.indexOf(NaN)", "-1"], "chips": [{"text": "NaN IS RIGHT THERE", "color": "red"}]}
+}

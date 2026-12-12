@@ -1,0 +1,17 @@
+INSTAGRAM:
+Why does indexOf(NaN) return -1 in JavaScript when NaN is in the array?
+
+indexOf compares with strict equality, and NaN is never equal to itself, so it can't find NaN. Use includes instead: it uses SameValueZero, so [4, NaN, 7].includes(NaN) returns true.
+Do you search with indexOf, or includes? Comment your answer.
+Save this for later.
+JS Gotchas, part 17
+#javascript #javascripttips #jsarrays #webdevelopment #coding
+Follow @k4coding for part 18 of JS Gotchas
+
+FACEBOOK:
+JavaScript can't find a value sitting right in your array? Here's the fix.
+
+Array indexOf() compares values with strict equality (===). NaN is never equal to anything, not even itself, so [4, NaN, 7].indexOf(NaN) returns -1. Array includes() uses the SameValueZero algorithm, which does treat NaN as equal to NaN, so [4, NaN, 7].includes(NaN) returns true.
+Do you search with indexOf, or includes? Comment your answer.
+JS Gotchas, part 17. Follow K4coding for part 18.
+#javascript #coding #programming
