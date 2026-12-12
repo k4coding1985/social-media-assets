@@ -1,0 +1,45 @@
+Alert on budget burn, not errors.
+
+SLO burn-rate alerts, explained in 5 steps
+
+Imagine this: you page on "error rate above 0.1% for 10 minutes".
+Someone gets woken up all week.
+Most of those pages never threaten the SLO.
+
+Google's SRE Workbook puts numbers on it: a 0.1% error rate for 10 minutes uses only about 0.02% of a 30-day error budget, and a rule like that could fire up to 144 times a day.
+
+The fix: alert on how fast you are spending the error budget, not on the raw error rate.
+
+1. Start from the SLO
+A 99.9% SLO over 30 days leaves a 0.1% error budget.
+That is about 43 minutes of full downtime a month.
+
+2. Burn rate = speed of spending
+Burn rate 1 spends the whole budget in exactly 30 days.
+Burn rate 14.4 spends 2% of it in one hour.
+
+3. Use the Workbook's starting thresholds
+→ 2% of budget in 1 hour (burn rate 14.4): page
+→ 5% of budget in 6 hours (burn rate 6): page
+→ 10% of budget in 3 days (burn rate 1): ticket
+
+4. Add a short window
+Pair each long window with one about 1/12 its length, so 5 minutes for the 1-hour rule.
+Fire only when both windows are over the threshold.
+The alert then clears soon after the problem is fixed.
+
+5. Keep the rule readable
+For the 1-hour page on a 99.9% SLO: error ratio over 1h AND over 5m must both be above 14.4 × 0.001.
+
+What changes for on-call:
+→ Far fewer pages that don't matter
+→ Fast pages for real outages
+→ Slow leaks become tickets, not 3 AM wake-ups
+
+The slide version is in the document above.
+
+Do you page on raw error rate today, or on error-budget burn?
+
+Follow me for one DevOps fix every day.
+
+#SRE #Observability #Prometheus
