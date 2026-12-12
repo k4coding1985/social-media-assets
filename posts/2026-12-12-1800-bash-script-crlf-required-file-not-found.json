@@ -1,0 +1,200 @@
+{
+ "slug": "bash-script-crlf-required-file-not-found",
+ "series": "Backend Basics #16",
+ "next": 17,
+ "handle": "@K4CODING",
+ "title": "Script exists but bash says not found? CRLF",
+ "hook": "REQUIRED FILE NOT FOUND?!",
+ "accent": "#FFC857",
+ "watermark": "^M",
+ "topic_card": 0,
+ "question": "By hand or git settings?",
+ "fact_source": "https://man7.org/linux/man-pages/man2/execve.2.html (#!interpreter: interpreter must be a valid pathname; ENOENT: script or ELF interpreter does not exist) + https://www.gnu.org/software/sed/manual/sed.html (\\r matches a carriage return) + https://git-scm.com/docs/gitattributes (eol=lf); terminal output reproduced on the box with GNU bash 5.2.37 and GNU sed 4.9",
+ "voice": {
+  "ref": "/workspace/ingress/work/tts2/ref_am_michael.wav",
+  "exaggeration": 0.45,
+  "cfg_weight": 0.4,
+  "seed": 1800
+ },
+ "scenes": [
+  {
+   "id": "hook",
+   "bg": "#5A1F2B",
+   "icon": "bug",
+   "motion": "popin",
+   "tags": [
+    "THE BUG"
+   ],
+   "headline": "Required file not found",
+   "sub": "$ ./deploy.sh  ->  exit 127",
+   "illustration": {
+    "type": "terminal",
+    "title": "bash",
+    "lines": [
+     "$ ./deploy.sh",
+     "cannot execute:",
+     "required file not found"
+    ],
+    "chips": [
+     {
+      "text": "FILE IS RIGHT THERE",
+      "color": "red"
+     }
+    ]
+   },
+   "voice": "Your script is right there, but bash says required file not found.",
+   "caption": "Your script is right there, but bash says required file not found."
+  },
+  {
+   "id": "why",
+   "bg": "#1F3A5F",
+   "icon": "code",
+   "motion": "slide",
+   "tags": [
+    "WHY",
+    "LINUX"
+   ],
+   "headline": "Hidden carriage return",
+   "illustration": {
+    "type": "laptop",
+    "ok": false,
+    "chips": [
+     {
+      "text": "#!/bin/bash^M",
+      "color": "red"
+     },
+     {
+      "text": "WINDOWS LINE ENDINGS",
+      "color": "cyan"
+     }
+    ]
+   },
+   "voice": "Windows line endings put a hidden carriage return after bash on line one.",
+   "caption": "Windows line endings put a hidden carriage return after bash on line one."
+  },
+  {
+   "id": "bait",
+   "type": "question",
+   "bg": "#4A2C6B",
+   "icon": "question",
+   "tags": [
+    "YOUR TURN"
+   ],
+   "voice": "Do you fix it by hand, or with git settings? Comment your answer.",
+   "caption": "Do you fix it by hand, or with git settings? Comment your answer.",
+   "yes": "BY HAND",
+   "no": "GIT"
+  },
+  {
+   "id": "follow",
+   "type": "end",
+   "bg": "#12233B",
+   "icon": "follow",
+   "illustration": {
+    "type": "terminal",
+    "title": "bash",
+    "lines": [
+     "$ ./deploy.sh",
+     "cannot execute:",
+     "required file not found"
+    ],
+    "chips": [
+     {
+      "text": "FILE IS RIGHT THERE",
+      "color": "red"
+     }
+    ]
+   },
+   "voice": "Follow K four coding for part seventeen.",
+   "caption": "Follow K4Coding for part 17."
+  }
+ ],
+ "terminal": {
+  "after": "why",
+  "title": "my-app  \u2014  bash",
+  "broken_cmd": [
+   "./deploy.sh"
+  ],
+  "error_lines": [
+   {
+    "text": "bash: ./deploy.sh: cannot execute: required file not found",
+    "hl": "red"
+   },
+   {
+    "text": "$ echo $?",
+    "hl": false
+   },
+   {
+    "text": "127",
+    "hl": "red"
+   },
+   {
+    "text": "$ head -1 deploy.sh | cat -A",
+    "hl": false
+   },
+   {
+    "text": "#!/bin/bash^M$",
+    "hl": "red"
+   }
+  ],
+  "fix_cmd": [
+   "sed -i 's/\\r$//' deploy.sh",
+   "./deploy.sh"
+  ],
+  "success_lines": [
+   "Deploy done",
+   "$ echo $?",
+   "0"
+  ],
+  "beats": {
+   "broken": {
+    "headline": "Run the script",
+    "voice": "You run the deploy script.",
+    "caption": "You run ./deploy.sh."
+   },
+   "error": {
+    "headline": "Exit 127: not found",
+    "voice": "Cannot execute. Required file not found.",
+    "caption": "Cannot execute: required file not found. Exit code 127."
+   },
+   "fix": {
+    "headline": "Strip the \\r",
+    "voice": "Strip the carriage returns, then run it again.",
+    "caption": "Strip the carriage returns with sed, then run it again."
+   },
+   "success": {
+    "headline": "Exit 0: it runs",
+    "voice": "Now it runs, exit code zero.",
+    "caption": "Now it runs: exit code 0."
+   }
+  }
+ },
+ "variants": {
+  "facebook": {
+   "title": "Fix: bash says required file not found",
+   "hook": "BASH CAN'T FIND A FILE THAT EXISTS?",
+   "scenes": {
+    "hook": {
+     "voice": "Bash cannot find a script that is sitting right there? Here is the fix.",
+     "caption": "Bash can't find a script that's sitting right there? Here's the fix.",
+     "headline": "Script exists, bash says no"
+    }
+   }
+  }
+ },
+ "cover_illustration": {
+  "type": "terminal",
+  "title": "bash",
+  "lines": [
+   "$ ./deploy.sh",
+   "cannot execute:",
+   "required file not found"
+  ],
+  "chips": [
+   {
+    "text": "FILE IS RIGHT THERE",
+    "color": "red"
+   }
+  ]
+ }
+}

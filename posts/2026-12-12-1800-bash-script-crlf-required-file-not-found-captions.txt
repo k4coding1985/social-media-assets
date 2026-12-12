@@ -1,0 +1,26 @@
+=== INSTAGRAM ===
+Bash script says "required file not found" but the file is right there? It's CRLF (Windows line endings).
+
+Your script has Windows line endings, so line 1 reads #!/bin/bash plus a hidden carriage return (^M), and that interpreter doesn't exist. Strip it with sed -i 's/\r$//' deploy.sh and the script runs (exit 127 -> 0).
+
+Do you fix it by hand, or with git settings? Comment your answer.
+
+Save this for later.
+Backend Basics, part 16
+
+#bash #linux #shellscripting #devops
+
+Follow @k4coding for part 17 of Backend Basics
+
+=== FACEBOOK ===
+Fix: bash says required file not found
+
+Bash can't find a script that's sitting right there? Check for Windows (CRLF) line endings: line 1 becomes #!/bin/bash plus a hidden carriage return, so Linux looks for an interpreter that doesn't exist (exit 127).
+
+The fix: sed -i 's/\r$//' deploy.sh, then run it again. Exit code 0.
+
+Do you fix it by hand, or with git settings? Comment your answer.
+
+Follow K4coding for part 17
+
+#bash #linux #devops
