@@ -1,0 +1,33 @@
+Clock drifted. Every AWS call failed.
+
+Imagine this: no deploy, no IAM change, no new code.
+But one VM starts getting signature errors from AWS. S3 answers with RequestTimeTooSkewed.
+
+The credentials are fine.
+The clock isn't.
+
+AWS Signature Version 4 puts a timestamp in every signed request. AWS's own docs say that in most cases a request must reach AWS within five minutes of that timestamp, or it is denied. A server whose clock wandered off fails every call, even with perfect keys.
+
+Clock skew breaks more than AWS:
+→ JWTs rejected as "not yet valid" (nbf / iat checks)
+→ TLS certificates that look not yet valid or already expired
+→ Kerberos logins failing (default tolerance is 5 minutes)
+→ Incident timelines across servers that don't line up
+
+How I check a Linux box:
+timedatectl status
+You want "System clock synchronized: yes" and "NTP service: active".
+chronyc tracking
+Shows the current offset from the time source.
+
+Fixes that stick:
+1. Run exactly one time-sync daemon (chrony or systemd-timesyncd), not two fighting each other.
+2. In the cloud, point it at the provider's local time service (EC2 has Amazon Time Sync built in).
+3. Alert on time, not just CPU and disk. node_exporter's timex collector exposes node_timex_offset_seconds and node_timex_sync_status.
+4. Re-check after a VM is restored from a snapshot or resumed.
+
+When did you last look at clock offset in your fleet: during setup, or during an outage?
+
+Follow me for one DevOps fix every day.
+
+#Linux #SRE #AWS
