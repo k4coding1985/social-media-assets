@@ -1,0 +1,185 @@
+{
+ "slug": "git-push-force-overwrites-teammate-force-with-lease",
+ "series": "Git Mistakes #17",
+ "next": 18,
+ "handle": "@K4CODING",
+ "title": "git push --force wiped my teammate's commits",
+ "hook": "TEAMMATE'S COMMITS GONE",
+ "accent": "#FFC857",
+ "watermark": "GIT",
+ "topic_card": 0,
+ "question": "A: force with lease or B: never force push?",
+ "fact_source": "https://git-scm.com/docs/git-push (--force-with-lease: requires the remote ref's current value to match the remote-tracking branch, otherwise the push is refused); terminal output reproduced with git 2.47.3 on the box (temp bare repo + two clones)",
+ "voice": {
+  "ref": "/workspace/ingress/work/tts2/ref_am_michael.wav",
+  "exaggeration": 0.45,
+  "cfg_weight": 0.4,
+  "seed": 2117
+ },
+ "scenes": [
+  {
+   "id": "hook",
+   "bg": "#5A1F2B",
+   "icon": "warning",
+   "motion": "popin",
+   "tags": [
+    "WORK LOST"
+   ],
+   "headline": "Teammate's commits gone",
+   "sub": "git push --force overwrote the remote",
+   "illustration": {
+    "type": "terminal",
+    "title": "git",
+    "lines": [
+     "$ git push --force",
+     "+ 5a931a4...95ab2d3 main",
+     "(forced update)"
+    ],
+    "chips": [
+     {
+      "text": "TEAMMATE'S WORK GONE",
+      "color": "red"
+     }
+    ]
+   },
+   "voice": "Your force push just deleted your teammate's commits.",
+   "caption": "Your force push just deleted your teammate's commits."
+  },
+  {
+   "id": "why",
+   "bg": "#1F3A5F",
+   "icon": "code",
+   "motion": "slide",
+   "tags": [
+    "WHY",
+    "GIT DOCS"
+   ],
+   "headline": "Force ignores others",
+   "illustration": {
+    "type": "git_branch",
+    "main": "main",
+    "branch": "force push",
+    "chips": [
+     {
+      "text": "THEIR WORK LOST",
+      "color": "red"
+     },
+     {
+      "text": "LEASE CHECKS FIRST",
+      "color": "cyan"
+     }
+    ]
+   },
+   "voice": "Plain force overwrites blindly. Force with lease refuses if someone else pushed first.",
+   "caption": "Plain --force overwrites blindly. --force-with-lease refuses if someone else pushed first."
+  },
+  {
+   "id": "bait",
+   "type": "question",
+   "bg": "#4A2C6B",
+   "icon": "question",
+   "tags": [
+    "YOUR TURN"
+   ],
+   "voice": "A, force with lease, or B, never force push? Comment A or B.",
+   "caption": "A: force with lease or B: never force push? Comment A or B.",
+   "yes": "A",
+   "no": "B"
+  },
+  {
+   "id": "follow",
+   "type": "end",
+   "bg": "#12233B",
+   "icon": "follow",
+   "illustration": {
+    "type": "terminal",
+    "title": "git",
+    "lines": [
+     "$ git push --force",
+     "+ 5a931a4...95ab2d3 main",
+     "(forced update)"
+    ],
+    "chips": [
+     {
+      "text": "TEAMMATE'S WORK GONE",
+      "color": "red"
+     }
+    ]
+   },
+   "voice": "Follow K four coding for part eighteen.",
+   "caption": "Follow K4Coding for part 18."
+  }
+ ],
+ "terminal": {
+  "after": "why",
+  "title": "app  —  zsh  —  git",
+  "broken_cmd": "git push --force-with-lease",
+  "error_lines": [
+   {
+    "text": "! [rejected] main -> main",
+    "hl": "red"
+   },
+   {
+    "text": "(stale info)",
+    "hl": "red"
+   }
+  ],
+  "fix_cmd": [
+   "git pull --rebase",
+   "git push --force-with-lease"
+  ],
+  "success_lines": [
+   "9f4ae6c..5a931a4 main -> main"
+  ],
+  "beats": {
+   "broken": {
+    "headline": "Force push, with lease",
+    "voice": "You push with lease, but a teammate pushed first.",
+    "caption": "You push with lease, but a teammate pushed first."
+   },
+   "error": {
+    "headline": "Rejected: stale info",
+    "voice": "Git rejects it. Nothing is lost.",
+    "caption": "Git rejects it. Nothing is lost."
+   },
+   "fix": {
+    "headline": "Pull, rebase, push",
+    "voice": "Pull with rebase, then push again.",
+    "caption": "Pull with --rebase, then push again."
+   },
+   "success": {
+    "headline": "Pushed. Theirs is safe",
+    "voice": "Pushed, and their commits are safe.",
+    "caption": "Pushed, and their commits are safe."
+   }
+  }
+ },
+ "variants": {
+  "facebook": {
+   "title": "Force push erased a teammate's work? Use this",
+   "hook": "DON'T FORCE PUSH BLINDLY",
+   "scenes": {
+    "hook": {
+     "voice": "One force push can erase your teammate's commits. Here is the safe way.",
+     "caption": "One force push can erase your teammate's commits. Here's the safe way.",
+     "headline": "Force push = lost work"
+    }
+   }
+  }
+ },
+ "cover_illustration": {
+  "type": "terminal",
+  "title": "git",
+  "lines": [
+   "$ git push --force",
+   "+ 5a931a4...95ab2d3 main",
+   "(forced update)"
+  ],
+  "chips": [
+   {
+    "text": "TEAMMATE'S WORK GONE",
+    "color": "red"
+   }
+  ]
+ }
+}

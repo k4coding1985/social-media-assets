@@ -1,0 +1,18 @@
+INSTAGRAM:
+Why did git push --force delete my teammate's commits?
+
+A plain git push --force overwrites the remote branch even if someone else pushed first. git push --force-with-lease refuses when the remote changed since you last fetched, so run git pull --rebase and push again.
+A: force with lease or B: never force push? Comment A or B.
+Send this to a dev who force pushes without checking.
+Save this for later.
+Git Mistakes, part 17
+#git #forcepush #gitforcewithlease #learngit #github
+Follow @k4coding for part 18 of Git Mistakes
+
+FACEBOOK:
+One force push can erase your teammate's commits. Here's the safe way.
+
+--force-with-lease only overwrites the remote branch if it still matches what you last fetched. If a teammate pushed in between, Git rejects your push (stale info) and nothing is lost. Pull with --rebase, then push again.
+A: force with lease or B: never force push? Comment A or B.
+Git Mistakes, part 17. Follow K4coding for part 18.
+#git #github #coding
