@@ -1,0 +1,192 @@
+{
+ "slug": "bash-unset-variable-rm-rf-set-u",
+ "series": "Backend Basics #17",
+ "next": 18,
+ "handle": "@K4CODING",
+ "title": "One typo made rm -rf hit / (use set -u)",
+ "hook": "ONE TYPO = rm -rf /*",
+ "accent": "#FFC857",
+ "watermark": "rm",
+ "topic_card": 0,
+ "question": "A: set -u or B: check by hand?",
+ "fact_source": "https://www.gnu.org/software/bash/manual/html_node/The-Set-Builtin.html (-u: treat unset variables as an error when performing parameter expansion; a non-interactive shell exits) + https://www.gnu.org/software/bash/manual/html_node/Shell-Parameter-Expansion.html; terminal output reproduced on the box with GNU bash 5.2.37 (echo dry run, nothing deleted)",
+ "voice": {
+  "ref": "/workspace/ingress/work/tts2/ref_am_michael.wav",
+  "exaggeration": 0.45,
+  "cfg_weight": 0.4,
+  "seed": 1300
+ },
+ "scenes": [
+  {
+   "id": "hook",
+   "bg": "#5A1F2B",
+   "icon": "warning",
+   "motion": "popin",
+   "tags": [
+    "THE BUG"
+   ],
+   "headline": "rm -rf /*",
+   "sub": "$BUILD_DR is empty -> path is /",
+   "illustration": {
+    "type": "terminal",
+    "title": "bash",
+    "lines": [
+     "$ echo \"$BUILD_DR/*\"",
+     "/*"
+    ],
+    "chips": [
+     {
+      "text": "DELETES FROM ROOT",
+      "color": "red"
+     }
+    ]
+   },
+   "voice": "One typo in your cleanup script deletes everything from the root folder.",
+   "caption": "One typo in your cleanup script deletes everything from the root folder."
+  },
+  {
+   "id": "why",
+   "bg": "#1F3A5F",
+   "icon": "code",
+   "motion": "slide",
+   "tags": [
+    "WHY",
+    "BASH"
+   ],
+   "headline": "Unset variable = empty",
+   "illustration": {
+    "type": "server_rack",
+    "chips": [
+     {
+      "text": "$BUILD_DR = \"\"",
+      "color": "red"
+     },
+     {
+      "text": "./build/* -> /*",
+      "color": "cyan"
+     }
+    ]
+   },
+   "voice": "Bash treats a misspelled variable as empty, so the path becomes slash.",
+   "caption": "Bash treats a misspelled variable as empty, so the path becomes /."
+  },
+  {
+   "id": "bait",
+   "type": "question",
+   "bg": "#4A2C6B",
+   "icon": "question",
+   "tags": [
+    "YOUR TURN"
+   ],
+   "voice": "A, set with the u flag, or B, check paths by hand? Comment A or B.",
+   "caption": "A: set -u or B: check paths by hand? Comment A or B.",
+   "yes": "A",
+   "no": "B"
+  },
+  {
+   "id": "follow",
+   "type": "end",
+   "bg": "#12233B",
+   "icon": "follow",
+   "illustration": {
+    "type": "terminal",
+    "title": "bash",
+    "lines": [
+     "$ echo \"$BUILD_DR/*\"",
+     "/*"
+    ],
+    "chips": [
+     {
+      "text": "DELETES FROM ROOT",
+      "color": "red"
+     }
+    ]
+   },
+   "voice": "Follow K four coding for part eighteen.",
+   "caption": "Follow K4Coding for part 18."
+  }
+ ],
+ "terminal": {
+  "after": "why",
+  "title": "server  —  bash",
+  "broken_cmd": [
+   "BUILD_DIR=./build",
+   "echo \"rm -rf $BUILD_DR/*\""
+  ],
+  "error_lines": [
+   {
+    "text": "rm -rf /*",
+    "hl": "red"
+   },
+   {
+    "text": "$ echo \"[$BUILD_DR]\"",
+    "hl": false
+   },
+   {
+    "text": "[]",
+    "hl": "red"
+   }
+  ],
+  "fix_cmd": [
+   "set -u",
+   "echo \"rm -rf $BUILD_DR/*\""
+  ],
+  "success_lines": [
+   "bash: BUILD_DR: unbound variable",
+   {
+    "text": "$ echo \"rm -rf $BUILD_DIR/*\"",
+    "hl": false
+   },
+   "rm -rf ./build/*"
+  ],
+  "beats": {
+   "broken": {
+    "headline": "Dry run the delete",
+    "voice": "You print the delete command first.",
+    "caption": "You print the delete command first (dry run)."
+   },
+   "error": {
+    "headline": "Typo: path is /",
+    "voice": "The typo is empty, so the path is root.",
+    "caption": "BUILD_DR is empty, so the path is /."
+   },
+   "fix": {
+    "headline": "Turn on set -u",
+    "voice": "Add set with the u flag, then retry.",
+    "caption": "Add set -u, then retry."
+   },
+   "success": {
+    "headline": "Stopped. Nothing deleted",
+    "voice": "Bash stops with unbound variable. Nothing is deleted.",
+    "caption": "Bash stops: unbound variable. Nothing is deleted."
+   }
+  }
+ },
+ "variants": {
+  "facebook": {
+   "title": "Fix: unset variable turns rm -rf into /*",
+   "hook": "THIS TYPO CAN WIPE YOUR SERVER",
+   "scenes": {
+    "hook": {
+     "voice": "A misspelled variable can turn your cleanup script into a wipe of the whole server. Here is the fix.",
+     "caption": "A misspelled variable can turn your cleanup script into a wipe of the whole server. Here's the fix.",
+     "headline": "Typo + rm -rf = disaster"
+    }
+   }
+  }
+ },
+ "cover_illustration": {
+  "type": "terminal",
+  "title": "bash",
+  "lines": [
+   "$ echo \"$BUILD_DR/*\"",
+   "/*"
+  ],
+  "chips": [
+   {
+    "text": "DELETES FROM ROOT",
+    "color": "red"
+   }
+  ]
+ }
+}

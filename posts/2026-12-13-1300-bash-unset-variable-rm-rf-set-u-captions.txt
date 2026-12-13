@@ -1,0 +1,18 @@
+INSTAGRAM:
+Why can a typo in a bash script turn rm -rf into rm -rf /* and delete everything?
+
+In bash, a misspelled (unset) variable expands to an empty string, so "$BUILD_DR/*" becomes "/*". Put set -u at the top of your script: bash then stops with "BUILD_DR: unbound variable" before rm ever runs.
+A: set -u or B: check every path by hand? Comment A or B.
+Send this to a dev who writes rm -rf "$DIR"/* in scripts.
+Save this for later.
+Backend Basics, part 17
+#bash #linux #shellscripting #devops
+Follow @k4coding for part 18 of Backend Basics
+
+FACEBOOK:
+Fix: an unset variable can turn rm -rf into a wipe of your server
+
+One misspelled variable in a cleanup script and bash quietly expands it to nothing, so rm -rf "$BUILD_DR"/* targets /* instead of ./build/*. Add set -u at the top of the script: bash treats unset variables as an error and stops ("unbound variable") before anything is deleted.
+A: set -u or B: check every path by hand? Comment A or B.
+Backend Basics, part 17. Follow K4coding for part 18.
+#bash #linux #devops
