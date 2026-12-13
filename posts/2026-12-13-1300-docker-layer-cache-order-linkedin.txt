@@ -1,0 +1,29 @@
+One line changed. npm install again.
+
+If your Dockerfile looks like this, every code edit reinstalls every dependency:
+
+COPY . .
+RUN npm ci
+
+Why: Docker caches each layer. When a layer changes, that layer and every layer after it must rebuild. COPY . . changes whenever any file in the build context changes, so the RUN npm ci after it can never reuse the cache.
+
+Reorder it:
+
+COPY package.json package-lock.json ./
+RUN npm ci
+COPY . .
+
+Now the install layer only rebuilds when your dependency files change. A code edit rebuilds the last COPY and whatever comes after it.
+
+Same pattern in other stacks:
+• Python: copy requirements.txt, pip install, then the code
+• Go: copy go.mod and go.sum, go mod download, then the code
+• Java: copy pom.xml, fetch dependencies, then the code
+
+Rule of thumb: what changes least goes at the top. What changes most goes at the bottom.
+
+Is your dependency install above or below COPY . . right now?
+
+Follow me for one DevOps fix every day.
+
+#Docker #DevOps #CICD
