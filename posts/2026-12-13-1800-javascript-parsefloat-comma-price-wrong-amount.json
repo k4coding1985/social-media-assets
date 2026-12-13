@@ -1,0 +1,177 @@
+{
+ "slug": "javascript-parsefloat-comma-price-wrong-amount",
+ "series": "JS Gotchas #18",
+ "next": 19,
+ "handle": "@K4CODING",
+ "title": "parseFloat turned 1,299 into 1 (remove commas)",
+ "hook": "PRICE 1,299 BECAME 1",
+ "accent": "#F7DF1E",
+ "watermark": "JS",
+ "topic_card": 0,
+ "question": "A: strip commas or B: store numbers?",
+ "fact_source": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/parseFloat (parsing stops at the first character that is not part of a number and returns the value up to it) + https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/replaceAll; terminal output reproduced on the box with Node.js v24.22.3",
+ "voice": {
+  "ref": "/workspace/ingress/work/tts2/ref_am_michael.wav",
+  "exaggeration": 0.45,
+  "cfg_weight": 0.4,
+  "seed": 1800
+ },
+ "scenes": [
+  {
+   "id": "hook",
+   "bg": "#5A1F2B",
+   "icon": "warning",
+   "motion": "popin",
+   "tags": [
+    "WRONG AMOUNT"
+   ],
+   "headline": "1,299 -> 1",
+   "sub": "parseFloat stops at the comma",
+   "illustration": {
+    "type": "terminal",
+    "title": "node",
+    "lines": [
+     "> parseFloat(\"1,299\")",
+     "1"
+    ],
+    "chips": [
+     {
+      "text": "CHARGED 1, NOT 1,299",
+      "color": "red"
+     }
+    ]
+   },
+   "voice": "One comma made your shop charge one rupee, not twelve ninety nine.",
+   "caption": "One comma made your shop charge 1 rupee, not 1,299."
+  },
+  {
+   "id": "why",
+   "bg": "#1F3A5F",
+   "icon": "code",
+   "motion": "slide",
+   "tags": [
+    "WHY",
+    "JAVASCRIPT"
+   ],
+   "headline": "It stops at the comma",
+   "illustration": {
+    "type": "laptop",
+    "ok": false,
+    "chips": [
+     {
+      "text": "\"1,299\" -> 1",
+      "color": "red"
+     },
+     {
+      "text": "REST IGNORED",
+      "color": "cyan"
+     }
+    ]
+   },
+   "voice": "Parse float stops at the comma and keeps only the one.",
+   "caption": "parseFloat stops at the comma and keeps only the 1."
+  },
+  {
+   "id": "bait",
+   "type": "question",
+   "bg": "#4A2C6B",
+   "icon": "question",
+   "tags": [
+    "YOUR TURN"
+   ],
+   "voice": "A, strip the commas, or B, store numbers? Comment A or B.",
+   "caption": "A: strip commas or B: store numbers? Comment A or B.",
+   "yes": "A",
+   "no": "B"
+  },
+  {
+   "id": "follow",
+   "type": "end",
+   "bg": "#12233B",
+   "icon": "follow",
+   "illustration": {
+    "type": "terminal",
+    "title": "node",
+    "lines": [
+     "> parseFloat(\"1,299\")",
+     "1"
+    ],
+    "chips": [
+     {
+      "text": "CHARGED 1, NOT 1,299",
+      "color": "red"
+     }
+    ]
+   },
+   "voice": "Follow K four coding for part nineteen.",
+   "caption": "Follow K4Coding for part 19."
+  }
+ ],
+ "terminal": {
+  "after": "why",
+  "title": "shop  —  zsh  —  node",
+  "broken_cmd": "node -p 'parseFloat(\"1,299\")'",
+  "error_lines": [
+   {
+    "text": "1",
+    "hl": "red"
+   }
+  ],
+  "fix_cmd": [
+   "node -p 'parseFloat(\"1,299\"",
+   "  .replaceAll(\",\", \"\"))'"
+  ],
+  "success_lines": [
+   "1299"
+  ],
+  "beats": {
+   "broken": {
+    "headline": "Parse the price text",
+    "voice": "You parse the price text from the page.",
+    "caption": "You parse the price text from the page."
+   },
+   "error": {
+    "headline": "Result: 1",
+    "voice": "It returns one. The rest is dropped.",
+    "caption": "It returns 1. The rest is dropped."
+   },
+   "fix": {
+    "headline": "Remove commas first",
+    "voice": "Remove the commas first with replace all.",
+    "caption": "Remove the commas first with replaceAll."
+   },
+   "success": {
+    "headline": "1299. Correct price",
+    "voice": "Now it's twelve ninety nine. Correct.",
+    "caption": "Now it's 1299. Correct."
+   }
+  }
+ },
+ "variants": {
+  "facebook": {
+   "title": "Fix: parseFloat reads 1,299 as 1",
+   "hook": "ONE COMMA = WRONG PRICE",
+   "scenes": {
+    "hook": {
+     "voice": "One comma can make your code read twelve ninety nine as one. Here is the fix.",
+     "caption": "One comma can make your code read 1,299 as 1. Here's the fix.",
+     "headline": "Comma = wrong price"
+    }
+   }
+  }
+ },
+ "cover_illustration": {
+  "type": "terminal",
+  "title": "node",
+  "lines": [
+   "> parseFloat(\"1,299\")",
+   "1"
+  ],
+  "chips": [
+   {
+    "text": "CHARGED 1, NOT 1,299",
+    "color": "red"
+   }
+  ]
+ }
+}

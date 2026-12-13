@@ -1,0 +1,19 @@
+INSTAGRAM:
+Why does parseFloat("1,299") return 1 in JavaScript and charge the wrong price?
+
+parseFloat stops reading at the first character that is not part of a number, so the comma cuts "1,299" down to 1. Remove the commas first: parseFloat(text.replaceAll(",", "")) gives 1299.
+Better still, keep prices as numbers in your data and format them only for display.
+A: strip the commas or B: store prices as numbers? Comment A or B.
+Send this to a dev who reads prices straight from the page text.
+Save this for later.
+JS Gotchas, part 18
+#javascript #parsefloat #webdevelopment #codingtips
+Follow @k4coding for part 19 of JS Gotchas
+
+FACEBOOK:
+Fix: parseFloat reads 1,299 as 1
+
+One comma in a price string and JavaScript's parseFloat quietly stops reading, so "1,299" becomes 1 and your total is wrong. Strip the commas before parsing (text.replaceAll(",", "")) and you get 1299. Even better, keep prices as numbers and only format them for display.
+A: strip the commas or B: store prices as numbers? Comment A or B.
+JS Gotchas, part 18. Follow K4coding for part 19.
+#javascript #webdevelopment #codingtips
