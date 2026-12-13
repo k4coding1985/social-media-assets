@@ -1,0 +1,36 @@
+Default-deny egress silently breaks DNS.
+
+Kubernetes NetworkPolicy: a practical default-deny rollout
+
+By default, every pod can talk to every other pod. Kubernetes only isolates a pod once a NetworkPolicy selects it.
+
+Here is how I'd roll out default deny without causing your own 2 AM incident.
+
+1. Check your CNI first
+NetworkPolicy objects do nothing unless your network plugin enforces them. Calico and Cilium do. If yours doesn't, the API happily accepts the policy and traffic is unchanged.
+
+2. Start with default-deny ingress
+One policy per namespace:
+podSelector: {} selects every pod
+policyTypes: [Ingress] with no ingress rules = deny all inbound
+
+3. Add allow rules
+Policies are additive. Nothing "overrides" a deny; each allow rule just opens one path. Allow frontend to api on its port, api to the database on 5432, and your ingress controller's namespace to the frontend.
+
+4. The egress trap
+Add policyTypes: [Egress] with no rules and pods can no longer reach CoreDNS. Every lookup fails, and the app logs say "could not resolve host", not "blocked by policy".
+Fix: allow egress to the kube-dns pods in kube-system on port 53, UDP and TCP, before you switch on egress deny.
+
+5. Test before you trust
+Start a throwaway pod with kubectl run, try the paths that should be open and the ones that should be closed, and keep those checks in CI.
+
+What to remember:
+Deny by namespace, allow by need.
+DNS first, egress deny second.
+No CNI enforcement, no protection.
+
+Do you run default-deny egress in production, or ingress only?
+
+Follow me for one DevOps fix every day.
+
+#Kubernetes #DevSecOps #PlatformEngineering
