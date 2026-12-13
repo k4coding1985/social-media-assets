@@ -1,0 +1,23 @@
+Your HEALTHCHECK does nothing in K8s.
+
+Imagine this: your Dockerfile has a perfect HEALTHCHECK.
+The app hangs in production.
+Kubernetes keeps sending it traffic.
+
+Why?
+Kubernetes does not use the Docker HEALTHCHECK.
+The kubelet only runs the probes in your pod spec.
+
+The fix:
+
+1. Readiness probe: a pod that is not ready gets no traffic from Services.
+2. Startup probe: gives slow apps time to boot. Liveness and readiness wait until it passes.
+3. Liveness probe: restarts a stuck container. Use it carefully. A strict one can restart pods that are only slow.
+
+Probes live in the pod spec, not the image.
+
+Do you add a readiness probe first, or a liveness probe?
+
+Follow me for one DevOps fix every day.
+
+#Kubernetes #Docker #SRE

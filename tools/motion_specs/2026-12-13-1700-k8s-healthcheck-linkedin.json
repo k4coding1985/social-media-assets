@@ -1,0 +1,484 @@
+{
+ "slug": "2026-12-13-1700-k8s-healthcheck-linkedin",
+ "watermark": "",
+ "voice": {
+  "name": "en-IN-NeerjaExpressiveNeural",
+  "rate": "+5%",
+  "pitch": "+0Hz"
+ },
+ "captions": {
+  "enabled": true,
+  "keywords": [
+   "HEALTHCHECK",
+   "probe",
+   "probes",
+   "pod spec",
+   "traffic",
+   "kubelet",
+   "readiness",
+   "liveness",
+   "startup"
+  ],
+  "keyword_color": "yellow",
+  "max_chars": 30
+ },
+ "cover_at": "why@kubelet+0.6",
+ "tail": 1.8,
+ "chapters": [
+  {
+   "id": "hook",
+   "text": "HEALTHCHECK {{IGNORED}}",
+   "color": "red"
+  },
+  {
+   "id": "bug",
+   "at": "bug:start",
+   "text": "STILL GETS {{TRAFFIC}}",
+   "color": "red"
+  },
+  {
+   "id": "why",
+   "at": "why:start",
+   "text": "KUBELET USES {{PROBES}}",
+   "color": "yellow"
+  },
+  {
+   "id": "fix",
+   "at": "fix:start",
+   "text": "ADD {{PROBES}}",
+   "color": "purple"
+  },
+  {
+   "id": "bait",
+   "at": "bait:start",
+   "text": "WHICH {{FIRST}}?",
+   "color": "yellow"
+  }
+ ],
+ "voiceover": [
+  {
+   "id": "hook",
+   "text": "Your HEALTHCHECK does nothing in K8s."
+  },
+  {
+   "id": "bug",
+   "text": "Imagine this: your Dockerfile has a perfect HEALTHCHECK. The app hangs in production. Kubernetes keeps sending it traffic."
+  },
+  {
+   "id": "why",
+   "text": "Why? Kubernetes does not use the Docker HEALTHCHECK. The kubelet only runs the probes in your pod spec."
+  },
+  {
+   "id": "fix",
+   "text": "Readiness probe: a pod that is not ready gets no traffic. Startup probe: gives slow apps time to boot. Liveness probe: restarts a stuck container. Use it carefully."
+  },
+  {
+   "id": "bait",
+   "text": "Do you add a readiness probe first, or a liveness probe?"
+  },
+  {
+   "id": "follow",
+   "text": "Follow me for one DevOps fix every day."
+  }
+ ],
+ "elements": [
+  {
+   "id": "sub",
+   "type": "text",
+   "x": 540,
+   "y": 430,
+   "text": "Dockerfile {{HEALTHCHECK}}",
+   "font": "sans",
+   "size": 50,
+   "weight": "ExtraBold",
+   "color": "white",
+   "hl": "red",
+   "upper": true,
+   "start_visible": true
+  },
+  {
+   "id": "term",
+   "type": "code",
+   "x": 540,
+   "y": 860,
+   "w": 1020,
+   "size": 42,
+   "min_lines": 3,
+   "title": "Dockerfile",
+   "hl": "red",
+   "border": "red",
+   "lines": [
+    "HEALTHCHECK CMD curl -f \\",
+    "  localhost:8080/{{health}}",
+    "{{# kubelet: ignored}}"
+   ],
+   "start_visible": true
+  },
+  {
+   "id": "xmark",
+   "type": "badge",
+   "kind": "x",
+   "x": 540,
+   "y": 540,
+   "r": 54,
+   "color": "red"
+  },
+  {
+   "id": "panic",
+   "type": "text",
+   "x": 540,
+   "y": 720,
+   "text": "app {{hangs}}",
+   "font": "sans",
+   "size": 50,
+   "weight": "ExtraBold",
+   "color": "white",
+   "hl": "red",
+   "upper": true
+  },
+  {
+   "id": "tmpl",
+   "type": "code",
+   "x": 540,
+   "y": 1060,
+   "w": 1020,
+   "size": 42,
+   "min_lines": 3,
+   "title": "service",
+   "hl": "red",
+   "border": "red",
+   "lines": [
+    "pod     {{HUNG}}",
+    "ready   still true",
+    "traffic {{STILL SENT}}"
+   ]
+  },
+  {
+   "id": "two",
+   "type": "window",
+   "x": 540,
+   "y": 560,
+   "w": 960,
+   "h": 190,
+   "title": "kubelet",
+   "status": "yellow",
+   "body": "{{only pod spec probes}}",
+   "body_size": 46,
+   "hl": "yellow",
+   "border": "yellow"
+  },
+  {
+   "id": "info",
+   "type": "code",
+   "x": 540,
+   "y": 900,
+   "w": 1020,
+   "size": 42,
+   "min_lines": 4,
+   "title": "pod spec",
+   "hl": "yellow",
+   "border": "yellow",
+   "lines": [
+    "containers:",
+    "- name: app",
+    "  {{readinessProbe}}: ...",
+    "  {{livenessProbe}}: ..."
+   ]
+  },
+  {
+   "id": "chk",
+   "type": "code",
+   "x": 540,
+   "y": 640,
+   "w": 1020,
+   "size": 42,
+   "min_lines": 2,
+   "title": "1. readiness",
+   "hl": "cyan",
+   "border": "cyan",
+   "lines": [
+    "not ready =",
+    "{{no Service traffic}}"
+   ]
+  },
+  {
+   "id": "gen",
+   "type": "code",
+   "x": 540,
+   "y": 920,
+   "w": 1020,
+   "size": 42,
+   "min_lines": 2,
+   "title": "2. startup",
+   "hl": "purple",
+   "border": "purple",
+   "lines": [
+    "slow boot? wait",
+    "{{then other probes run}}"
+   ]
+  },
+  {
+   "id": "ci",
+   "type": "code",
+   "x": 540,
+   "y": 1200,
+   "w": 1020,
+   "size": 42,
+   "min_lines": 2,
+   "title": "3. liveness",
+   "hl": "red",
+   "border": "red",
+   "lines": [
+    "restarts stuck container",
+    "{{tune it carefully}}"
+   ]
+  },
+  {
+   "id": "baitq",
+   "type": "text",
+   "x": 540,
+   "y": 560,
+   "text": "Which probe {{first}}?",
+   "font": "marker",
+   "size": 52,
+   "weight": "ExtraBold",
+   "color": "white",
+   "hl": "yellow",
+   "upper": true
+  },
+  {
+   "id": "yesbox",
+   "type": "window",
+   "x": 320,
+   "y": 880,
+   "w": 420,
+   "h": 200,
+   "title": "",
+   "body": "{{READINESS}}",
+   "body_size": 46,
+   "hl": "cyan",
+   "border": "cyan",
+   "status": "cyan"
+  },
+  {
+   "id": "nobox",
+   "type": "window",
+   "x": 760,
+   "y": 880,
+   "w": 420,
+   "h": 200,
+   "title": "",
+   "body": "{{LIVENESS}}",
+   "body_size": 46,
+   "hl": "yellow",
+   "border": "yellow",
+   "status": "yellow"
+  },
+  {
+   "id": "follow",
+   "type": "text",
+   "x": 540,
+   "y": 1110,
+   "text": "Follow me for {{one DevOps fix}} every day",
+   "font": "sans",
+   "size": 44,
+   "weight": "ExtraBold",
+   "color": "white",
+   "hl": "cyan",
+   "upper": false
+  },
+  {
+   "id": "tags",
+   "type": "text",
+   "x": 540,
+   "y": 1240,
+   "text": "#Kubernetes #Docker #SRE",
+   "font": "sans",
+   "size": 44,
+   "weight": "Bold",
+   "color": "white",
+   "hl": "purple",
+   "upper": false
+  }
+ ],
+ "timeline": [
+  {
+   "at": 0,
+   "do": "type",
+   "target": "term",
+   "dur": 0.01
+  },
+  {
+   "at": 0.15,
+   "do": "color",
+   "target": [
+    "term",
+    "term:hl"
+   ],
+   "color": "red",
+   "dur": 0.25,
+   "sfx": "alert"
+  },
+  {
+   "at": 0.3,
+   "do": "shake",
+   "target": "term",
+   "dur": 0.45
+  },
+  {
+   "at": "hook@nothing",
+   "do": "pulse",
+   "target": "sub"
+  },
+  {
+   "at": "bug:start",
+   "do": "hide",
+   "target": [
+    "sub",
+    "term"
+   ],
+   "dur": 0.2
+  },
+  {
+   "at": "bug:start",
+   "do": "show",
+   "target": [
+    "xmark",
+    "panic"
+   ],
+   "anim": "pop",
+   "dur": 0.4,
+   "sfx": "whoosh",
+   "stagger": 0.08
+  },
+  {
+   "at": "bug@hangs",
+   "do": "show",
+   "target": "tmpl",
+   "anim": "slide_up",
+   "dur": 0.4
+  },
+  {
+   "at": "bug@traffic",
+   "do": "shake",
+   "target": "tmpl",
+   "dur": 0.4
+  },
+  {
+   "at": "why:start",
+   "do": "hide",
+   "target": [
+    "xmark",
+    "panic",
+    "tmpl"
+   ],
+   "dur": 0.25
+  },
+  {
+   "at": "why:start",
+   "do": "show",
+   "target": "two",
+   "anim": "pop",
+   "dur": 0.4
+  },
+  {
+   "at": "why@kubelet",
+   "do": "show",
+   "target": "info",
+   "anim": "slide_up",
+   "dur": 0.4,
+   "sfx": "alert"
+  },
+  {
+   "at": "why@probes",
+   "do": "pulse",
+   "target": "info"
+  },
+  {
+   "at": "fix:start",
+   "do": "hide",
+   "target": [
+    "two",
+    "info"
+   ],
+   "dur": 0.25
+  },
+  {
+   "at": "fix:start",
+   "do": "show",
+   "target": "chk",
+   "anim": "slide_up",
+   "dur": 0.4
+  },
+  {
+   "at": "fix@Startup",
+   "do": "show",
+   "target": "gen",
+   "anim": "slide_up",
+   "dur": 0.4,
+   "sfx": "ding"
+  },
+  {
+   "at": "fix@Liveness",
+   "do": "show",
+   "target": "ci",
+   "anim": "slide_up",
+   "dur": 0.4
+  },
+  {
+   "at": "fix@carefully",
+   "do": "pulse",
+   "target": "ci"
+  },
+  {
+   "at": "bait:start",
+   "do": "hide",
+   "target": [
+    "chk",
+    "gen",
+    "ci"
+   ],
+   "dur": 0.25
+  },
+  {
+   "at": "bait:start",
+   "do": "show",
+   "target": "baitq",
+   "anim": "pop",
+   "dur": 0.4
+  },
+  {
+   "at": "bait@readiness",
+   "do": "show",
+   "target": "yesbox",
+   "anim": "slide_up",
+   "dur": 0.4
+  },
+  {
+   "at": "bait@liveness",
+   "do": "show",
+   "target": "nobox",
+   "anim": "slide_up",
+   "dur": 0.4
+  },
+  {
+   "at": "follow:start",
+   "do": "show",
+   "target": [
+    "follow",
+    "tags"
+   ],
+   "anim": "slide_up",
+   "dur": 0.4,
+   "stagger": 0.1
+  },
+  {
+   "at": "follow@DevOps",
+   "do": "pulse",
+   "target": [
+    "follow",
+    "tags"
+   ]
+  }
+ ]
+}
