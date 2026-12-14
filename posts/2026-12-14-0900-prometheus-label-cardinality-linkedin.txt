@@ -1,0 +1,48 @@
+One label can sink Prometheus.
+
+Imagine this (hypothetical, but very common):
+
+A developer adds user_id as a label on http_requests_total.
+"Just so we can debug per user."
+
+Locally it looks fine.
+In production, 200,000 users show up.
+
+Every unique label combination is a NEW time series.
+So one counter quietly becomes hundreds of thousands of series.
+
+What you see next:
+Prometheus memory climbs.
+Queries and dashboards slow down.
+Then the OOM kill, and your monitoring goes dark during the incident you needed it for.
+
+The Prometheus docs say it plainly:
+do not use labels for unbounded values like user IDs, email addresses, or raw request paths.
+
+How I check and fix it:
+
+1. Find the worst offenders
+Open Status > TSDB Status in the Prometheus UI.
+It lists series count by metric name and value count by label name.
+
+2. Keep labels bounded
+Good: method, status code, route template like /orders/:id
+Bad: user_id, request_id, full URL, timestamps
+
+3. Drop it at scrape time
+Use metric_relabel_configs with labeldrop while the app gets fixed.
+
+4. Add a guardrail
+Set sample_limit on the scrape job so one bad deploy fails that scrape instead of taking down Prometheus.
+
+5. Put per-user detail where it belongs
+Logs and traces handle high cardinality. Metrics should not.
+
+Rule of thumb:
+If you cannot list every possible value of a label, it probably should not be a label.
+
+Which one bites your team more often: high-cardinality labels or missing labels?
+
+Follow me for one DevOps fix every day.
+
+#Prometheus #Observability #SRE
