@@ -1,0 +1,45 @@
+Load average 12. CPU 70% idle.
+
+That pairing confuses a lot of on-call engineers. Here is how to read Linux load properly.
+
+What load average actually counts
+On Linux, the three numbers from uptime are averages over 1, 5 and 15 minutes of tasks that are running or runnable (state R) plus tasks in uninterruptible sleep (state D), which usually means waiting on disk I/O.
+So load is not CPU usage. A server stuck on slow storage can show high load while its CPUs sit idle.
+
+Step 1: Compare with your core count
+Run nproc. A load of 12 on 16 cores is fine. On 4 cores it means work is queuing.
+Watch the trend too: a 1-minute value above the 15-minute value means things are getting worse.
+
+Step 2: Split CPU from I/O
+Run vmstat 1 5.
+r = runnable tasks. b = tasks blocked in uninterruptible sleep. wa = CPU time spent idle while waiting on I/O.
+High r with little idle time points to CPU saturation. High b and wa point to storage.
+
+Step 3: Find who is stuck
+ps -eo state,pid,cmd | grep "^D" lists processes in D state.
+iostat -x 1 shows per-disk utilisation and wait times.
+pidstat -d 1 shows which processes are doing the I/O.
+(iostat and pidstat come from the sysstat package.)
+
+Step 4: Read pressure stall information
+On kernels with PSI enabled, check /proc/pressure/cpu, memory and io.
+"some" is the share of time at least some tasks were stalled on that resource.
+"full" is the share of time all non-idle tasks were stalled at once, which the kernel docs describe as thrashing.
+This answers the real question: how much time is being lost to waiting.
+
+Usual suspects behind high load with idle CPUs
+- Slow or throttled cloud volumes
+- Hung NFS mounts leaving processes in D state
+- Heavy swapping
+- Backups or log shipping saturating the disk
+
+What to alert on
+Run queue versus core count, PSI for io and memory, and disk wait times. Not one raw load number copied across servers of different sizes.
+
+The full slide version is attached as a PDF.
+
+When load spikes on a server, what do you open first: vmstat or top?
+
+Follow me for one DevOps fix every day.
+
+#Linux #SRE #DevOps
