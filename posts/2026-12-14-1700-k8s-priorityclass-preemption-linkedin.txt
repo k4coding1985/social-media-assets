@@ -1,0 +1,27 @@
+Your API has priority zero.
+
+Imagine this: the cluster is full.
+Someone gives a nightly batch job a high PriorityClass.
+The job can't be scheduled, so the scheduler preempts lower-priority pods to make room.
+
+Your API pods have no priorityClassName.
+Their priority is 0.
+They are the pods that go.
+
+Why?
+If no PriorityClass has globalDefault set, pods without a priorityClassName get priority 0.
+Preemption evicts lower-priority pods so a pending higher-priority pod can fit.
+
+The fix:
+
+1. Create a PriorityClass for user-facing services and set priorityClassName on those pods.
+2. Give batch work a lower class. Or use preemptionPolicy: Never, so it waits in the queue instead of evicting others.
+3. Leave system-cluster-critical and system-node-critical to cluster components.
+
+Skip priorities, and every pod is equal. Including the one that pays the bills.
+
+Do your batch jobs preempt, or wait with Never?
+
+Follow me for one DevOps fix every day.
+
+#Kubernetes #SRE #PlatformEngineering

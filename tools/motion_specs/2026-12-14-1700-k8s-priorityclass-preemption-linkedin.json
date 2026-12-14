@@ -1,0 +1,498 @@
+{
+ "slug": "2026-12-14-1700-k8s-priorityclass-preemption-linkedin",
+ "watermark": "",
+ "voice": {
+  "name": "en-IN-NeerjaExpressiveNeural",
+  "rate": "+5%",
+  "pitch": "+0Hz"
+ },
+ "captions": {
+  "enabled": true,
+  "keywords": [
+   "priority",
+   "PriorityClass",
+   "preempts",
+   "preemption",
+   "Never",
+   "batch",
+   "API",
+   "zero",
+   "evicts"
+  ],
+  "keyword_color": "yellow",
+  "max_chars": 30
+ },
+ "cover_at": "why@zero+0.6",
+ "tail": 1.8,
+ "chapters": [
+  {
+   "id": "hook",
+   "text": "PRIORITY {{ZERO}}",
+   "color": "red"
+  },
+  {
+   "id": "bug",
+   "at": "bug:start",
+   "text": "API {{PREEMPTED}}",
+   "color": "red"
+  },
+  {
+   "id": "why",
+   "at": "why:start",
+   "text": "DEFAULT IS {{ZERO}}",
+   "color": "yellow"
+  },
+  {
+   "id": "fix",
+   "at": "fix:start",
+   "text": "SET {{PRIORITY}}",
+   "color": "purple"
+  },
+  {
+   "id": "bait",
+   "at": "bait:start",
+   "text": "PREEMPT OR {{WAIT}}?",
+   "color": "yellow"
+  }
+ ],
+ "voiceover": [
+  {
+   "id": "hook",
+   "text": "Your API has priority zero."
+  },
+  {
+   "id": "bug",
+   "text": "Imagine: the cluster is full. A batch job gets a high PriorityClass. The scheduler preempts lower priority pods. Your API goes first."
+  },
+  {
+   "id": "why",
+   "text": "Why? Without a default class, pods with no priority class name get priority zero. Preemption evicts them."
+  },
+  {
+   "id": "fix",
+   "text": "The fix: give your API its own PriorityClass. Give batch work a lower class, or preemption policy Never, so it waits. Leave system critical classes alone."
+  },
+  {
+   "id": "bait",
+   "text": "Do your batch jobs preempt, or wait?"
+  },
+  {
+   "id": "follow",
+   "text": "Follow me for one DevOps fix every day."
+  }
+ ],
+ "elements": [
+  {
+   "id": "sub",
+   "type": "text",
+   "x": 540,
+   "y": 430,
+   "text": "api pods: {{priority 0}}",
+   "font": "sans",
+   "size": 50,
+   "weight": "ExtraBold",
+   "color": "white",
+   "hl": "red",
+   "upper": true,
+   "start_visible": true
+  },
+  {
+   "id": "term",
+   "type": "code",
+   "x": 540,
+   "y": 860,
+   "w": 1020,
+   "size": 42,
+   "min_lines": 3,
+   "title": "kubectl get pods",
+   "hl": "red",
+   "border": "red",
+   "lines": [
+    "api-7f9c   priority {{0}}",
+    "batch-x1   priority 100000",
+    "{{# no priorityClassName}}"
+   ],
+   "start_visible": true
+  },
+  {
+   "id": "xmark",
+   "type": "badge",
+   "kind": "x",
+   "x": 540,
+   "y": 540,
+   "r": 54,
+   "color": "red"
+  },
+  {
+   "id": "panic",
+   "type": "text",
+   "x": 540,
+   "y": 720,
+   "text": "cluster {{full}}",
+   "font": "sans",
+   "size": 50,
+   "weight": "ExtraBold",
+   "color": "white",
+   "hl": "red",
+   "upper": true
+  },
+  {
+   "id": "tmpl",
+   "type": "code",
+   "x": 540,
+   "y": 1060,
+   "w": 1020,
+   "size": 42,
+   "min_lines": 3,
+   "title": "scheduler",
+   "hl": "red",
+   "border": "red",
+   "lines": [
+    "batch-x1  {{Pending}}",
+    "preempt   lower priority",
+    "api-7f9c  {{EVICTED}}"
+   ]
+  },
+  {
+   "id": "two",
+   "type": "window",
+   "x": 540,
+   "y": 560,
+   "w": 960,
+   "h": 190,
+   "title": "default",
+   "status": "yellow",
+   "body": "{{no class = priority 0}}",
+   "body_size": 46,
+   "hl": "yellow",
+   "border": "yellow"
+  },
+  {
+   "id": "info",
+   "type": "code",
+   "x": 540,
+   "y": 900,
+   "w": 1020,
+   "size": 42,
+   "min_lines": 3,
+   "title": "preemption",
+   "hl": "yellow",
+   "border": "yellow",
+   "lines": [
+    "pending pod: high",
+    "victims: {{lower priority}}",
+    "api pods = {{0}}"
+   ]
+  },
+  {
+   "id": "chk",
+   "type": "code",
+   "x": 540,
+   "y": 640,
+   "w": 1020,
+   "size": 42,
+   "min_lines": 2,
+   "title": "1. user-facing",
+   "hl": "cyan",
+   "border": "cyan",
+   "lines": [
+    "priorityClassName:",
+    "{{api-critical}}"
+   ]
+  },
+  {
+   "id": "gen",
+   "type": "code",
+   "x": 540,
+   "y": 920,
+   "w": 1020,
+   "size": 42,
+   "min_lines": 2,
+   "title": "2. batch",
+   "hl": "purple",
+   "border": "purple",
+   "lines": [
+    "lower class, or",
+    "{{preemptionPolicy: Never}}"
+   ]
+  },
+  {
+   "id": "ci",
+   "type": "code",
+   "x": 540,
+   "y": 1200,
+   "w": 1020,
+   "size": 42,
+   "min_lines": 2,
+   "title": "3. system-*-critical",
+   "hl": "red",
+   "border": "red",
+   "lines": [
+    "system-cluster-critical",
+    "{{cluster components only}}"
+   ]
+  },
+  {
+   "id": "baitq",
+   "type": "text",
+   "x": 540,
+   "y": 560,
+   "text": "batch jobs: {{preempt}} or wait?",
+   "font": "marker",
+   "size": 52,
+   "weight": "ExtraBold",
+   "color": "white",
+   "hl": "yellow",
+   "upper": true
+  },
+  {
+   "id": "yesbox",
+   "type": "window",
+   "x": 320,
+   "y": 880,
+   "w": 420,
+   "h": 200,
+   "title": "",
+   "body": "{{PREEMPT}}",
+   "body_size": 46,
+   "hl": "cyan",
+   "border": "cyan",
+   "status": "cyan"
+  },
+  {
+   "id": "nobox",
+   "type": "window",
+   "x": 760,
+   "y": 880,
+   "w": 420,
+   "h": 200,
+   "title": "",
+   "body": "{{NEVER}}",
+   "body_size": 46,
+   "hl": "yellow",
+   "border": "yellow",
+   "status": "yellow"
+  },
+  {
+   "id": "follow",
+   "type": "text",
+   "x": 540,
+   "y": 1110,
+   "text": "Follow me for {{one DevOps fix}} every day",
+   "font": "sans",
+   "size": 44,
+   "weight": "ExtraBold",
+   "color": "white",
+   "hl": "cyan",
+   "upper": false
+  },
+  {
+   "id": "tags",
+   "type": "text",
+   "x": 540,
+   "y": 1240,
+   "text": "#Kubernetes #SRE #PlatformEngineering",
+   "font": "sans",
+   "size": 40,
+   "weight": "Bold",
+   "color": "white",
+   "hl": "purple",
+   "upper": false
+  }
+ ],
+ "timeline": [
+  {
+   "at": 0,
+   "do": "type",
+   "target": "term",
+   "dur": 0.01
+  },
+  {
+   "at": 0.15,
+   "do": "color",
+   "target": [
+    "term",
+    "term:hl"
+   ],
+   "color": "red",
+   "dur": 0.25,
+   "sfx": "alert"
+  },
+  {
+   "at": 0.3,
+   "do": "shake",
+   "target": "term",
+   "dur": 0.45
+  },
+  {
+   "at": "hook@zero",
+   "do": "pulse",
+   "target": "sub"
+  },
+  {
+   "at": "bug:start",
+   "do": "hide",
+   "target": [
+    "sub",
+    "term"
+   ],
+   "dur": 0.2
+  },
+  {
+   "at": "bug:start",
+   "do": "show",
+   "target": [
+    "xmark",
+    "panic"
+   ],
+   "anim": "pop",
+   "dur": 0.4,
+   "sfx": "whoosh",
+   "stagger": 0.08
+  },
+  {
+   "at": "bug@batch",
+   "do": "show",
+   "target": "tmpl",
+   "anim": "slide_up",
+   "dur": 0.4
+  },
+  {
+   "at": "bug@scheduler",
+   "do": "shake",
+   "target": "tmpl",
+   "dur": 0.4
+  },
+  {
+   "at": "why:start",
+   "do": "hide",
+   "target": [
+    "xmark",
+    "panic",
+    "tmpl"
+   ],
+   "dur": 0.25
+  },
+  {
+   "at": "why:start",
+   "do": "show",
+   "target": "two",
+   "anim": "pop",
+   "dur": 0.4
+  },
+  {
+   "at": "why@zero",
+   "do": "show",
+   "target": "info",
+   "anim": "slide_up",
+   "dur": 0.4,
+   "sfx": "alert"
+  },
+  {
+   "at": "why@evicts",
+   "do": "pulse",
+   "target": "info"
+  },
+  {
+   "at": "fix:start",
+   "do": "hide",
+   "target": [
+    "two",
+    "info"
+   ],
+   "dur": 0.25
+  },
+  {
+   "at": "fix:start",
+   "do": "show",
+   "target": "chk",
+   "anim": "slide_up",
+   "dur": 0.4
+  },
+  {
+   "at": "fix@batch",
+   "do": "show",
+   "target": "gen",
+   "anim": "slide_up",
+   "dur": 0.4,
+   "sfx": "ding"
+  },
+  {
+   "at": "fix@system",
+   "do": "show",
+   "target": "ci",
+   "anim": "slide_up",
+   "dur": 0.4
+  },
+  {
+   "at": "fix@alone",
+   "do": "pulse",
+   "target": "ci"
+  },
+  {
+   "at": "bait:start",
+   "do": "hide",
+   "target": [
+    "chk",
+    "gen",
+    "ci"
+   ],
+   "dur": 0.25
+  },
+  {
+   "at": "bait:start",
+   "do": "show",
+   "target": "baitq",
+   "anim": "pop",
+   "dur": 0.4
+  },
+  {
+   "at": "bait@preempt",
+   "do": "show",
+   "target": "yesbox",
+   "anim": "slide_up",
+   "dur": 0.4
+  },
+  {
+   "at": "bait@wait",
+   "do": "show",
+   "target": "nobox",
+   "anim": "slide_up",
+   "dur": 0.4
+  },
+  {
+   "at": "follow:start",
+   "do": "show",
+   "target": [
+    "follow",
+    "tags"
+   ],
+   "anim": "slide_up",
+   "dur": 0.4,
+   "stagger": 0.1
+  },
+  {
+   "at": "follow@DevOps",
+   "do": "pulse",
+   "target": [
+    "follow",
+    "tags"
+   ]
+  },
+  {
+   "at": "bug@first",
+   "do": "pulse",
+   "target": "tmpl"
+  },
+  {
+   "at": "fix@waits",
+   "do": "pulse",
+   "target": "gen"
+  },
+  {
+   "at": "why@Preemption",
+   "do": "pulse",
+   "target": "two"
+  }
+ ]
+}
