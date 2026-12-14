@@ -1,0 +1,19 @@
+INSTAGRAM:
+Why did my SQL UPDATE change every row in the table and set every balance to zero?
+
+An UPDATE without a WHERE clause modifies every row in the table, not just the one you meant.
+Fix: UPDATE accounts SET balance = 0 WHERE id = 2; touches only that row. Run the same WHERE as a SELECT first, or do it inside a transaction so you can ROLLBACK.
+A: SELECT first or B: transaction? Comment A or B.
+Send this to a dev who runs UPDATE without a WHERE.
+Save this for later.
+SQL Bugs, part 16
+#sql #sqlite #database #backenddeveloper
+Follow @k4coding for part 17 of SQL Bugs
+
+FACEBOOK:
+Fix: UPDATE wiped every balance
+
+You only wanted to reset one account, but the UPDATE had no WHERE clause, so every row in the table changed and every balance became 0. Add a WHERE clause that matches the exact row (WHERE id = 2) and only that row changes. Safer habit: run the same WHERE as a SELECT first, or wrap the UPDATE in a transaction so you can roll it back.
+A: SELECT first or B: transaction? Comment A or B.
+SQL Bugs, part 16. Follow K4coding for part 17.
+#sql #database #programming

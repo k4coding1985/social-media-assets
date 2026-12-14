@@ -1,0 +1,266 @@
+{
+ "slug": "sql-update-without-where-wipes-every-row",
+ "series": "SQL Bugs #16",
+ "next": 17,
+ "handle": "@K4CODING",
+ "title": "UPDATE without WHERE changes every row",
+ "hook": "EVERY BALANCE IS NOW 0",
+ "accent": "#FFC857",
+ "watermark": "SQL",
+ "topic_card": 0,
+ "question": "A: SELECT first or B: transaction?",
+ "fact_source": "https://www.sqlite.org/lang_update.html (If the UPDATE statement does not have a WHERE clause, all rows in the table are modified by the UPDATE) + https://www.postgresql.org/docs/current/sql-update.html; terminal output reproduced on the box with sqlite3 3.46.1",
+ "voice": {
+  "ref": "/workspace/ingress/work/tts2/ref_am_michael.wav",
+  "exaggeration": 0.45,
+  "cfg_weight": 0.4,
+  "seed": 2160
+ },
+ "scenes": [
+  {
+   "id": "hook",
+   "bg": "#5A1F2B",
+   "icon": "warning",
+   "motion": "popin",
+   "tags": [
+    "MONEY GONE"
+   ],
+   "headline": "Every balance: 0",
+   "sub": "One UPDATE. No WHERE.",
+   "illustration": {
+    "type": "table",
+    "columns": [
+     "id",
+     "name",
+     "balance"
+    ],
+    "rows": [
+     [
+      "1",
+      "Asha",
+      "0"
+     ],
+     [
+      "2",
+      "Ravi",
+      "0"
+     ],
+     [
+      "3",
+      "Meena",
+      "0"
+     ]
+    ],
+    "chips": [
+     {
+      "text": "ALL ROWS: 0",
+      "color": "red"
+     }
+    ]
+   },
+   "voice": "You ran one update, and every customer balance is now zero.",
+   "caption": "You ran one UPDATE, and every customer balance is now 0."
+  },
+  {
+   "id": "why",
+   "bg": "#1F3A5F",
+   "icon": "database",
+   "motion": "slide",
+   "tags": [
+    "WHY",
+    "SQL"
+   ],
+   "headline": "No WHERE = every row",
+   "illustration": {
+    "type": "database",
+    "bubble": "ALL",
+    "chips": [
+     {
+      "text": "NO WHERE",
+      "color": "red"
+     },
+     {
+      "text": "EVERY ROW",
+      "color": "cyan"
+     }
+    ]
+   },
+   "code": {
+    "file": "fix.sql",
+    "lines": [
+     "UPDATE accounts",
+     "SET balance = 0;",
+     "-- no WHERE: all rows"
+    ],
+    "bad": [
+     1
+    ],
+    "mark_at": 1.4,
+    "stamp": {
+     "text": "ALL ROWS",
+     "color": "red"
+    }
+   },
+   "voice": "No where clause means the update hits every row.",
+   "caption": "No WHERE clause means the UPDATE hits every row."
+  },
+  {
+   "id": "bait",
+   "type": "question",
+   "bg": "#4A2C6B",
+   "icon": "question",
+   "tags": [
+    "YOUR TURN"
+   ],
+   "voice": "A, select first, or B, use a transaction? Comment A or B.",
+   "caption": "A: SELECT first or B: transaction? Comment A or B.",
+   "yes": "A",
+   "no": "B"
+  },
+  {
+   "id": "follow",
+   "type": "end",
+   "bg": "#12233B",
+   "icon": "follow",
+   "illustration": {
+    "type": "table",
+    "columns": [
+     "id",
+     "name",
+     "balance"
+    ],
+    "rows": [
+     [
+      "1",
+      "Asha",
+      "0"
+     ],
+     [
+      "2",
+      "Ravi",
+      "0"
+     ],
+     [
+      "3",
+      "Meena",
+      "0"
+     ]
+    ],
+    "chips": [
+     {
+      "text": "ALL ROWS: 0",
+      "color": "red"
+     }
+    ]
+   },
+   "voice": "Follow K four coding for part seventeen.",
+   "caption": "Follow K4Coding for part 17."
+  }
+ ],
+ "terminal": {
+  "after": "why",
+  "title": "bank  —  zsh  —  sqlite3",
+  "broken_cmd": [
+   "sqlite3 bank.db \"UPDATE accounts",
+   "  SET balance = 0;",
+   "  SELECT * FROM accounts;\""
+  ],
+  "error_lines": [
+   {
+    "text": "1|Asha|0",
+    "hl": "red"
+   },
+   {
+    "text": "2|Ravi|0",
+    "hl": "red"
+   },
+   {
+    "text": "3|Meena|0",
+    "hl": "red"
+   }
+  ],
+  "fix_cmd": [
+   "sqlite3 bank.db \"UPDATE accounts",
+   "  SET balance = 0",
+   "  WHERE id = 2;",
+   "  SELECT * FROM accounts;\""
+  ],
+  "success_lines": [
+   {
+    "text": "1|Asha|5000",
+    "hl": false
+   },
+   "2|Ravi|0",
+   {
+    "text": "3|Meena|1200",
+    "hl": false
+   }
+  ],
+  "beats": {
+   "broken": {
+    "headline": "Zero out Ravi",
+    "voice": "You only want to reset Ravi's balance.",
+    "caption": "You only want to reset Ravi's balance."
+   },
+   "error": {
+    "headline": "All three wiped",
+    "voice": "But every row came back zero. Real money, gone.",
+    "caption": "But every row came back 0. Real money, gone."
+   },
+   "fix": {
+    "headline": "Add WHERE id = 2",
+    "voice": "Add a where clause that matches his id.",
+    "caption": "Add a WHERE clause that matches his id."
+   },
+   "success": {
+    "headline": "Only Ravi changed",
+    "voice": "Now only his row changes. Everyone else keeps their money.",
+    "caption": "Now only his row changes. Everyone else keeps their money."
+   }
+  }
+ },
+ "variants": {
+  "facebook": {
+   "title": "Fix: UPDATE wiped every balance",
+   "hook": "ONE UPDATE. ALL BALANCES 0.",
+   "scenes": {
+    "hook": {
+     "voice": "One update set every balance to zero. Here is the fix.",
+     "caption": "One UPDATE set every balance to 0. Here's the fix.",
+     "headline": "All balances wiped"
+    }
+   }
+  }
+ },
+ "cover_illustration": {
+  "type": "table",
+  "columns": [
+   "id",
+   "name",
+   "balance"
+  ],
+  "rows": [
+   [
+    "1",
+    "Asha",
+    "0"
+   ],
+   [
+    "2",
+    "Ravi",
+    "0"
+   ],
+   [
+    "3",
+    "Meena",
+    "0"
+   ]
+  ],
+  "chips": [
+   {
+    "text": "ALL ROWS: 0",
+    "color": "red"
+   }
+  ]
+ }
+}
