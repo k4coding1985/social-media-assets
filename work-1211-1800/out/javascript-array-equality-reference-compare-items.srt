@@ -1,0 +1,59 @@
+1
+00:00:00,150 --> 00:00:02,172
+Two identical arrays,
+
+2
+00:00:02,172 --> 00:00:04,011
+and === says false?
+
+3
+00:00:04,231 --> 00:00:06,084
+Arrays compare by reference,
+
+4
+00:00:06,084 --> 00:00:07,426
+not by their values.
+
+5
+00:00:07,646 --> 00:00:09,060
+You compare a with
+
+6
+00:00:09,060 --> 00:00:10,028
+a new array.
+
+7
+00:00:10,248 --> 00:00:11,913
+False, though both hold
+
+8
+00:00:11,913 --> 00:00:12,537
+1 and 2.
+
+9
+00:00:12,757 --> 00:00:13,922
+Check the length,
+
+10
+00:00:13,922 --> 00:00:15,541
+then compare every item.
+
+11
+00:00:15,761 --> 00:00:17,216
+Now it prints true.
+
+12
+00:00:17,436 --> 00:00:19,442
+Compare arrays with ===,
+
+13
+00:00:19,442 --> 00:00:20,807
+or item by item?
+
+14
+00:00:20,807 --> 00:00:22,492
+Comment your answer.
+
+15
+00:00:22,712 --> 00:00:25,368
+Follow K4Coding for part 17.

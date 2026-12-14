@@ -1,0 +1,115 @@
+{
+ "total": 37.16166666666667,
+ "lines": [
+  {
+   "id": "hook",
+   "start": 0.15,
+   "end": 4.944,
+   "voice": "Your very first git commit just failed. Git says, author identity unknown.",
+   "caption": "Your very first git commit just failed. Git says: Author identity unknown."
+  },
+  {
+   "id": "why",
+   "start": 5.164,
+   "end": 12.922,
+   "voice": "Every commit stores a name and an email. On a fresh machine git has neither, so it refuses to commit.",
+   "caption": "Every commit stores a name and an email. On a fresh machine Git has neither, so it refuses to commit."
+  },
+  {
+   "id": "term_broken",
+   "start": 13.142,
+   "end": 16.084,
+   "voice": "You run git commit with a message.",
+   "caption": "You run git commit -m 'first commit'."
+  },
+  {
+   "id": "term_error",
+   "start": 16.304,
+   "end": 19.247,
+   "voice": "Fatal. Please tell me who you are.",
+   "caption": "Fatal: \"Please tell me who you are.\""
+  },
+  {
+   "id": "term_fix",
+   "start": 19.467,
+   "end": 23.891,
+   "voice": "Set user name and user email once, globally, then commit again.",
+   "caption": "Set user.name and user.email once with --global, then commit again."
+  },
+  {
+   "id": "term_success",
+   "start": 24.111,
+   "end": 28.165,
+   "voice": "Root commit created. Every future commit now carries your name.",
+   "caption": "Root commit created. Every future commit now carries your name."
+  },
+  {
+   "id": "bait",
+   "start": 28.385,
+   "end": 33.179,
+   "voice": "Do you set your identity globally, or per repository? Comment your answer.",
+   "caption": "Do you set your identity globally or per repository? Comment your answer."
+  },
+  {
+   "id": "follow",
+   "start": 33.399,
+   "end": 36.342,
+   "voice": "Follow K four coding for part fourteen.",
+   "caption": "Follow K4Coding for part 14."
+  }
+ ],
+ "terminal": [
+  {
+   "id": "term_broken",
+   "phase": "broken",
+   "x0": 40,
+   "y0": 592,
+   "x1": 1032,
+   "y1": 936,
+   "text_x1": 737,
+   "max_cols": 28,
+   "rows": 5,
+   "start": 13.082,
+   "end": 16.244
+  },
+  {
+   "id": "term_error",
+   "phase": "error",
+   "x0": 40,
+   "y0": 639,
+   "x1": 1032,
+   "y1": 983,
+   "text_x1": 737,
+   "max_cols": 31,
+   "rows": 5,
+   "start": 16.244,
+   "end": 19.407
+  },
+  {
+   "id": "term_fix",
+   "phase": "fix",
+   "x0": 40,
+   "y0": 579,
+   "x1": 1032,
+   "y1": 1067,
+   "text_x1": 737,
+   "max_cols": 28,
+   "rows": 8,
+   "start": 19.407,
+   "end": 24.051
+  },
+  {
+   "id": "term_success",
+   "phase": "success",
+   "x0": 40,
+   "y0": 549,
+   "x1": 1032,
+   "y1": 1037,
+   "text_x1": 737,
+   "max_cols": 31,
+   "rows": 8,
+   "start": 24.051,
+   "end": 28.325
+  }
+ ]
+}

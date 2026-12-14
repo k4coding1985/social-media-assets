@@ -1,0 +1,141 @@
+[2d] chatterbox loaded 10s
+[2d] tts 5.0s audio in 13s: Triple equals compares array references, not the v
+[2d] tts 3.2s audio in 9s: Now it prints true. The values match.
+[2d] tts 5.3s audio in 13s: Compare arrays with triple equals, or item by item
+[2d] voice 30.4s ready in 49s
+[2d] preview frames -> work-1211-1800/out/preview-instagram
+[2d] frame 0/913
+[2d] frame 300/913
+[2d] frame 600/913
+[2d] frame 900/913
+[2d] DONE work-1211-1800/out/javascript-array-equality-reference-compare-items.mp4 (30.4s) voice 49s + video 25s = 74s total
+{"mp4": "work-1211-1800/out/javascript-array-equality-reference-compare-items.mp4", "cover": "work-1211-1800/out/javascript-array-equality-reference-compare-items-cover.jpg", "credits": "work-1211-1800/out/javascript-array-equality-reference-compare-items-credits.txt", "duration": 30.43, "seconds": 74}
+[2d] voice 32.1s ready in 0s
+[2d] preview frames -> work-1211-1800/out/preview-facebook
+[2d] frame 0/962
+[2d] frame 300/962
+[2d] frame 600/962
+[2d] frame 900/962
+[2d] DONE work-1211-1800/out/javascript-array-equality-reference-compare-items-facebook.mp4 (32.1s) voice 0s + video 23s = 23s total
+{"mp4": "work-1211-1800/out/javascript-array-equality-reference-compare-items-facebook.mp4", "cover": "work-1211-1800/out/javascript-array-equality-reference-compare-items-facebook-cover.jpg", "credits": "work-1211-1800/out/javascript-array-equality-reference-compare-items-facebook-credits.txt", "duration": 32.05, "seconds": 23}
+{
+ "video": "1080x1920 h264 30.4s",
+ "audio_stream": true,
+ "duration_ok_25_40": true,
+ "mean_volume_db": -15.8,
+ "pause_rms_db_max": -180.0,
+ "voice_only": true,
+ "whisper_full": "Two identical arrays and triple equals says false. Triple equals compares array references, not the values inside. You compare A with a new array. It prints false, though both hold 1 and 2. Check the length, then compare every item. Now, it prints true. The values match. Compare arrays with triple equals, or item by item. Comment your answer. Follow K4 Coating for Part 17.",
+ "full_match_ratio": 0.985,
+ "lines_to_redo": [],
+ "script_match_ratio": 0.985,
+ "badge_frames": 913,
+ "badge_worst_diff": 3.7,
+ "badge_every_frame": true,
+ "terminal_segment": true,
+ "terminal_required": true,
+ "terminal_max_cols": 31,
+ "terminal_wrap_ok_34": true,
+ "terminal_layout_ok": true,
+ "terminal_frames": [
+  {
+   "id": "term_broken",
+   "t": 11.4,
+   "badge_diff": 3.2,
+   "badge_ok": true,
+   "window_drawn": true,
+   "right_margin_clear": true
+  },
+  {
+   "id": "term_error",
+   "t": 15.18,
+   "badge_diff": 3.4,
+   "badge_ok": true,
+   "window_drawn": true,
+   "right_margin_clear": true
+  },
+  {
+   "id": "term_fix",
+   "t": 18.18,
+   "badge_diff": 3.2,
+   "badge_ok": true,
+   "window_drawn": true,
+   "right_margin_clear": true
+  },
+  {
+   "id": "term_success",
+   "t": 21.5,
+   "badge_diff": 3.3,
+   "badge_ok": true,
+   "window_drawn": true,
+   "right_margin_clear": true
+  }
+ ],
+ "terminal_frames_ok": true,
+ "no_illustrative_text": true,
+ "no_photo_lint_errors": [],
+ "engine_image_opens": 1,
+ "no_photos": true,
+ "PASS": true
+}
+{
+ "video": "1080x1920 h264 32.1s",
+ "audio_stream": true,
+ "duration_ok_25_40": true,
+ "mean_volume_db": -16.0,
+ "pause_rms_db_max": -180.0,
+ "voice_only": true,
+ "whisper_full": "JavaScript said two identical arrays are not equal. Here is the fix, triple equals compares array references, not the values inside. You compare a with a new array. It prints false, though both hold one and two. Check the length, then compare every item. Now, it prints true, the values match. Compare arrays with triple equals, or item by item. Comment your answer. Follow K4 coating for Part 17.",
+ "full_match_ratio": 0.986,
+ "lines_to_redo": [],
+ "script_match_ratio": 0.986,
+ "badge_frames": 962,
+ "badge_worst_diff": 3.8,
+ "badge_every_frame": true,
+ "terminal_segment": true,
+ "terminal_required": true,
+ "terminal_max_cols": 31,
+ "terminal_wrap_ok_34": true,
+ "terminal_layout_ok": true,
+ "terminal_frames": [
+  {
+   "id": "term_broken",
+   "t": 13.02,
+   "badge_diff": 3.2,
+   "badge_ok": true,
+   "window_drawn": true,
+   "right_margin_clear": true
+  },
+  {
+   "id": "term_error",
+   "t": 16.8,
+   "badge_diff": 3.4,
+   "badge_ok": true,
+   "window_drawn": true,
+   "right_margin_clear": true
+  },
+  {
+   "id": "term_fix",
+   "t": 19.8,
+   "badge_diff": 3.2,
+   "badge_ok": true,
+   "window_drawn": true,
+   "right_margin_clear": true
+  },
+  {
+   "id": "term_success",
+   "t": 23.12,
+   "badge_diff": 3.3,
+   "badge_ok": true,
+   "window_drawn": true,
+   "right_margin_clear": true
+  }
+ ],
+ "terminal_frames_ok": true,
+ "no_illustrative_text": true,
+ "no_photo_lint_errors": [],
+ "engine_image_opens": 1,
+ "no_photos": true,
+ "PASS": true
+}
+ALL OK in 169s

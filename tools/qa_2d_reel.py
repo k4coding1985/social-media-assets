@@ -12,9 +12,21 @@ import numpy as np
 from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__)); W, H = 1080, 1920
 NUM = {'0': 'zero', '1': 'one', '2': 'two', '3': 'three', '4': 'four', '5': 'five', '6': 'six', '7': 'seven', '8': 'eight', '9': 'nine', '10': 'ten', '40': 'forty', '50': 'fifty'}
+_ON = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split()
+_TN = 'x x twenty thirty forty fifty sixty seventy eighty ninety'.split()
+def _numwords(n):
+    if n < 20: return _ON[n]
+    if n < 100: return _TN[n // 10] + ('' if n % 10 == 0 else ' ' + _ON[n % 10])
+    if n < 1000: return _ON[n // 100] + ' hundred' + ('' if n % 100 == 0 else ' ' + _numwords(n % 100))
+    if n < 1000000: return _numwords(n // 1000) + ' thousand' + ('' if n % 1000 == 0 else ' ' + _numwords(n % 1000))
+    return ' '.join(_ON[int(c)] for c in str(n))
 def norm(t):
     t = t.lower().replace('k4', 'k four').replace('*', ' star ').replace('-', ' ')
-    ws = re.findall(r"[a-z0-9']+", t); return [NUM.get(w, w) for w in ws]
+    t = re.sub(r'(?<=\d),(?=\d{3})', '', t)
+    ws = re.findall(r"[a-z0-9']+", t); out = []
+    for w in ws:
+        out += _numwords(int(w)).split() if w.isdigit() else [NUM.get(w, w)]
+    return out
 def run(*a): return subprocess.run(a, capture_output=True, text=True)
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('mp4'); ap.add_argument('--spec', required=True); ap.add_argument('--variant', default='instagram')
@@ -41,16 +53,16 @@ def main():
     res['pause_rms_db_max'] = round(float(max(gaps)), 1) if gaps else None; res['voice_only'] = bool((not gaps) or max(gaps) < -45); ok &= res['voice_only']
     # whisper
     from faster_whisper import WhisperModel
-    m = WhisperModel(a.whisper, device='cpu', compute_type='int8')
-    segs, _ = m.transcribe(pcm, language='en', beam_size=5, condition_on_previous_text=False)
+    m = WhisperModel(a.whisper, device='cpu', compute_type='float32', cpu_threads=2)
+    segs, _ = m.transcribe(pcm, language='en', beam_size=5, condition_on_previous_text=False, temperature=0.0)
     hyp = ' '.join(s.text.strip() for s in segs); ref = ' '.join(s['voice'] for s in spec['scenes'])
     res['whisper_full'] = hyp; res['full_match_ratio'] = round(difflib.SequenceMatcher(None, norm(ref), norm(hyp)).ratio(), 3)
     per = []
     for L, sc in zip(tl, spec['scenes']):
         seg = pcm[int(max(0, L['start'] - 0.1) * 16000):int((L['end'] + 0.15) * 16000)]
         z = np.zeros(8000, np.float32); seg = np.concatenate([z, seg, z])   # silence pad: Whisper can drop speech at a clip edge
-        h = ' '.join(x.text.strip() for x in m.transcribe(seg, language='en', beam_size=5)[0])
-        rr = difflib.SequenceMatcher(None, norm(sc['voice']), norm(h)).ratio()
+        h = ' '.join(x.text.strip() for x in m.transcribe(seg, language='en', beam_size=5, temperature=0.0)[0])
+        rr = difflib.SequenceMatcher(None, ''.join(norm(sc['voice'])), ''.join(norm(h))).ratio()
         per.append(dict(id=L['id'], ratio=round(rr, 2), heard=h))
     res['lines_to_redo'] = [p for p in per if p['ratio'] < 0.8]   # re-render these with a new "seed" in the scene
     joined = ' '.join(p['heard'] for p in per) if per else hyp      # per-line transcripts are the gate (long-form Whisper can drop a tail)

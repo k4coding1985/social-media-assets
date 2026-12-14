@@ -1,0 +1,211 @@
+{
+ "slug": "git-author-identity-unknown-config-user-email",
+ "series": "Git Mistakes #13",
+ "next": 14,
+ "handle": "@K4CODING",
+ "title": "Git commit failed? Set your identity",
+ "hook": "GIT DOESN'T KNOW WHO YOU ARE.",
+ "accent": "#FFC857",
+ "watermark": "GIT",
+ "topic_card": 1.8,
+ "question": "Identity: global or per repo?",
+ "fact_source": "https://git-scm.com/docs/git-commit#_commit_information (author/committer name and email come from user.name and user.email) + https://git-scm.com/docs/git-config (--global writes ~/.gitconfig; without it the value is set for the current repository); terminal output reproduced with git 2.47.3",
+ "voice": {
+  "ref": "/workspace/ingress/work/tts2/ref_am_michael.wav",
+  "exaggeration": 0.45,
+  "cfg_weight": 0.4,
+  "seed": 900
+ },
+ "scenes": [
+  {
+   "id": "hook",
+   "bg": "#1F3A5F",
+   "icon": "git",
+   "motion": "popin",
+   "tags": [
+    "THE BUG"
+   ],
+   "headline": "Your first commit failed",
+   "sub": "Author identity unknown",
+   "illustration": {
+    "type": "terminal",
+    "title": "zsh",
+    "lines": [
+     "$ git commit -m 'first commit'",
+     "Author identity unknown",
+     "fatal: unable to auto-detect"
+    ],
+    "chips": [
+     {
+      "text": "COMMIT FAILED",
+      "color": "red"
+     }
+    ]
+   },
+   "voice": "Your very first git commit just failed. Git says, author identity unknown.",
+   "caption": "Your very first git commit just failed. Git says: Author identity unknown."
+  },
+  {
+   "id": "why",
+   "bg": "#7A2E4D",
+   "icon": "bug",
+   "motion": "slide",
+   "tags": [
+    "WHY",
+    "GIT DOCS"
+   ],
+   "headline": "Every commit needs a name + email",
+   "illustration": {
+    "type": "git_branch",
+    "main": "new repo",
+    "branch": "author: ???",
+    "chips": [
+     {
+      "text": "NO NAME",
+      "color": "red"
+     },
+     {
+      "text": "NO EMAIL",
+      "color": "red"
+     }
+    ]
+   },
+   "code": {
+    "file": "~/.gitconfig",
+    "lines": [
+     "[user]",
+     "  name  = ???",
+     "  email = ???"
+    ],
+    "bad": [
+     1,
+     2
+    ],
+    "mark_at": 1.6,
+    "stamp": {
+     "text": "EMPTY",
+     "color": "red"
+    }
+   },
+   "voice": "Every commit stores a name and an email. On a fresh machine git has neither, so it refuses to commit.",
+   "caption": "Every commit stores a name and an email. On a fresh machine Git has neither, so it refuses to commit."
+  },
+  {
+   "id": "bait",
+   "type": "question",
+   "bg": "#4A2C6B",
+   "icon": "question",
+   "tags": [
+    "YOUR TURN"
+   ],
+   "voice": "Do you set your identity globally, or per repository? Comment your answer.",
+   "caption": "Do you set your identity globally or per repository? Comment your answer.",
+   "yes": "GLOBAL",
+   "no": "PER REPO"
+  },
+  {
+   "id": "follow",
+   "type": "end",
+   "bg": "#12233B",
+   "icon": "follow",
+   "illustration": {
+    "type": "terminal",
+    "title": "zsh",
+    "lines": [
+     "$ git commit -m 'first commit'",
+     "Author identity unknown",
+     "fatal: unable to auto-detect"
+    ],
+    "chips": [
+     {
+      "text": "COMMIT FAILED",
+      "color": "red"
+     }
+    ]
+   },
+   "voice": "Follow K four coding for part fourteen.",
+   "caption": "Follow K4Coding for part 14.",
+   "seed": 913
+  }
+ ],
+ "terminal": {
+  "after": "why",
+  "title": "my-app  —  zsh  —  git",
+  "broken_cmd": "git commit -m 'first commit'",
+  "error_lines": [
+   "Author identity unknown",
+   "*** Please tell me who you are.",
+   {
+    "text": "fatal: unable to auto-detect",
+    "hl": "red"
+   },
+   {
+    "text": "  email address",
+    "hl": "red"
+   }
+  ],
+  "fix_cmd": [
+   "git config --global \\",
+   "  user.name K4 && \\",
+   "git config --global \\",
+   "  user.email you@k4.dev && \\",
+   "git commit -m 'first commit'"
+  ],
+  "success_lines": [
+   "[main (root-commit) 14ba0da]",
+   "  first commit",
+   " 1 file changed, 1 insertion(+)"
+  ],
+  "beats": {
+   "broken": {
+    "headline": "Run the commit",
+    "voice": "First, you type git commit with a message.",
+    "caption": "You run git commit -m 'first commit'.",
+    "seed": 911
+   },
+   "error": {
+    "headline": "Please tell me who you are",
+    "voice": "Fatal. Please tell me who you are.",
+    "caption": "Fatal: \"Please tell me who you are.\""
+   },
+   "fix": {
+    "headline": "Set name + email once",
+    "voice": "Set user name and user email once, globally, then commit again.",
+    "caption": "Set user.name and user.email once with --global, then commit again."
+   },
+   "success": {
+    "headline": "Commit created",
+    "voice": "Root commit created. Every future commit now carries your name.",
+    "caption": "Root commit created. Every future commit now carries your name."
+   }
+  }
+ },
+ "variants": {
+  "facebook": {
+   "title": "Fix: Author identity unknown in Git",
+   "hook": "PLEASE TELL ME WHO YOU ARE?",
+   "scenes": {
+    "hook": {
+     "voice": "Git asked who you are and blocked your commit. Here is the one time fix.",
+     "caption": "Git asked who you are and blocked your commit. Here's the one-time fix.",
+     "headline": "Git blocked your commit"
+    }
+   }
+  }
+ },
+ "cover_illustration": {
+  "type": "terminal",
+  "title": "zsh",
+  "lines": [
+   "$ git commit -m 'first commit'",
+   "Author identity unknown",
+   "fatal: unable to auto-detect"
+  ],
+  "chips": [
+   {
+    "text": "COMMIT FAILED",
+    "color": "red"
+   }
+  ]
+ }
+}

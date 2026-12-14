@@ -1,0 +1,135 @@
+{
+ "video": "1080x1920 h264 35.5s",
+ "audio_stream": true,
+ "duration_ok_25_40": true,
+ "mean_volume_db": -15.7,
+ "pause_rms_db_max": -180.0,
+ "voice_only": true,
+ "whisper_full": "Your very first Git commit just failed. Git says, Author Identity Unknown. Every commit stores a name and an email. On a fresh machine, Git has neither, so it refuses to commit. You run Git commit with a message, fatal. Please tell me who you are. Set username and user email once globally, then commit again. Root commit created. Every future commit now carries your name. Do you set your identity globally or per repository? Comment your answer. Follow K-4 Coding for Part 14.",
+ "full_match_ratio": 0.971,
+ "lines_to_redo": [
+  {
+   "id": "term_broken",
+   "ratio": 0.71,
+  }
+ ],
+ "script_match_ratio": 0.936,
+ "badge_frames": 1065,
+ "badge_worst_diff": 3.8,
+ "badge_every_frame": true,
+ "terminal_segment": true,
+ "terminal_required": true,
+ "terminal_max_cols": 31,
+ "terminal_wrap_ok_34": true,
+ "terminal_layout_ok": true,
+ "terminal_frames": [
+  {
+   "id": "term_broken",
+   "t": 14.58,
+   "badge_diff": 3.1,
+   "badge_ok": true,
+   "window_drawn": true,
+   "right_margin_clear": true
+  },
+  {
+   "id": "term_error",
+   "t": 17.3,
+   "badge_diff": 3.4,
+   "badge_ok": true,
+   "window_drawn": true,
+   "right_margin_clear": true
+  },
+  {
+   "id": "term_fix",
+   "t": 22.35,
+   "badge_diff": 3.2,
+   "badge_ok": true,
+   "window_drawn": true,
+   "right_margin_clear": true
+  },
+  {
+   "id": "term_success",
+   "t": 26.67,
+   "badge_diff": 3.2,
+   "badge_ok": true,
+   "window_drawn": true,
+   "right_margin_clear": true
+  }
+ ],
+ "terminal_frames_ok": true,
+ "no_illustrative_text": true,
+ "no_photo_lint_errors": [],
+ "engine_image_opens": 1,
+ "no_photos": true,
+ "PASS": false
+}
+{
+ "video": "1080x1920 h264 35.4s",
+ "audio_stream": true,
+ "duration_ok_25_40": true,
+ "mean_volume_db": -15.5,
+ "pause_rms_db_max": -180.0,
+ "voice_only": true,
+ "whisper_full": "Git asked who you are and blocked your commit. Here is the one-time fix. Every commit stores a name and an email. On a fresh machine, Git has neither, so it refuses to commit. You run Git commit with a message, fatal. Please tell me who you are. Set username and user email once globally, then commit again. Root commit created. Every future commit now carries your name. Do you set your identity globally or per repository? Comment your answer. Follow K-4 Coding for Part 14.",
+ "full_match_ratio": 0.972,
+ "lines_to_redo": [
+  {
+   "id": "term_broken",
+   "ratio": 0.71,
+  },
+  {
+   "id": "follow",
+   "ratio": 0.71,
+  }
+ ],
+ "script_match_ratio": 0.904,
+ "badge_frames": 1061,
+ "badge_worst_diff": 3.8,
+ "badge_every_frame": true,
+ "terminal_segment": true,
+ "terminal_required": true,
+ "terminal_max_cols": 31,
+ "terminal_wrap_ok_34": true,
+ "terminal_layout_ok": true,
+ "terminal_frames": [
+  {
+   "id": "term_broken",
+   "t": 14.45,
+   "badge_diff": 3.1,
+   "badge_ok": true,
+   "window_drawn": true,
+   "right_margin_clear": true
+  },
+  {
+   "id": "term_error",
+   "t": 17.17,
+   "badge_diff": 3.4,
+   "badge_ok": true,
+   "window_drawn": true,
+   "right_margin_clear": true
+  },
+  {
+   "id": "term_fix",
+   "t": 22.22,
+   "badge_diff": 3.2,
+   "badge_ok": true,
+   "window_drawn": true,
+   "right_margin_clear": true
+  },
+  {
+   "id": "term_success",
+   "t": 26.54,
+   "badge_diff": 3.2,
+   "badge_ok": true,
+   "window_drawn": true,
+   "right_margin_clear": true
+  }
+ ],
+ "terminal_frames_ok": true,
+ "no_illustrative_text": true,
+ "no_photo_lint_errors": [],
+ "engine_image_opens": 1,
+ "no_photos": true,
+ "PASS": false
+}
+ALL OK

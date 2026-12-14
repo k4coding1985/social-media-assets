@@ -1,0 +1,230 @@
+{
+ "slug": "sql-order-by-text-column-sorts-numbers-cast-integer",
+ "series": "SQL Bugs #14",
+ "next": 15,
+ "handle": "@K4CODING",
+ "title": "ORDER BY text sorts 9 above 150",
+ "hook": "9 BEAT 150 IN YOUR ORDER BY.",
+ "accent": "#FFC857",
+ "watermark": "SQL",
+ "topic_card": 1.8,
+ "question": "Cast in query or fix column type?",
+ "fact_source": "https://www.sqlite.org/datatype3.html (TEXT values compare with the collating sequence; BINARY collation compares with memcmp(), byte by byte) + https://www.sqlite.org/lang_expr.html#castexpr (CAST(expr AS INTEGER)); terminal output reproduced with sqlite3 3.46.1",
+ "voice": {
+  "ref": "/workspace/ingress/work/tts2/ref_am_michael.wav",
+  "exaggeration": 0.45,
+  "cfg_weight": 0.4,
+  "seed": 900
+ },
+ "scenes": [
+  {
+   "id": "hook",
+   "bg": "#1F3A5F",
+   "icon": "database",
+   "motion": "popin",
+   "tags": [
+    "THE BUG"
+   ],
+   "headline": "Your top price is 9?",
+   "sub": "ORDER BY price DESC: 9 > 25 > 150",
+   "illustration": {
+    "type": "table",
+    "columns": [
+     "name",
+     "price"
+    ],
+    "rows": [
+     [
+      "mouse",
+      "9"
+     ],
+     [
+      "cable",
+      "25"
+     ],
+     [
+      "monitor",
+      "150"
+     ]
+    ],
+    "chips": [
+     {
+      "text": "TOP PRICE: 9",
+      "color": "red"
+     }
+    ]
+   },
+   "voice": "Your most expensive products query puts the cheap mouse on top.",
+   "caption": "Your most expensive products query puts the cheap mouse (9) on top.",
+   "seed": 911
+  },
+  {
+   "id": "why",
+   "bg": "#7A2E4D",
+   "icon": "bug",
+   "motion": "slide",
+   "tags": [
+    "WHY",
+    "SQLITE DOCS"
+   ],
+   "headline": "Text compares characters",
+   "illustration": {
+    "type": "database",
+    "bubble": "TEXT",
+    "chips": [
+     {
+      "text": "'9' > '1'",
+      "color": "red"
+     }
+    ]
+   },
+   "code": {
+    "file": "schema.sql",
+    "lines": [
+     "CREATE TABLE products(",
+     "  name TEXT, price TEXT);",
+     "-- '9' > '150' as text"
+    ],
+    "bad": [
+     1
+    ],
+    "mark_at": 1.6,
+    "stamp": {
+     "text": "TEXT, NOT NUMBER",
+     "color": "red"
+    }
+   },
+   "voice": "Price is stored as text, so the database compares it character by character, not as numbers.",
+   "caption": "Price is stored as TEXT, so the database compares it character by character, not as numbers.",
+   "seed": 912
+  },
+  {
+   "id": "bait",
+   "type": "question",
+   "bg": "#4A2C6B",
+   "icon": "question",
+   "tags": [
+    "YOUR TURN"
+   ],
+   "voice": "For prices, do you cast in the query, or change the column type? Comment your answer.",
+   "caption": "For prices, do you CAST in the query, or change the column type? Comment your answer.",
+   "yes": "CAST",
+   "no": "COLUMN TYPE"
+  },
+  {
+   "id": "follow",
+   "type": "end",
+   "bg": "#12233B",
+   "icon": "follow",
+   "illustration": {
+    "type": "table",
+    "columns": [
+     "name",
+     "price"
+    ],
+    "rows": [
+     [
+      "mouse",
+      "9"
+     ],
+     [
+      "cable",
+      "25"
+     ],
+     [
+      "monitor",
+      "150"
+     ]
+    ],
+    "chips": [
+     {
+      "text": "TOP PRICE: 9",
+      "color": "red"
+     }
+    ]
+   },
+   "voice": "Follow K four coding for part fifteen.",
+   "caption": "Follow K4Coding for part 15."
+  }
+ ],
+ "terminal": {
+  "after": "why",
+  "title": "shop.db  —  sqlite3",
+  "broken_cmd": [
+   "SELECT * FROM products",
+   "ORDER BY price DESC LIMIT 3;"
+  ],
+  "error_lines": [
+   {
+    "text": "mouse|9",
+    "hl": "red"
+   },
+   "cable|25",
+   {
+    "text": "monitor|150",
+    "hl": "red"
+   }
+  ],
+  "fix_cmd": [
+   "SELECT * FROM products ORDER BY",
+   "CAST(price AS INTEGER) DESC",
+   "LIMIT 3;"
+  ],
+  "success_lines": [
+   "monitor|150",
+   "cable|25",
+   "keyboard|10"
+  ],
+  "beats": {
+   "broken": {
+    "headline": "Sort by price",
+    "voice": "You order by price, descending, limit three.",
+    "caption": "You ORDER BY price DESC LIMIT 3."
+   },
+   "error": {
+    "headline": "9 comes first",
+    "voice": "Nine comes first, and one fifty lands last.",
+    "caption": "9 comes first, and 150 lands last."
+   },
+   "fix": {
+    "headline": "CAST to INTEGER",
+    "voice": "Cast price as integer inside the order by.",
+    "caption": "CAST(price AS INTEGER) inside the ORDER BY."
+   },
+   "success": {
+    "headline": "Real order",
+    "voice": "Now monitor, cable, keyboard. Real numbers, real order.",
+    "caption": "Now monitor, cable, keyboard. Real numbers, real order."
+   }
+  }
+ },
+ "variants": {
+  "facebook": {
+   "title": "Why your SQL sorts 9 above 150",
+   "hook": "PRICES SORTED WRONG? HERE'S WHY.",
+   "scenes": {
+    "hook": {
+     "voice": "Sorting prices and the cheapest item lands on top? Here is why.",
+     "caption": "Sorting prices and the cheapest item lands on top? Here's why.",
+     "headline": "Prices sorted wrong",
+     "seed": 913
+    }
+   }
+  }
+ },
+ "cover_illustration": {
+  "type": "terminal",
+  "title": "sqlite3",
+  "lines": [
+   "$ ORDER BY price DESC",
+   "mouse|9",
+   "monitor|150"
+  ],
+  "chips": [
+   {
+    "text": "9 > 150?",
+    "color": "red"
+   }
+  ]
+ }
+}

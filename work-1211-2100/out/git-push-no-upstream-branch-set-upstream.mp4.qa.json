@@ -1,0 +1,60 @@
+{
+ "video": "1080x1920 h264 27.4s",
+ "audio_stream": true,
+ "duration_ok_25_40": true,
+ "mean_volume_db": -15.8,
+ "pause_rms_db_max": -179.8,
+ "voice_only": true,
+ "whisper_full": "Get push failed. No upstream branch. A new branch has no upstream, so push does not know where to send it. You run get push on the new branch. Fatal. The current branch has no upstream. Push with set upstream origin main. It is pushed and main now tracks origin main. Set the upstream once, or turn on auto setup remote. Comment your answer. Follow K4 coding for part 16.",
+ "full_match_ratio": 0.972,
+ "lines_to_redo": [],
+ "script_match_ratio": 0.915,
+ "badge_frames": 823,
+ "badge_worst_diff": 3.9,
+ "badge_every_frame": true,
+ "terminal_segment": true,
+ "terminal_required": true,
+ "terminal_max_cols": 34,
+ "terminal_wrap_ok_34": true,
+ "terminal_layout_ok": true,
+ "terminal_frames": [
+  {
+   "id": "term_broken",
+   "t": 9.38,
+   "badge_diff": 3.1,
+   "badge_ok": true,
+   "window_drawn": true,
+   "right_margin_clear": true
+  },
+  {
+   "id": "term_error",
+   "t": 12.53,
+   "badge_diff": 3.4,
+   "badge_ok": true,
+   "window_drawn": true,
+   "right_margin_clear": true
+  },
+  {
+   "id": "term_fix",
+   "t": 15.27,
+   "badge_diff": 3.2,
+   "badge_ok": true,
+   "window_drawn": true,
+   "right_margin_clear": true
+  },
+  {
+   "id": "term_success",
+   "t": 18.9,
+   "badge_diff": 3.2,
+   "badge_ok": true,
+   "window_drawn": true,
+   "right_margin_clear": true
+  }
+ ],
+ "terminal_frames_ok": true,
+ "no_illustrative_text": true,
+ "no_photo_lint_errors": [],
+ "engine_image_opens": 1,
+ "no_photos": true,
+ "PASS": true
+}

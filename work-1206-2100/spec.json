@@ -1,0 +1,192 @@
+{
+ "slug": "git-switch-local-changes-overwritten-stash",
+ "series": "GIT MISTAKES #12",
+ "next": 13,
+ "handle": "@K4CODING",
+ "title": "git switch aborted? Stash first",
+ "hook": "GIT REFUSED TO SWITCH BRANCH.",
+ "accent": "#FFC857",
+ "watermark": "GIT",
+ "topic_card": 1.8,
+ "question": "Stash or WIP commit?",
+ "fact_source": "https://git-scm.com/docs/git-switch (switching fails if local changes would be overwritten; the operation is aborted) + https://git-scm.com/docs/git-stash (git stash saves local modifications and reverts the working directory to match HEAD; git stash pop restores them); terminal output reproduced with git 2.47.3 on the box",
+ "voice": {
+  "ref": "/workspace/ingress/work/tts2/ref_am_michael.wav",
+  "exaggeration": 0.45,
+  "cfg_weight": 0.4,
+  "seed": 1221
+ },
+ "scenes": [
+  {
+   "id": "hook",
+   "bg": "#1F3A5F",
+   "icon": "git",
+   "motion": "popin",
+   "tags": [
+    "THE BUG"
+   ],
+   "headline": "Branch switch aborted",
+   "sub": "error: ... would be overwritten",
+   "illustration": {
+    "type": "git_branch",
+    "main": "main (edited)",
+    "branch": "fix-login",
+    "chips": [
+     {
+      "text": "ABORTING",
+      "color": "red"
+     }
+    ]
+   },
+   "voice": "You try to switch branches, and the switch just aborts.",
+   "caption": "You try to switch branches, and the switch just aborts.",
+   "seed": 77
+  },
+  {
+   "id": "why",
+   "bg": "#7A2E4D",
+   "icon": "bug",
+   "motion": "slide",
+   "tags": [
+    "WHY",
+    "GIT DOCS"
+   ],
+   "headline": "Unsaved edits in the way",
+   "illustration": {
+    "type": "laptop",
+    "ok": false,
+    "chips": [
+     {
+      "text": "UNCOMMITTED",
+      "color": "red"
+     },
+     {
+      "text": "config.txt",
+      "color": "cyan"
+     }
+    ]
+   },
+   "voice": "You have unsaved edits to a file the other branch also changed. Git will not overwrite them.",
+   "caption": "You have uncommitted edits to a file the other branch also changed. Git won't overwrite them."
+  },
+  {
+   "id": "bait",
+   "type": "question",
+   "bg": "#4A2C6B",
+   "icon": "question",
+   "tags": [
+    "YOUR TURN"
+   ],
+   "voice": "Before switching, do you stash, or make a work in progress commit? Comment your answer.",
+   "caption": "Before switching, do you stash, or make a WIP commit? Comment your answer.",
+   "yes": "STASH",
+   "no": "WIP COMMIT"
+  },
+  {
+   "id": "follow",
+   "type": "end",
+   "bg": "#12233B",
+   "icon": "follow",
+   "illustration": {
+    "type": "git_branch",
+    "main": "main (edited)",
+    "branch": "fix-login",
+    "chips": [
+     {
+      "text": "ABORTING",
+      "color": "red"
+     }
+    ]
+   },
+   "voice": "Follow K four coding for part thirteen.",
+   "caption": "Follow K4Coding for part 13.",
+   "seed": 4242
+  }
+ ],
+ "terminal": {
+  "after": "why",
+  "title": "my-app  —  zsh  —  git",
+  "broken_cmd": "git switch fix-login",
+  "error_lines": [
+   {
+    "text": "error: Your local changes to",
+    "hl": "red"
+   },
+   {
+    "text": "  the following files would be",
+    "hl": "red"
+   },
+   {
+    "text": "  overwritten by checkout:",
+    "hl": "red"
+   },
+   "        config.txt",
+   "Please commit your changes or",
+   "  stash them before you switch",
+   "  branches.",
+   {
+    "text": "Aborting",
+    "hl": "red"
+   }
+  ],
+  "fix_cmd": "git stash && git switch fix-login",
+  "success_lines": [
+   "Saved working directory and",
+   "  index state WIP on main:",
+   "  7c1e644 init",
+   "Switched to branch 'fix-login'"
+  ],
+  "beats": {
+   "broken": {
+    "headline": "Switch the branch",
+    "voice": "You try to switch to the fix login branch.",
+    "caption": "You try to switch to the fix-login branch.",
+    "seed": 31,
+    "pause": 0.35
+   },
+   "error": {
+    "headline": "Would be overwritten",
+    "voice": "Error. Your local changes would be overwritten. Aborting.",
+    "caption": "Error: your local changes would be overwritten. Aborting."
+   },
+   "fix": {
+    "headline": "Stash, then switch",
+    "voice": "Stash your changes first, then switch again.",
+    "caption": "git stash first, then switch again."
+   },
+   "success": {
+    "headline": "Switched, edits saved",
+    "voice": "It switches, and your edits wait safely in the stash.",
+    "caption": "It switches, and your edits wait safely in the stash."
+   }
+  }
+ },
+ "variants": {
+  "facebook": {
+   "title": "Fix: local changes would be overwritten",
+   "hook": "GIT SAYS: ABORTING.",
+   "scenes": {
+    "hook": {
+     "voice": "Git blocked your branch switch. Here is the safe fix.",
+     "caption": "Git blocked your branch switch. Here's the safe fix.",
+     "headline": "Git blocked your switch"
+    }
+   }
+  }
+ },
+ "cover_illustration": {
+  "type": "terminal",
+  "title": "zsh",
+  "lines": [
+   "$ git switch fix-login",
+   "error: Your local changes",
+   "Aborting"
+  ],
+  "chips": [
+   {
+    "text": "ABORTING",
+    "color": "red"
+   }
+  ]
+ }
+}

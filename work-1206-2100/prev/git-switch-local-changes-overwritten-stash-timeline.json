@@ -1,0 +1,115 @@
+{
+ "total": 34.56916666666667,
+ "lines": [
+  {
+   "id": "hook",
+   "start": 0.15,
+   "end": 3.833,
+   "voice": "You try to switch branches, and git just aborts.",
+   "caption": "You try to switch branches, and Git just aborts."
+  },
+  {
+   "id": "why",
+   "start": 4.053,
+   "end": 10.7,
+   "voice": "You have unsaved edits to a file the other branch also changed. Git will not overwrite them.",
+   "caption": "You have uncommitted edits to a file the other branch also changed. Git won't overwrite them."
+  },
+  {
+   "id": "term_broken",
+   "start": 10.92,
+   "end": 13.492,
+   "voice": "You run git switch, fix login.",
+   "caption": "You run git switch fix-login."
+  },
+  {
+   "id": "term_error",
+   "start": 13.712,
+   "end": 17.025,
+   "voice": "Error. Your local changes would be overwritten. Aborting.",
+   "caption": "Error: your local changes would be overwritten. Aborting."
+  },
+  {
+   "id": "term_fix",
+   "start": 17.245,
+   "end": 20.187,
+   "voice": "Stash your changes first, then switch again.",
+   "caption": "git stash first, then switch again."
+  },
+  {
+   "id": "term_success",
+   "start": 20.407,
+   "end": 24.461,
+   "voice": "It switches, and your edits wait safely in the stash.",
+   "caption": "It switches, and your edits wait safely in the stash."
+  },
+  {
+   "id": "bait",
+   "start": 24.681,
+   "end": 30.587,
+   "voice": "Before switching, do you stash, or make a work in progress commit? Comment your answer.",
+   "caption": "Before switching, do you stash, or make a WIP commit? Comment your answer."
+  },
+  {
+   "id": "follow",
+   "start": 30.807,
+   "end": 33.749,
+   "voice": "Follow K four coding for part thirteen.",
+   "caption": "Follow K4Coding for part 13."
+  }
+ ],
+ "terminal": [
+  {
+   "id": "term_broken",
+   "phase": "broken",
+   "x0": 40,
+   "y0": 534,
+   "x1": 1032,
+   "y1": 1070,
+   "text_x1": 565,
+   "max_cols": 20,
+   "rows": 9,
+   "start": 10.86,
+   "end": 13.652
+  },
+  {
+   "id": "term_error",
+   "phase": "error",
+   "x0": 40,
+   "y0": 580,
+   "x1": 1032,
+   "y1": 1116,
+   "text_x1": 716,
+   "max_cols": 30,
+   "rows": 9,
+   "start": 13.652,
+   "end": 17.185
+  },
+  {
+   "id": "term_fix",
+   "phase": "fix",
+   "x0": 40,
+   "y0": 592,
+   "x1": 1032,
+   "y1": 936,
+   "text_x1": 845,
+   "max_cols": 33,
+   "rows": 5,
+   "start": 17.185,
+   "end": 20.347
+  },
+  {
+   "id": "term_success",
+   "phase": "success",
+   "x0": 40,
+   "y0": 633,
+   "x1": 1032,
+   "y1": 977,
+   "text_x1": 845,
+   "max_cols": 33,
+   "rows": 5,
+   "start": 20.347,
+   "end": 24.621
+  }
+ ]
+}

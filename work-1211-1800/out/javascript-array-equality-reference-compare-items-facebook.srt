@@ -1,0 +1,63 @@
+1
+00:00:00,150 --> 00:00:02,569
+JavaScript said two identical
+
+2
+00:00:02,569 --> 00:00:04,343
+arrays are not equal?
+
+3
+00:00:04,343 --> 00:00:05,633
+Here's the fix.
+
+4
+00:00:05,853 --> 00:00:07,706
+Arrays compare by reference,
+
+5
+00:00:07,706 --> 00:00:09,048
+not by their values.
+
+6
+00:00:09,268 --> 00:00:10,682
+You compare a with
+
+7
+00:00:10,682 --> 00:00:11,650
+a new array.
+
+8
+00:00:11,870 --> 00:00:13,535
+False, though both hold
+
+9
+00:00:13,535 --> 00:00:14,159
+1 and 2.
+
+10
+00:00:14,379 --> 00:00:15,544
+Check the length,
+
+11
+00:00:15,544 --> 00:00:17,163
+then compare every item.
+
+12
+00:00:17,383 --> 00:00:18,838
+Now it prints true.
+
+13
+00:00:19,058 --> 00:00:21,064
+Compare arrays with ===,
+
+14
+00:00:21,064 --> 00:00:22,429
+or item by item?
+
+15
+00:00:22,429 --> 00:00:24,114
+Comment your answer.
+
+16
+00:00:24,334 --> 00:00:26,990
+Follow K4Coding for part 17.

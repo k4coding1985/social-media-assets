@@ -1,0 +1,67 @@
+1
+00:00:00,150 --> 00:00:00,778
+Git says:
+
+2
+00:00:00,778 --> 00:00:02,159
+not a git repository?
+
+3
+00:00:02,379 --> 00:00:03,595
+Git looks for a
+
+4
+00:00:03,595 --> 00:00:05,191
+.git folder here and
+
+5
+00:00:05,191 --> 00:00:07,016
+in every parent folder,
+
+6
+00:00:07,016 --> 00:00:08,232
+and finds none.
+
+7
+00:00:08,452 --> 00:00:09,474
+You run git status
+
+8
+00:00:09,474 --> 00:00:10,389
+in your project.
+
+9
+00:00:10,609 --> 00:00:12,730
+Fatal: not a git repository.
+
+10
+00:00:12,950 --> 00:00:15,183
+git init
+
+11
+00:00:15,403 --> 00:00:17,113
+Git creates the repo,
+
+12
+00:00:17,113 --> 00:00:19,367
+and every git command works.
+
+13
+00:00:19,587 --> 00:00:20,707
+git init a new
+
+14
+00:00:20,707 --> 00:00:21,975
+repo, or cd into
+
+15
+00:00:21,975 --> 00:00:23,319
+the right folder?
+
+16
+00:00:23,319 --> 00:00:24,886
+Comment your answer.
+
+17
+00:00:25,106 --> 00:00:27,659
+Follow K4Coding for part 17.

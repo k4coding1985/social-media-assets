@@ -1,0 +1,96 @@
+[2d] chatterbox loaded 17s
+[2d] tts 3.8s audio in 13s: Your top prices query says nine beats one hundred 
+[2d] tts 7.3s audio in 20s: The price column is text, so the database compares
+[2d] tts 3.1s audio in 11s: You order by price, descending, limit three.
+[2d] tts 3.3s audio in 10s: Nine comes first, and one fifty lands last.
+[2d] tts 4.1s audio in 12s: Cast price as integer inside the order by.
+[2d] tts 4.4s audio in 13s: Now monitor, cable, keyboard. Real numbers, real o
+[2d] tts 5.8s audio in 15s: For prices, do you cast in the query, or change th
+[2d] tts 2.8s audio in 9s: Follow K four coding for part fifteen.
+[2d] voice 34.7s ready in 129s
+[2d] preview frames -> work-2026-12-07-2100/out/preview-instagram
+[2d] frame 0/1042
+[2d] frame 300/1042
+[2d] frame 600/1042
+[2d] frame 900/1042
+[2d] DONE work-2026-12-07-2100/out/sql-order-by-text-column-sorts-numbers-cast-integer.mp4 (34.7s) voice 129s + video 26s = 155s total
+{"mp4": "work-2026-12-07-2100/out/sql-order-by-text-column-sorts-numbers-cast-integer.mp4", "cover": "work-2026-12-07-2100/out/sql-order-by-text-column-sorts-numbers-cast-integer-cover.jpg", "credits": "work-2026-12-07-2100/out/sql-order-by-text-column-sorts-numbers-cast-integer-credits.txt", "duration": 34.71, "seconds": 155}
+[2d] chatterbox loaded 11s
+[2d] tts 4.7s audio in 14s: Sorting prices and a nine sits on top of one fifty
+[2d] voice 35.6s ready in 31s
+[2d] preview frames -> work-2026-12-07-2100/out/preview-facebook
+[2d] frame 0/1068
+[2d] frame 300/1068
+[2d] frame 600/1068
+[2d] frame 900/1068
+[2d] DONE work-2026-12-07-2100/out/sql-order-by-text-column-sorts-numbers-cast-integer-facebook.mp4 (35.6s) voice 31s + video 27s = 58s total
+{"mp4": "work-2026-12-07-2100/out/sql-order-by-text-column-sorts-numbers-cast-integer-facebook.mp4", "cover": "work-2026-12-07-2100/out/sql-order-by-text-column-sorts-numbers-cast-integer-facebook-cover.jpg", "credits": "work-2026-12-07-2100/out/sql-order-by-text-column-sorts-numbers-cast-integer-facebook-credits.txt", "duration": 35.59, "seconds": 58}
+{
+ "video": "1080x1920 h264 34.7s",
+ "audio_stream": true,
+ "duration_ok_25_40": true,
+ "mean_volume_db": -16.1,
+ "pause_rms_db_max": -179.9,
+ "voice_only": true,
+ "whisper_full": "Your top prices query says 9 beats 150. The price column is text, so the database compares characters, not numbers. 9 sorts after 1. You order by price, descending, limit 3. 9 comes first, and 150 lands last. Cast price as integer inside the order by, now monitor, cable, keyboard. Real numbers, real order. For prices, do you cast in the query or change the column type? Comment your answer. Follow K4 Coding for Part 15.",
+ "full_match_ratio": 0.943,
+ "lines_to_redo": [
+  {
+   "id": "hook",
+   "ratio": 0.63,
+  },
+  {
+   "id": "why",
+   "ratio": 0.77,
+  }
+ ],
+ "script_match_ratio": 0.882,
+ "badge_frames": 1042,
+ "badge_worst_diff": 3.8,
+ "badge_every_frame": true,
+ "terminal_segment": true,
+ "terminal_required": true,
+ "terminal_max_cols": 31,
+ "terminal_wrap_ok_34": true,
+ "terminal_layout_ok": true,
+ "terminal_frames": [
+  {
+   "id": "term_broken",
+   "t": 14.19,
+   "badge_diff": 3.0,
+   "badge_ok": true,
+   "window_drawn": true,
+   "right_margin_clear": true
+  },
+  {
+   "id": "term_error",
+   "t": 17.46,
+   "badge_diff": 3.4,
+   "badge_ok": true,
+   "window_drawn": true,
+   "right_margin_clear": true
+  },
+  {
+   "id": "term_fix",
+   "t": 21.14,
+   "badge_diff": 3.2,
+   "badge_ok": true,
+   "window_drawn": true,
+   "right_margin_clear": true
+  },
+  {
+   "id": "term_success",
+   "t": 25.5,
+   "badge_diff": 3.2,
+   "badge_ok": true,
+   "window_drawn": true,
+   "right_margin_clear": true
+  }
+ ],
+ "terminal_frames_ok": true,
+ "no_illustrative_text": true,
+ "no_photo_lint_errors": [],
+ "engine_image_opens": 1,
+ "no_photos": true,
+ "PASS": false
+}

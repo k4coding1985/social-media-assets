@@ -1,0 +1,60 @@
+{
+ "video": "1080x1920 h264 31.0s",
+ "audio_stream": true,
+ "duration_ok_25_40": true,
+ "mean_volume_db": -15.7,
+ "pause_rms_db_max": -180.0,
+ "voice_only": true,
+ "whisper_full": "Git says, not a git repository, here is the fix. Git looks for a .git folder here and in every parent folder and finds none. You run git status in your project, fatal not a git repository, run git init to create the repo, git creates the repo, and every git command works. Git init, a new repo, or change into the right folder, comment your answer, follow K4 coding for Part 17.",
+ "full_match_ratio": 0.993,
+ "lines_to_redo": [],
+ "script_match_ratio": 0.966,
+ "badge_frames": 930,
+ "badge_worst_diff": 3.8,
+ "badge_every_frame": true,
+ "terminal_segment": true,
+ "terminal_required": true,
+ "terminal_max_cols": 33,
+ "terminal_wrap_ok_34": true,
+ "terminal_layout_ok": true,
+ "terminal_frames": [
+  {
+   "id": "term_broken",
+   "t": 12.94,
+   "badge_diff": 3.1,
+   "badge_ok": true,
+   "window_drawn": true,
+   "right_margin_clear": true
+  },
+  {
+   "id": "term_error",
+   "t": 15.29,
+   "badge_diff": 3.5,
+   "badge_ok": true,
+   "window_drawn": true,
+   "right_margin_clear": true
+  },
+  {
+   "id": "term_fix",
+   "t": 17.74,
+   "badge_diff": 3.2,
+   "badge_ok": true,
+   "window_drawn": true,
+   "right_margin_clear": true
+  },
+  {
+   "id": "term_success",
+   "t": 21.92,
+   "badge_diff": 3.2,
+   "badge_ok": true,
+   "window_drawn": true,
+   "right_margin_clear": true
+  }
+ ],
+ "terminal_frames_ok": true,
+ "no_illustrative_text": true,
+ "no_photo_lint_errors": [],
+ "engine_image_opens": 1,
+ "no_photos": true,
+ "PASS": true
+}

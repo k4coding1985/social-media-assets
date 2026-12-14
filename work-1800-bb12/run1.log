@@ -1,0 +1,92 @@
+[2d] chatterbox loaded 19s
+[2d] tts 4.6s audio in 13s: Python crashes reading the JSON you just saved. He
+[2d] tts 7.5s audio in 17s: You turned the dict into text with str. That gives
+[2d] tts 2.4s audio in 8s: You run load dot py.
+[2d] tts 4.1s audio in 10s: It crashes. Expecting property name enclosed in do
+[2d] tts 3.2s audio in 9s: Swap str for json dumps, then run it again.
+[2d] tts 3.6s audio in 9s: Now it loads cleanly, and you get the dict back.
+[2d] tts 5.3s audio in 12s: Bad JSON in your app: do you fix the writer, or pa
+[2d] tts 3.0s audio in 8s: Follow K four coding for part thirteen.
+[2d] voice 33.1s ready in 113s
+[2d] preview frames -> work-1800-bb12/out/preview-instagram
+[2d] frame 0/994
+[2d] frame 300/994
+[2d] frame 600/994
+[2d] frame 900/994
+[2d] DONE work-1800-bb12/out/python-str-dict-json-loads-double-quotes-json-dumps.mp4 (33.1s) voice 113s + video 25s = 138s total
+{"mp4": "work-1800-bb12/out/python-str-dict-json-loads-double-quotes-json-dumps.mp4", "cover": "work-1800-bb12/out/python-str-dict-json-loads-double-quotes-json-dumps-cover.jpg", "credits": "work-1800-bb12/out/python-str-dict-json-loads-double-quotes-json-dumps-credits.txt", "duration": 33.12, "seconds": 138}
+[2d] chatterbox loaded 9s
+[2d] tts 5.4s audio in 13s: Expecting property name in double quotes? Here is 
+[2d] voice 34.0s ready in 28s
+[2d] preview frames -> work-1800-bb12/out/preview-facebook
+[2d] frame 0/1021
+[2d] frame 300/1021
+[2d] frame 600/1021
+[2d] frame 900/1021
+[2d] DONE work-1800-bb12/out/python-str-dict-json-loads-double-quotes-json-dumps-facebook.mp4 (34.0s) voice 28s + video 25s = 53s total
+{"mp4": "work-1800-bb12/out/python-str-dict-json-loads-double-quotes-json-dumps-facebook.mp4", "cover": "work-1800-bb12/out/python-str-dict-json-loads-double-quotes-json-dumps-facebook-cover.jpg", "credits": "work-1800-bb12/out/python-str-dict-json-loads-double-quotes-json-dumps-facebook-credits.txt", "duration": 34.02, "seconds": 53}
+{
+ "video": "1080x1920 h264 33.1s",
+ "audio_stream": true,
+ "duration_ok_25_40": true,
+ "mean_volume_db": -16.1,
+ "pause_rms_db_max": -180.0,
+ "voice_only": true,
+ "whisper_full": "Python crashes reading the JSON you just saved. Here is why. You turn the dict into text with star. That gives single quotes, but JSON only allows double quotes. You run load.py. It crashes. Expecting property name enclosed in double quotes. Swat star for JSON dumps. Then run it again. Now it loads cleanly and you get the dict back. Bad JSON in your app. Do you fix the writer or patch the reader? Comment your answer. Follow K-4 coding for Part 13.",
+ "full_match_ratio": 0.936,
+ "lines_to_redo": [
+  {
+   "id": "term_fix",
+   "ratio": 0.67,
+  }
+ ],
+ "script_match_ratio": 0.912,
+ "badge_frames": 994,
+ "badge_worst_diff": 3.7,
+ "badge_every_frame": true,
+ "terminal_segment": true,
+ "terminal_required": true,
+ "terminal_max_cols": 34,
+ "terminal_wrap_ok_34": true,
+ "terminal_layout_ok": true,
+ "terminal_frames": [
+  {
+   "id": "term_broken",
+   "t": 13.76,
+   "badge_diff": 3.1,
+   "badge_ok": true,
+   "window_drawn": true,
+   "right_margin_clear": true
+  },
+  {
+   "id": "term_error",
+   "t": 17.91,
+   "badge_diff": 3.4,
+   "badge_ok": true,
+   "window_drawn": true,
+   "right_margin_clear": true
+  },
+  {
+   "id": "term_fix",
+   "t": 21.09,
+   "badge_diff": 3.2,
+   "badge_ok": true,
+   "window_drawn": true,
+   "right_margin_clear": true
+  },
+  {
+   "id": "term_success",
+   "t": 24.32,
+   "badge_diff": 3.2,
+   "badge_ok": true,
+   "window_drawn": true,
+   "right_margin_clear": true
+  }
+ ],
+ "terminal_frames_ok": true,
+ "no_illustrative_text": true,
+ "no_photo_lint_errors": [],
+ "engine_image_opens": 1,
+ "no_photos": true,
+ "PASS": false
+}

@@ -1,0 +1,207 @@
+{
+ "slug": "sql-null-concat-wipes-string-concat-ws",
+ "series": "SQL BUGS #11",
+ "next": 12,
+ "handle": "@K4CODING",
+ "title": "One NULL wipes your SQL full name",
+ "hook": "ONE NULL. WHOLE NAME GONE.",
+ "accent": "#5BC0EB",
+ "watermark": "SQL",
+ "topic_card": 1.8,
+ "question": "NULLs: COALESCE or concat_ws?",
+ "fact_source": "https://www.sqlite.org/lang_corefunc.html#concat_ws (concat_ws ignores NULL arguments; available since SQLite 3.44) + https://www.postgresql.org/docs/current/functions-string.html (concat_ws: NULL arguments are ignored; || with NULL yields NULL) ; terminal output reproduced with sqlite3 3.46.1 on the box",
+ "voice": {
+  "ref": "/workspace/ingress/work/tts2/ref_am_michael.wav",
+  "exaggeration": 0.45,
+  "cfg_weight": 0.4,
+  "seed": 1103
+ },
+ "scenes": [
+  {
+   "id": "hook",
+   "bg": "#1F3A5F",
+   "icon": "database",
+   "motion": "popin",
+   "tags": [
+    "THE BUG"
+   ],
+   "headline": "Ana's full name is NULL",
+   "sub": "middle name missing = whole name gone",
+   "illustration": {
+    "type": "table",
+    "columns": [
+     "first",
+     "middle",
+     "last"
+    ],
+    "rows": [
+     [
+      "Ana",
+      "NULL",
+      "Roy"
+     ],
+     [
+      "Raj",
+      "K",
+      "Sen"
+     ]
+    ],
+    "chips": [
+     {
+      "text": "NAME = NULL",
+      "color": "red"
+     }
+    ]
+   },
+   "voice": "One missing middle name, and the whole full name comes back null.",
+   "caption": "One missing middle name, and the whole full name comes back NULL."
+  },
+  {
+   "id": "why",
+   "bg": "#7A2E4D",
+   "icon": "bug",
+   "motion": "slide",
+   "tags": [
+    "WHY",
+    "SQL DOCS"
+   ],
+   "headline": "text || NULL = NULL",
+   "illustration": {
+    "type": "database",
+    "bubble": "NULL",
+    "chips": [
+     {
+      "text": "WIPES THE STRING",
+      "color": "red"
+     }
+    ]
+   },
+   "voice": "In SQL, joining text to a null with double pipes makes the whole result null.",
+   "caption": "In SQL, joining text to a NULL with || makes the whole result NULL."
+  },
+  {
+   "id": "bait",
+   "type": "question",
+   "bg": "#4A2C6B",
+   "icon": "question",
+   "tags": [
+    "YOUR TURN"
+   ],
+   "voice": "For null columns, do you use coalesce, or concat with separator? Comment your answer.",
+   "caption": "For NULL columns, do you use COALESCE or concat_ws? Comment your answer.",
+   "yes": "COALESCE",
+   "no": "CONCAT_WS"
+  },
+  {
+   "id": "follow",
+   "type": "end",
+   "bg": "#12233B",
+   "icon": "follow",
+   "illustration": {
+    "type": "table",
+    "columns": [
+     "first",
+     "middle",
+     "last"
+    ],
+    "rows": [
+     [
+      "Ana",
+      "NULL",
+      "Roy"
+     ],
+     [
+      "Raj",
+      "K",
+      "Sen"
+     ]
+    ],
+    "chips": [
+     {
+      "text": "NAME = NULL",
+      "color": "red"
+     }
+    ]
+   },
+   "voice": "Follow K four coding for part twelve.",
+   "caption": "Follow K4Coding for part 12."
+  }
+ ],
+ "terminal": {
+  "after": "why",
+  "title": "app  —  zsh  —  sqlite3",
+  "broken_cmd": [
+   "sqlite3 -nullvalue NULL a.db \\",
+   "\"SELECT first||' '||middle",
+   " ||' '||last FROM users\""
+  ],
+  "error_lines": [
+   {
+    "text": "NULL",
+    "hl": "red"
+   },
+   {
+    "text": "Raj K Sen",
+    "hl": false
+   }
+  ],
+  "fix_cmd": [
+   "sqlite3 a.db \"SELECT concat_ws(",
+   "' ',first,middle,last)",
+   " FROM users\""
+  ],
+  "success_lines": [
+   "Ana Roy",
+   "Raj K Sen"
+  ],
+  "beats": {
+   "broken": {
+    "headline": "Build the full name",
+    "voice": "You join first, middle and last name with pipes."
+   },
+   "error": {
+    "headline": "Ana became NULL",
+    "voice": "Ana Roy has no middle name, so her row is null.",
+    "caption": "Ana Roy has no middle name, so her row is NULL."
+   },
+   "fix": {
+    "headline": "Use concat_ws",
+    "voice": "Switch to concat with separator. It skips nulls.",
+    "caption": "Switch to concat_ws. It skips NULLs."
+   },
+   "success": {
+    "headline": "Every name is back",
+    "voice": "Now Ana Roy shows up, and every name is complete."
+   }
+  }
+ },
+ "variants": {
+  "facebook": {
+   "title": "Fix: SQL full name returns NULL",
+   "hook": "WHY IS MY SQL NAME NULL?",
+   "scenes": {
+    "hook": {
+     "voice": "Your query returns null for a full name, just because one middle name is empty.",
+     "caption": "Your query returns NULL for a full name, just because one middle name is empty.",
+     "headline": "Full name came back NULL"
+    }
+   }
+  }
+ },
+ "cover_illustration": {
+  "type": "terminal",
+  "title": "sqlite3",
+  "lines": [
+   "$ SELECT first||' '||middle",
+   "  ||' '||last FROM users",
+   "NULL",
+   "Raj K Sen"
+  ],
+  "chips": [
+   {
+    "text": "NAME GONE",
+    "color": "red"
+   }
+  ]
+ }
+}

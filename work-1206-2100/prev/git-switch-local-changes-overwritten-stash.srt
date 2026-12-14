@@ -1,0 +1,75 @@
+1
+00:00:00,150 --> 00:00:01,503
+You try to switch
+
+2
+00:00:01,503 --> 00:00:03,833
+branches, and Git just aborts.
+
+3
+00:00:04,053 --> 00:00:05,962
+You have uncommitted edits
+
+4
+00:00:05,962 --> 00:00:06,952
+to a file the
+
+5
+00:00:06,952 --> 00:00:08,861
+other branch also changed.
+
+6
+00:00:08,861 --> 00:00:10,700
+Git won't overwrite them.
+
+7
+00:00:10,920 --> 00:00:13,492
+You run git switch fix-login.
+
+8
+00:00:13,712 --> 00:00:15,197
+Error: your local changes
+
+9
+00:00:15,197 --> 00:00:17,025
+would be overwritten. Aborting.
+
+10
+00:00:17,245 --> 00:00:18,634
+git stash first,
+
+11
+00:00:18,634 --> 00:00:20,187
+then switch again.
+
+12
+00:00:20,407 --> 00:00:21,383
+It switches,
+
+13
+00:00:21,383 --> 00:00:22,884
+and your edits wait
+
+14
+00:00:22,884 --> 00:00:24,461
+safely in the stash.
+
+15
+00:00:24,681 --> 00:00:26,098
+Before switching,
+
+16
+00:00:26,098 --> 00:00:27,201
+do you stash,
+
+17
+00:00:27,201 --> 00:00:28,303
+or make a WIP
+
+18
+00:00:28,303 --> 00:00:30,587
+commit? Comment your answer.
+
+19
+00:00:30,807 --> 00:00:33,749
+Follow K4Coding for part 13.

@@ -1,0 +1,34 @@
+[2d] chatterbox loaded 304s
+[2d] tts 5.2s audio in 15s: Your very first git commit just failed. Git says, 
+[2d] tts 6.9s audio in 17s: Every commit stores a name and an email. On a fres
+[2d] tts 2.7s audio in 8s: You run git commit with a message.
+[2d] tts 2.8s audio in 8s: Fatal. Please tell me who you are.
+[2d] tts 5.4s audio in 14s: Set user name and user email once, globally, then 
+[2d] tts 4.3s audio in 12s: Root commit created. Every future commit now carri
+[2d] tts 5.3s audio in 13s: Do you set your identity globally, or per reposito
+[2d] voice 35.5s ready in 399s
+[2d] preview frames -> work-2026-12-08-2100/out/preview-instagram
+[2d] frame 0/1065
+[2d] frame 300/1065
+[2d] frame 600/1065
+[2d] frame 900/1065
+[2d] DONE work-2026-12-08-2100/out/git-author-identity-unknown-config-user-email.mp4 (35.5s) voice 399s + video 27s = 427s total
+{"mp4": "work-2026-12-08-2100/out/git-author-identity-unknown-config-user-email.mp4", "cover": "work-2026-12-08-2100/out/git-author-identity-unknown-config-user-email-cover.jpg", "credits": "work-2026-12-08-2100/out/git-author-identity-unknown-config-user-email-credits.txt", "duration": 35.48, "seconds": 427}
+[2d] chatterbox loaded 11s
+[2d] tts 5.1s audio in 16s: Git asked who you are and blocked your commit. Her
+[2d] voice 35.4s ready in 33s
+[2d] preview frames -> work-2026-12-08-2100/out/preview-facebook
+[2d] frame 0/1061
+[2d] frame 300/1061
+[2d] frame 600/1061
+[2d] frame 900/1061
+[2d] DONE work-2026-12-08-2100/out/git-author-identity-unknown-config-user-email-facebook.mp4 (35.4s) voice 33s + video 25s = 58s total
+{"mp4": "work-2026-12-08-2100/out/git-author-identity-unknown-config-user-email-facebook.mp4", "cover": "work-2026-12-08-2100/out/git-author-identity-unknown-config-user-email-facebook-cover.jpg", "credits": "work-2026-12-08-2100/out/git-author-identity-unknown-config-user-email-facebook-credits.txt", "duration": 35.35, "seconds": 58}
+Traceback (most recent call last):
+  File "/workspace/social-media-assets/tools/qa_2d_reel.py", line 106, in <module>
+    if __name__ == '__main__': main()
+                               ~~~~^^
+  File "/workspace/social-media-assets/tools/qa_2d_reel.py", line 43, in main
+    from faster_whisper import WhisperModel
+ModuleNotFoundError: No module named 'faster_whisper'
+done

@@ -1,0 +1,115 @@
+{
+ "total": 28.47854166666667,
+ "lines": [
+  {
+   "id": "hook",
+   "start": 0.15,
+   "end": 2.159,
+   "voice": "Git says, not a git repository?",
+   "caption": "Git says: not a git repository?"
+  },
+  {
+   "id": "why",
+   "start": 2.379,
+   "end": 8.232,
+   "voice": "Git looks for a dot git folder here and in every parent folder, and finds none.",
+   "caption": "Git looks for a .git folder here and in every parent folder, and finds none."
+  },
+  {
+   "id": "term_broken",
+   "start": 8.452,
+   "end": 10.389,
+   "voice": "You run git status in your project.",
+   "caption": "You run git status in your project."
+  },
+  {
+   "id": "term_error",
+   "start": 10.609,
+   "end": 12.73,
+   "voice": "Fatal, not a git repository.",
+   "caption": "Fatal: not a git repository."
+  },
+  {
+   "id": "term_fix",
+   "start": 12.95,
+   "end": 15.183,
+   "voice": "Run git init to create the repo.",
+   "caption": "git init"
+  },
+  {
+   "id": "term_success",
+   "start": 15.403,
+   "end": 19.367,
+   "voice": "Git creates the repo, and every git command works.",
+   "caption": "Git creates the repo, and every git command works."
+  },
+  {
+   "id": "bait",
+   "start": 19.587,
+   "end": 24.886,
+   "voice": "Git init a new repo, or change into the right folder? Comment your answer.",
+   "caption": "git init a new repo, or cd into the right folder? Comment your answer."
+  },
+  {
+   "id": "follow",
+   "start": 25.106,
+   "end": 27.659,
+   "voice": "Follow K four coding for part seventeen.",
+   "caption": "Follow K4Coding for part 17."
+  }
+ ],
+ "terminal": [
+  {
+   "id": "term_broken",
+   "phase": "broken",
+   "x0": 40,
+   "y0": 606,
+   "x1": 1032,
+   "y1": 902,
+   "text_x1": 349,
+   "max_cols": 10,
+   "rows": 4,
+   "start": 8.392,
+   "end": 10.549
+  },
+  {
+   "id": "term_error",
+   "phase": "error",
+   "x0": 40,
+   "y0": 669,
+   "x1": 1032,
+   "y1": 965,
+   "text_x1": 781,
+   "max_cols": 33,
+   "rows": 4,
+   "start": 10.549,
+   "end": 12.89
+  },
+  {
+   "id": "term_fix",
+   "phase": "fix",
+   "x0": 40,
+   "y0": 621,
+   "x1": 1032,
+   "y1": 869,
+   "text_x1": 306,
+   "max_cols": 8,
+   "rows": 3,
+   "start": 12.89,
+   "end": 15.343
+  },
+  {
+   "id": "term_success",
+   "phase": "success",
+   "x0": 40,
+   "y0": 621,
+   "x1": 1032,
+   "y1": 869,
+   "text_x1": 759,
+   "max_cols": 32,
+   "rows": 3,
+   "start": 15.343,
+   "end": 19.527
+  }
+ ]
+}

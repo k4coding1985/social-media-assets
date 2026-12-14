@@ -1,0 +1,100 @@
+[2d] chatterbox loaded 20s
+[2d] tts 3.0s audio in 10s: You try to switch branches, and git just aborts.
+[2d] tts 6.2s audio in 14s: You have unsaved edits to a file the other branch 
+[2d] tts 3.2s audio in 8s: You run git switch, fix login.
+[2d] tts 4.3s audio in 10s: Error. Your local changes would be overwritten. Ab
+[2d] tts 3.2s audio in 8s: Stash your changes first, then switch again.
+[2d] tts 3.7s audio in 9s: It switches, and your edits wait safely in the sta
+[2d] tts 6.6s audio in 14s: Before switching, do you stash, or make a work in 
+[2d] tts 2.9s audio in 7s: Follow K four coding for part thirteen.
+[2d] voice 32.1s ready in 108s
+[2d] preview frames -> work-1206-2100/out/preview-instagram
+[2d] frame 0/962
+[2d] frame 300/962
+[2d] frame 600/962
+[2d] frame 900/962
+[2d] DONE work-1206-2100/out/git-switch-local-changes-overwritten-stash.mp4 (32.1s) voice 108s + video 23s = 131s total
+{"mp4": "work-1206-2100/out/git-switch-local-changes-overwritten-stash.mp4", "cover": "work-1206-2100/out/git-switch-local-changes-overwritten-stash-cover.jpg", "credits": "work-1206-2100/out/git-switch-local-changes-overwritten-stash-credits.txt", "duration": 32.06, "seconds": 131}
+[2d] chatterbox loaded 9s
+[2d] tts 4.0s audio in 11s: Git blocked your branch switch. Here is the safe f
+[2d] voice 32.8s ready in 26s
+[2d] preview frames -> work-1206-2100/out/preview-facebook
+[2d] frame 0/986
+[2d] frame 300/986
+[2d] frame 600/986
+[2d] frame 900/986
+[2d] DONE work-1206-2100/out/git-switch-local-changes-overwritten-stash-facebook.mp4 (32.8s) voice 26s + video 24s = 50s total
+{"mp4": "work-1206-2100/out/git-switch-local-changes-overwritten-stash-facebook.mp4", "cover": "work-1206-2100/out/git-switch-local-changes-overwritten-stash-facebook-cover.jpg", "credits": "work-1206-2100/out/git-switch-local-changes-overwritten-stash-facebook-credits.txt", "duration": 32.85, "seconds": 50}
+{
+ "video": "1080x1920 h264 32.1s",
+ "audio_stream": true,
+ "duration_ok_25_40": true,
+ "mean_volume_db": -16.2,
+ "pause_rms_db_max": -180.0,
+ "voice_only": true,
+ "whisper_full": "You try to switch branches and get just aborts. You have unsaved edits to a file. The other branch also changed. Git will not overwrite them. You run Git switch, fix login, error. Your local changes would be overwritten, aborting. Stash your changes first, then switch again. It switches and your edits wait safely in the stash. Before switching, do you stash or make a work in progress commit? Comment your answer. Follow K4 coding for Part 13.",
+ "full_match_ratio": 0.975,
+ "lines_to_redo": [
+  {
+   "id": "hook",
+   "ratio": 0.74,
+  },
+  {
+   "id": "term_broken",
+   "ratio": 0.4,
+  },
+  {
+   "id": "follow",
+   "ratio": 0.71,
+  }
+ ],
+ "script_match_ratio": 0.885,
+ "badge_frames": 962,
+ "badge_worst_diff": 3.8,
+ "badge_every_frame": true,
+ "terminal_segment": true,
+ "terminal_required": true,
+ "terminal_max_cols": 33,
+ "terminal_wrap_ok_34": true,
+ "terminal_layout_ok": true,
+ "terminal_frames": [
+  {
+   "id": "term_broken",
+   "t": 11.77,
+   "badge_diff": 3.2,
+   "badge_ok": true,
+   "window_drawn": true,
+   "right_margin_clear": true
+  },
+  {
+   "id": "term_error",
+   "t": 15.87,
+   "badge_diff": 3.4,
+   "badge_ok": true,
+   "window_drawn": true,
+   "right_margin_clear": true
+  },
+  {
+   "id": "term_fix",
+   "t": 18.79,
+   "badge_diff": 3.2,
+   "badge_ok": true,
+   "window_drawn": true,
+   "right_margin_clear": true
+  },
+  {
+   "id": "term_success",
+   "t": 22.41,
+   "badge_diff": 3.3,
+   "badge_ok": true,
+   "window_drawn": true,
+   "right_margin_clear": true
+  }
+ ],
+ "terminal_frames_ok": true,
+ "no_illustrative_text": true,
+ "no_photo_lint_errors": [],
+ "engine_image_opens": 1,
+ "no_photos": true,
+ "PASS": false
+}

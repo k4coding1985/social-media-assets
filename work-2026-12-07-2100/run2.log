@@ -1,0 +1,142 @@
+[2d] chatterbox loaded 9s
+[2d] tts 4.1s audio in 13s: Your most expensive products query puts the cheap 
+[2d] tts 6.9s audio in 17s: Price is stored as text, so the database compares 
+[2d] voice 34.4s ready in 44s
+[2d] preview frames -> work-2026-12-07-2100/out/preview-instagram
+[2d] frame 0/1033
+[2d] frame 300/1033
+[2d] frame 600/1033
+[2d] frame 900/1033
+[2d] DONE work-2026-12-07-2100/out/sql-order-by-text-column-sorts-numbers-cast-integer.mp4 (34.4s) voice 44s + video 27s = 71s total
+{"mp4": "work-2026-12-07-2100/out/sql-order-by-text-column-sorts-numbers-cast-integer.mp4", "cover": "work-2026-12-07-2100/out/sql-order-by-text-column-sorts-numbers-cast-integer-cover.jpg", "credits": "work-2026-12-07-2100/out/sql-order-by-text-column-sorts-numbers-cast-integer-credits.txt", "duration": 34.41, "seconds": 71}
+[2d] chatterbox loaded 8s
+[2d] tts 4.9s audio in 14s: Sorting prices and the cheapest item lands on top?
+[2d] voice 35.1s ready in 26s
+[2d] preview frames -> work-2026-12-07-2100/out/preview-facebook
+[2d] frame 0/1053
+[2d] frame 300/1053
+[2d] frame 600/1053
+[2d] frame 900/1053
+[2d] DONE work-2026-12-07-2100/out/sql-order-by-text-column-sorts-numbers-cast-integer-facebook.mp4 (35.1s) voice 26s + video 25s = 52s total
+{"mp4": "work-2026-12-07-2100/out/sql-order-by-text-column-sorts-numbers-cast-integer-facebook.mp4", "cover": "work-2026-12-07-2100/out/sql-order-by-text-column-sorts-numbers-cast-integer-facebook-cover.jpg", "credits": "work-2026-12-07-2100/out/sql-order-by-text-column-sorts-numbers-cast-integer-facebook-credits.txt", "duration": 35.08, "seconds": 52}
+{
+ "video": "1080x1920 h264 34.4s",
+ "audio_stream": true,
+ "duration_ok_25_40": true,
+ "mean_volume_db": -15.8,
+ "pause_rms_db_max": -179.3,
+ "voice_only": true,
+ "whisper_full": "Your most expensive products query puts the cheap mouse on top. Price is stored as text so the database compares it character by character, not as numbers. You order by price, descending, then at three. Nine comes first and 150 lands last. Cast price as integer inside the order by. Now monitor, cable, keyboard. Real numbers, real order. For prices, do you cast in the query or change the column type? Comment your answer. Follow K4 coding for part 15.",
+ "full_match_ratio": 0.951,
+ "lines_to_redo": [],
+ "script_match_ratio": 0.969,
+ "badge_frames": 1033,
+ "badge_worst_diff": 3.7,
+ "badge_every_frame": true,
+ "terminal_segment": true,
+ "terminal_required": true,
+ "terminal_max_cols": 31,
+ "terminal_wrap_ok_34": true,
+ "terminal_layout_ok": true,
+ "terminal_frames": [
+  {
+   "id": "term_broken",
+   "t": 13.89,
+   "badge_diff": 3.1,
+   "badge_ok": true,
+   "window_drawn": true,
+   "right_margin_clear": true
+  },
+  {
+   "id": "term_error",
+   "t": 17.16,
+   "badge_diff": 3.4,
+   "badge_ok": true,
+   "window_drawn": true,
+   "right_margin_clear": true
+  },
+  {
+   "id": "term_fix",
+   "t": 20.84,
+   "badge_diff": 3.2,
+   "badge_ok": true,
+   "window_drawn": true,
+   "right_margin_clear": true
+  },
+  {
+   "id": "term_success",
+   "t": 25.2,
+   "badge_diff": 3.2,
+   "badge_ok": true,
+   "window_drawn": true,
+   "right_margin_clear": true
+  }
+ ],
+ "terminal_frames_ok": true,
+ "no_illustrative_text": true,
+ "no_photo_lint_errors": [],
+ "engine_image_opens": 1,
+ "no_photos": true,
+ "PASS": true
+}
+{
+ "video": "1080x1920 h264 35.1s",
+ "audio_stream": true,
+ "duration_ok_25_40": true,
+ "mean_volume_db": -15.9,
+ "pause_rms_db_max": -180.0,
+ "voice_only": true,
+ "whisper_full": "Sorting prices and the cheapest item lands on top, here is why. Price is stored as text, so the database compares it character by character, not as numbers. You order by price, descending, limit 3. 9 comes first, and 150 lands last. Cast price as integer inside the order by. Now monitor, cable, keyboard. Real numbers, real order. For prices, do you cast in the query or change the column type? Comment your answer. Follow K4 coding for Part 15.",
+ "full_match_ratio": 0.969,
+ "lines_to_redo": [],
+ "script_match_ratio": 0.969,
+ "badge_frames": 1053,
+ "badge_worst_diff": 3.8,
+ "badge_every_frame": true,
+ "terminal_segment": true,
+ "terminal_required": true,
+ "terminal_max_cols": 31,
+ "terminal_wrap_ok_34": true,
+ "terminal_layout_ok": true,
+ "terminal_frames": [
+  {
+   "id": "term_broken",
+   "t": 14.57,
+   "badge_diff": 3.2,
+   "badge_ok": true,
+   "window_drawn": true,
+   "right_margin_clear": true
+  },
+  {
+   "id": "term_error",
+   "t": 17.83,
+   "badge_diff": 3.4,
+   "badge_ok": true,
+   "window_drawn": true,
+   "right_margin_clear": true
+  },
+  {
+   "id": "term_fix",
+   "t": 21.52,
+   "badge_diff": 3.2,
+   "badge_ok": true,
+   "window_drawn": true,
+   "right_margin_clear": true
+  },
+  {
+   "id": "term_success",
+   "t": 25.88,
+   "badge_diff": 3.2,
+   "badge_ok": true,
+   "window_drawn": true,
+   "right_margin_clear": true
+  }
+ ],
+ "terminal_frames_ok": true,
+ "no_illustrative_text": true,
+ "no_photo_lint_errors": [],
+ "engine_image_opens": 1,
+ "no_photos": true,
+ "PASS": true
+}
+ALL OK in 159s

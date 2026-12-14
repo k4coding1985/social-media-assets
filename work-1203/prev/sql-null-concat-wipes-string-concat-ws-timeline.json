@@ -1,0 +1,115 @@
+{
+ "total": 38.27279166666667,
+ "lines": [
+  {
+   "id": "hook",
+   "start": 0.15,
+   "end": 4.944,
+   "voice": "One missing middle name, and the whole full name comes back null.",
+   "caption": "One missing middle name, and the whole full name comes back NULL."
+  },
+  {
+   "id": "why",
+   "start": 5.164,
+   "end": 12.181,
+   "voice": "In SQL, text joined to a null with double pipes becomes null. One empty column wipes it all.",
+   "caption": "In SQL, text joined to a NULL with || becomes NULL. One empty column wipes it all."
+  },
+  {
+   "id": "term_broken",
+   "start": 12.401,
+   "end": 16.084,
+   "voice": "You join first, middle and last name with pipes.",
+   "caption": "You join first, middle and last name with pipes."
+  },
+  {
+   "id": "term_error",
+   "start": 16.304,
+   "end": 20.728,
+   "voice": "Ana Roy has no middle name, so her row is null.",
+   "caption": "Ana Roy has no middle name, so her row is NULL."
+  },
+  {
+   "id": "term_fix",
+   "start": 20.948,
+   "end": 24.261,
+   "voice": "Switch to concat with separator. It skips nulls.",
+   "caption": "Switch to concat_ws. It skips NULLs."
+  },
+  {
+   "id": "term_success",
+   "start": 24.481,
+   "end": 28.535,
+   "voice": "Now Ana Roy shows up, and every name is complete.",
+   "caption": "Now Ana Roy shows up, and every name is complete."
+  },
+  {
+   "id": "bait",
+   "start": 28.755,
+   "end": 34.29,
+   "voice": "For null columns, do you use coalesce, or concat with separator? Comment your answer.",
+   "caption": "For NULL columns, do you use COALESCE or concat_ws? Comment your answer."
+  },
+  {
+   "id": "follow",
+   "start": 34.51,
+   "end": 37.453,
+   "voice": "Follow K four coding for part twelve.",
+   "caption": "Follow K4Coding for part 12."
+  }
+ ],
+ "terminal": [
+  {
+   "id": "term_broken",
+   "phase": "broken",
+   "x0": 40,
+   "y0": 592,
+   "x1": 1032,
+   "y1": 936,
+   "text_x1": 781,
+   "max_cols": 30,
+   "rows": 5,
+   "start": 12.341,
+   "end": 16.244
+  },
+  {
+   "id": "term_error",
+   "phase": "error",
+   "x0": 40,
+   "y0": 592,
+   "x1": 1032,
+   "y1": 936,
+   "text_x1": 781,
+   "max_cols": 30,
+   "rows": 5,
+   "start": 16.244,
+   "end": 20.888
+  },
+  {
+   "id": "term_fix",
+   "phase": "fix",
+   "x0": 40,
+   "y0": 592,
+   "x1": 1032,
+   "y1": 936,
+   "text_x1": 802,
+   "max_cols": 31,
+   "rows": 5,
+   "start": 20.888,
+   "end": 24.421
+  },
+  {
+   "id": "term_success",
+   "phase": "success",
+   "x0": 40,
+   "y0": 592,
+   "x1": 1032,
+   "y1": 936,
+   "text_x1": 802,
+   "max_cols": 31,
+   "rows": 5,
+   "start": 24.421,
+   "end": 28.695
+  }
+ ]
+}

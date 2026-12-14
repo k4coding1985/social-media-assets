@@ -1,0 +1,143 @@
+[2d] chatterbox loaded 7s
+[2d] tts 3.7s audio in 10s: You try to switch branches, and the switch just ab
+[2d] tts 3.1s audio in 8s: You try to switch to the fix login branch.
+[2d] tts 2.8s audio in 7s: Follow K four coding for part thirteen.
+[2d] voice 32.8s ready in 36s
+[2d] preview frames -> work-1206-2100/out/preview-instagram
+[2d] frame 0/984
+[2d] frame 300/984
+[2d] frame 600/984
+[2d] frame 900/984
+[2d] DONE work-1206-2100/out/git-switch-local-changes-overwritten-stash.mp4 (32.8s) voice 36s + video 24s = 60s total
+{"mp4": "work-1206-2100/out/git-switch-local-changes-overwritten-stash.mp4", "cover": "work-1206-2100/out/git-switch-local-changes-overwritten-stash-cover.jpg", "credits": "work-1206-2100/out/git-switch-local-changes-overwritten-stash-credits.txt", "duration": 32.78, "seconds": 60}
+[2d] chatterbox loaded 7s
+[2d] tts 3.7s audio in 10s: Git blocked your branch switch. Here is the safe f
+[2d] voice 33.0s ready in 21s
+[2d] preview frames -> work-1206-2100/out/preview-facebook
+[2d] frame 0/991
+[2d] frame 300/991
+[2d] frame 600/991
+[2d] frame 900/991
+[2d] DONE work-1206-2100/out/git-switch-local-changes-overwritten-stash-facebook.mp4 (33.0s) voice 21s + video 21s = 43s total
+{"mp4": "work-1206-2100/out/git-switch-local-changes-overwritten-stash-facebook.mp4", "cover": "work-1206-2100/out/git-switch-local-changes-overwritten-stash-facebook-cover.jpg", "credits": "work-1206-2100/out/git-switch-local-changes-overwritten-stash-facebook-credits.txt", "duration": 33.03, "seconds": 43}
+{
+ "video": "1080x1920 h264 32.8s",
+ "audio_stream": true,
+ "duration_ok_25_40": true,
+ "mean_volume_db": -16.4,
+ "pause_rms_db_max": -180.0,
+ "voice_only": true,
+ "whisper_full": "You try to switch branches and the switch just aborts. You have unsaved edits to a file. The other branch also changed. Git will not overwrite them. You try to switch to the fixed login branch. Error. Your local changes would be overwritten, aborting. Stash your changes first, then switch again. It switches and your edits wait safely in the stash. Before switching, do you stash or make a work in progress commit? Comment your answer. Follow K4 coding for Part 13.",
+ "full_match_ratio": 0.976,
+ "lines_to_redo": [],
+ "script_match_ratio": 0.958,
+ "badge_frames": 984,
+ "badge_worst_diff": 3.8,
+ "badge_every_frame": true,
+ "terminal_segment": true,
+ "terminal_required": true,
+ "terminal_max_cols": 33,
+ "terminal_wrap_ok_34": true,
+ "terminal_layout_ok": true,
+ "terminal_frames": [
+  {
+   "id": "term_broken",
+   "t": 12.36,
+   "badge_diff": 3.1,
+   "badge_ok": true,
+   "window_drawn": true,
+   "right_margin_clear": true
+  },
+  {
+   "id": "term_error",
+   "t": 16.46,
+   "badge_diff": 3.5,
+   "badge_ok": true,
+   "window_drawn": true,
+   "right_margin_clear": true
+  },
+  {
+   "id": "term_fix",
+   "t": 19.38,
+   "badge_diff": 3.2,
+   "badge_ok": true,
+   "window_drawn": true,
+   "right_margin_clear": true
+  },
+  {
+   "id": "term_success",
+   "t": 22.99,
+   "badge_diff": 3.2,
+   "badge_ok": true,
+   "window_drawn": true,
+   "right_margin_clear": true
+  }
+ ],
+ "terminal_frames_ok": true,
+ "no_illustrative_text": true,
+ "no_photo_lint_errors": [],
+ "engine_image_opens": 1,
+ "no_photos": true,
+ "PASS": true
+}
+{
+ "video": "1080x1920 h264 33.0s",
+ "audio_stream": true,
+ "duration_ok_25_40": true,
+ "mean_volume_db": -16.2,
+ "pause_rms_db_max": -180.0,
+ "voice_only": true,
+ "whisper_full": "Get blocked your branch switch. Here is the safe fix. You have unsaved edits to a file. The other branch also changed. Get will not overwrite them. You try to switch to the fix login branch. Error. Your local changes would be overwritten, aborting. Stash your changes first, then switch again. It switches and your edits wait safely in the stash. Before switching, do you stash or make a work in progress commit? Comment your answer. Follow K4 coding for part 13.",
+ "full_match_ratio": 0.964,
+ "lines_to_redo": [],
+ "script_match_ratio": 0.945,
+ "badge_frames": 991,
+ "badge_worst_diff": 3.8,
+ "badge_every_frame": true,
+ "terminal_segment": true,
+ "terminal_required": true,
+ "terminal_max_cols": 33,
+ "terminal_wrap_ok_34": true,
+ "terminal_layout_ok": true,
+ "terminal_frames": [
+  {
+   "id": "term_broken",
+   "t": 12.6,
+   "badge_diff": 3.1,
+   "badge_ok": true,
+   "window_drawn": true,
+   "right_margin_clear": true
+  },
+  {
+   "id": "term_error",
+   "t": 16.7,
+   "badge_diff": 3.5,
+   "badge_ok": true,
+   "window_drawn": true,
+   "right_margin_clear": true
+  },
+  {
+   "id": "term_fix",
+   "t": 19.62,
+   "badge_diff": 3.2,
+   "badge_ok": true,
+   "window_drawn": true,
+   "right_margin_clear": true
+  },
+  {
+   "id": "term_success",
+   "t": 23.24,
+   "badge_diff": 3.2,
+   "badge_ok": true,
+   "window_drawn": true,
+   "right_margin_clear": true
+  }
+ ],
+ "terminal_frames_ok": true,
+ "no_illustrative_text": true,
+ "no_photo_lint_errors": [],
+ "engine_image_opens": 1,
+ "no_photos": true,
+ "PASS": true
+}
+ALL OK in 131s

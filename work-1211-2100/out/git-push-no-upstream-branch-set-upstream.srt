@@ -1,0 +1,71 @@
+1
+00:00:00,150 --> 00:00:01,332
+Git push failed,
+
+2
+00:00:01,332 --> 00:00:02,722
+no upstream branch?
+
+3
+00:00:02,942 --> 00:00:03,940
+A new branch has
+
+4
+00:00:03,940 --> 00:00:04,704
+no upstream,
+
+5
+00:00:04,704 --> 00:00:05,937
+so push doesn't know
+
+6
+00:00:05,937 --> 00:00:06,994
+where to send it.
+
+7
+00:00:07,214 --> 00:00:08,218
+You run git push
+
+8
+00:00:08,218 --> 00:00:09,340
+on the new branch.
+
+9
+00:00:09,560 --> 00:00:11,333
+Fatal: the current branch
+
+10
+00:00:11,333 --> 00:00:12,493
+has no upstream.
+
+11
+00:00:12,713 --> 00:00:15,230
+git push --set-upstream origin main
+
+12
+00:00:15,450 --> 00:00:16,414
+It's pushed,
+
+13
+00:00:16,414 --> 00:00:18,860
+and main now tracks origin/main.
+
+14
+00:00:19,080 --> 00:00:20,620
+Set the upstream once,
+
+15
+00:00:20,620 --> 00:00:21,692
+or turn on auto
+
+16
+00:00:21,692 --> 00:00:22,630
+setup remote?
+
+17
+00:00:22,630 --> 00:00:24,036
+Comment your answer.
+
+18
+00:00:24,256 --> 00:00:26,605
+Follow K4Coding for part 16.

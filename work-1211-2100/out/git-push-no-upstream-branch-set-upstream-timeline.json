@@ -1,0 +1,115 @@
+{
+ "total": 27.425291666666666,
+ "lines": [
+  {
+   "id": "hook",
+   "start": 0.15,
+   "end": 2.722,
+   "voice": "Git push failed, no upstream branch?",
+   "caption": "Git push failed, no upstream branch?"
+  },
+  {
+   "id": "why",
+   "start": 2.942,
+   "end": 6.994,
+   "voice": "A new branch has no upstream, so push does not know where to send it.",
+   "caption": "A new branch has no upstream, so push doesn't know where to send it."
+  },
+  {
+   "id": "term_broken",
+   "start": 7.214,
+   "end": 9.34,
+   "voice": "You run git push on the new branch.",
+   "caption": "You run git push on the new branch."
+  },
+  {
+   "id": "term_error",
+   "start": 9.56,
+   "end": 12.493,
+   "voice": "Fatal, the current branch has no upstream.",
+   "caption": "Fatal: the current branch has no upstream."
+  },
+  {
+   "id": "term_fix",
+   "start": 12.713,
+   "end": 15.23,
+   "voice": "Push with set upstream origin main.",
+   "caption": "git push --set-upstream origin main"
+  },
+  {
+   "id": "term_success",
+   "start": 15.45,
+   "end": 18.86,
+   "voice": "It is pushed, and main now tracks origin main.",
+   "caption": "It's pushed, and main now tracks origin/main."
+  },
+  {
+   "id": "bait",
+   "start": 19.08,
+   "end": 24.036,
+   "voice": "Set the upstream once, or turn on auto setup remote? Comment your answer.",
+   "caption": "Set the upstream once, or turn on auto setup remote? Comment your answer."
+  },
+  {
+   "id": "follow",
+   "start": 24.256,
+   "end": 26.605,
+   "voice": "Follow K four coding for part sixteen.",
+   "caption": "Follow K4Coding for part 16."
+  }
+ ],
+ "terminal": [
+  {
+   "id": "term_broken",
+   "phase": "broken",
+   "x0": 40,
+   "y0": 563,
+   "x1": 1032,
+   "y1": 1003,
+   "text_x1": 306,
+   "max_cols": 8,
+   "rows": 7,
+   "start": 7.154,
+   "end": 9.5
+  },
+  {
+   "id": "term_error",
+   "phase": "error",
+   "x0": 40,
+   "y0": 604,
+   "x1": 1032,
+   "y1": 1044,
+   "text_x1": 802,
+   "max_cols": 34,
+   "rows": 7,
+   "start": 9.5,
+   "end": 12.653
+  },
+  {
+   "id": "term_fix",
+   "phase": "fix",
+   "x0": 40,
+   "y0": 633,
+   "x1": 1032,
+   "y1": 1025,
+   "text_x1": 824,
+   "max_cols": 32,
+   "rows": 6,
+   "start": 12.653,
+   "end": 15.39
+  },
+  {
+   "id": "term_success",
+   "phase": "success",
+   "x0": 40,
+   "y0": 577,
+   "x1": 1032,
+   "y1": 969,
+   "text_x1": 824,
+   "max_cols": 33,
+   "rows": 6,
+   "start": 15.39,
+   "end": 19.02
+  }
+ ]
+}

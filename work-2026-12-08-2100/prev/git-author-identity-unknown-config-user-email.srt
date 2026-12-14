@@ -1,0 +1,91 @@
+1
+00:00:00,150 --> 00:00:01,428
+Your very first git
+
+2
+00:00:01,428 --> 00:00:02,707
+commit just failed.
+
+3
+00:00:02,707 --> 00:00:03,346
+Git says:
+
+4
+00:00:03,346 --> 00:00:04,944
+Author identity unknown.
+
+5
+00:00:05,164 --> 00:00:06,837
+Every commit stores a
+
+6
+00:00:06,837 --> 00:00:08,282
+name and an email.
+
+7
+00:00:08,282 --> 00:00:09,728
+On a fresh machine
+
+8
+00:00:09,728 --> 00:00:11,021
+Git has neither,
+
+9
+00:00:11,021 --> 00:00:12,922
+so it refuses to commit.
+
+10
+00:00:13,142 --> 00:00:14,613
+You run git commit
+
+11
+00:00:14,613 --> 00:00:16,084
+-m 'first commit'.
+
+12
+00:00:16,304 --> 00:00:18,133
+Fatal: "Please tell me
+
+13
+00:00:18,133 --> 00:00:19,247
+who you are."
+
+14
+00:00:19,467 --> 00:00:21,354
+Set user.name and user.email
+
+15
+00:00:21,354 --> 00:00:22,655
+once with --global,
+
+16
+00:00:22,655 --> 00:00:23,891
+then commit again.
+
+17
+00:00:24,111 --> 00:00:25,441
+Root commit created.
+
+18
+00:00:25,441 --> 00:00:26,961
+Every future commit now
+
+19
+00:00:26,961 --> 00:00:28,165
+carries your name.
+
+20
+00:00:28,385 --> 00:00:29,422
+Do you set your
+
+21
+00:00:29,422 --> 00:00:31,041
+identity globally or per
+
+22
+00:00:31,041 --> 00:00:33,179
+repository? Comment your answer.
+
+23
+00:00:33,399 --> 00:00:36,342
+Follow K4Coding for part 14.

@@ -1,0 +1,140 @@
+[2d] chatterbox loaded 9s
+[2d] tts 6.5s audio in 15s: You saved the dict as plain text. That gives singl
+[2d] tts 3.4s audio in 9s: Use json dumps instead, then run it again.
+[2d] voice 32.5s ready in 39s
+[2d] preview frames -> work-1800-bb12/out/preview-instagram
+[2d] frame 0/975
+[2d] frame 300/975
+[2d] frame 600/975
+[2d] frame 900/975
+[2d] DONE work-1800-bb12/out/python-str-dict-json-loads-double-quotes-json-dumps.mp4 (32.5s) voice 39s + video 24s = 63s total
+{"mp4": "work-1800-bb12/out/python-str-dict-json-loads-double-quotes-json-dumps.mp4", "cover": "work-1800-bb12/out/python-str-dict-json-loads-double-quotes-json-dumps-cover.jpg", "credits": "work-1800-bb12/out/python-str-dict-json-loads-double-quotes-json-dumps-credits.txt", "duration": 32.48, "seconds": 63}
+[2d] voice 33.4s ready in 0s
+[2d] preview frames -> work-1800-bb12/out/preview-facebook
+[2d] frame 0/1002
+[2d] frame 300/1002
+[2d] frame 600/1002
+[2d] frame 900/1002
+[2d] DONE work-1800-bb12/out/python-str-dict-json-loads-double-quotes-json-dumps-facebook.mp4 (33.4s) voice 0s + video 23s = 23s total
+{"mp4": "work-1800-bb12/out/python-str-dict-json-loads-double-quotes-json-dumps-facebook.mp4", "cover": "work-1800-bb12/out/python-str-dict-json-loads-double-quotes-json-dumps-facebook-cover.jpg", "credits": "work-1800-bb12/out/python-str-dict-json-loads-double-quotes-json-dumps-facebook-credits.txt", "duration": 33.37, "seconds": 23}
+{
+ "video": "1080x1920 h264 32.5s",
+ "audio_stream": true,
+ "duration_ok_25_40": true,
+ "mean_volume_db": -16.1,
+ "pause_rms_db_max": -180.0,
+ "voice_only": true,
+ "whisper_full": "Python crashes reading the JSON you just saved. Here is why. You save the dict as plain text. That gives single quotes, but JSON only allows double quotes. You run load.py. It crashes, expecting property name enclosed in double quotes. Use JSON dumps instead, then run it again. Now it loads cleanly and you get the dict back. Bad JSON in your app. Do you fix the the writer or patch the reader, comment your answer. Follow K-4 Coding for Part 13.",
+ "full_match_ratio": 0.964,
+ "lines_to_redo": [],
+ "script_match_ratio": 0.958,
+ "badge_frames": 975,
+ "badge_worst_diff": 3.7,
+ "badge_every_frame": true,
+ "terminal_segment": true,
+ "terminal_required": true,
+ "terminal_max_cols": 34,
+ "terminal_wrap_ok_34": true,
+ "terminal_layout_ok": true,
+ "terminal_frames": [
+  {
+   "id": "term_broken",
+   "t": 12.85,
+   "badge_diff": 3.1,
+   "badge_ok": true,
+   "window_drawn": true,
+   "right_margin_clear": true
+  },
+  {
+   "id": "term_error",
+   "t": 17.0,
+   "badge_diff": 3.5,
+   "badge_ok": true,
+   "window_drawn": true,
+   "right_margin_clear": true
+  },
+  {
+   "id": "term_fix",
+   "t": 20.44,
+   "badge_diff": 3.2,
+   "badge_ok": true,
+   "window_drawn": true,
+   "right_margin_clear": true
+  },
+  {
+   "id": "term_success",
+   "t": 23.67,
+   "badge_diff": 3.2,
+   "badge_ok": true,
+   "window_drawn": true,
+   "right_margin_clear": true
+  }
+ ],
+ "terminal_frames_ok": true,
+ "no_illustrative_text": true,
+ "no_photo_lint_errors": [],
+ "engine_image_opens": 1,
+ "no_photos": true,
+ "PASS": true
+}
+{
+ "video": "1080x1920 h264 33.4s",
+ "audio_stream": true,
+ "duration_ok_25_40": true,
+ "mean_volume_db": -15.9,
+ "pause_rms_db_max": -180.0,
+ "voice_only": true,
+ "whisper_full": "Expecting property name in double quotes, here is the one line fix. You save the dict as plain text. That gives single quotes, but JSON only allows double quotes. You run load.py. It crashes. Expecting property name enclosed in double quotes. Use JSON dumps instead, then run it again. Now it loads cleanly, and you get the dict back. Bad JSON in your app. Do you fix the writer or patch the reader? Comment your answer. Follow K-4 coding for Part 13.",
+ "full_match_ratio": 0.97,
+ "lines_to_redo": [],
+ "script_match_ratio": 0.959,
+ "badge_frames": 1002,
+ "badge_worst_diff": 4.4,
+ "badge_every_frame": true,
+ "terminal_segment": true,
+ "terminal_required": true,
+ "terminal_max_cols": 34,
+ "terminal_wrap_ok_34": true,
+ "terminal_layout_ok": true,
+ "terminal_frames": [
+  {
+   "id": "term_broken",
+   "t": 13.75,
+   "badge_diff": 3.1,
+   "badge_ok": true,
+   "window_drawn": true,
+   "right_margin_clear": true
+  },
+  {
+   "id": "term_error",
+   "t": 17.9,
+   "badge_diff": 3.4,
+   "badge_ok": true,
+   "window_drawn": true,
+   "right_margin_clear": true
+  },
+  {
+   "id": "term_fix",
+   "t": 21.34,
+   "badge_diff": 3.2,
+   "badge_ok": true,
+   "window_drawn": true,
+   "right_margin_clear": true
+  },
+  {
+   "id": "term_success",
+   "t": 24.57,
+   "badge_diff": 3.2,
+   "badge_ok": true,
+   "window_drawn": true,
+   "right_margin_clear": true
+  }
+ ],
+ "terminal_frames_ok": true,
+ "no_illustrative_text": true,
+ "no_photo_lint_errors": [],
+ "engine_image_opens": 1,
+ "no_photos": true,
+ "PASS": true
+}
+ALL OK in 114s

@@ -1,0 +1,146 @@
+[2d] chatterbox loaded 14s
+[2d] tts 3.0s audio in 10s: Git push failed, no upstream branch?
+[2d] tts 4.4s audio in 12s: A new branch has no upstream, so push does not kno
+[2d] tts 2.4s audio in 9s: You run git push on the new branch.
+[2d] tts 3.4s audio in 11s: Fatal, the current branch has no upstream.
+[2d] tts 2.8s audio in 11s: Push with set upstream origin main.
+[2d] tts 4.2s audio in 13s: It is pushed, and main now tracks origin main.
+[2d] tts 5.4s audio in 17s: Set the upstream once, or turn on auto setup remot
+[2d] tts 2.9s audio in 11s: Follow K four coding for part sixteen.
+[2d] voice 27.4s ready in 115s
+[2d] preview frames -> work-1211-2100/out/preview-instagram
+[2d] frame 0/823
+[2d] frame 300/823
+[2d] frame 600/823
+[2d] DONE work-1211-2100/out/git-push-no-upstream-branch-set-upstream.mp4 (27.4s) voice 115s + video 26s = 140s total
+{"mp4": "work-1211-2100/out/git-push-no-upstream-branch-set-upstream.mp4", "cover": "work-1211-2100/out/git-push-no-upstream-branch-set-upstream-cover.jpg", "credits": "work-1211-2100/out/git-push-no-upstream-branch-set-upstream-credits.txt", "duration": 27.43, "seconds": 140}
+[2d] chatterbox loaded 10s
+[2d] tts 4.3s audio in 13s: Git push said your branch has no upstream? Here is
+[2d] voice 28.7s ready in 28s
+[2d] preview frames -> work-1211-2100/out/preview-facebook
+[2d] frame 0/861
+[2d] frame 300/861
+[2d] frame 600/861
+[2d] DONE work-1211-2100/out/git-push-no-upstream-branch-set-upstream-facebook.mp4 (28.7s) voice 28s + video 24s = 53s total
+{"mp4": "work-1211-2100/out/git-push-no-upstream-branch-set-upstream-facebook.mp4", "cover": "work-1211-2100/out/git-push-no-upstream-branch-set-upstream-facebook-cover.jpg", "credits": "work-1211-2100/out/git-push-no-upstream-branch-set-upstream-facebook-credits.txt", "duration": 28.69, "seconds": 53}
+{
+ "video": "1080x1920 h264 27.4s",
+ "audio_stream": true,
+ "duration_ok_25_40": true,
+ "mean_volume_db": -15.8,
+ "pause_rms_db_max": -179.8,
+ "voice_only": true,
+ "whisper_full": "Get push failed. No upstream branch. A new branch has no upstream, so push does not know where to send it. You run get push on the new branch. Fatal. The current branch has no upstream. Push with set upstream origin main. It is pushed and main now tracks origin main. Set the upstream once, or turn on auto setup remote. Comment your answer. Follow K4 coding for part 16.",
+ "full_match_ratio": 0.972,
+ "lines_to_redo": [],
+ "script_match_ratio": 0.915,
+ "badge_frames": 823,
+ "badge_worst_diff": 3.9,
+ "badge_every_frame": true,
+ "terminal_segment": true,
+ "terminal_required": true,
+ "terminal_max_cols": 34,
+ "terminal_wrap_ok_34": true,
+ "terminal_layout_ok": true,
+ "terminal_frames": [
+  {
+   "id": "term_broken",
+   "t": 9.38,
+   "badge_diff": 3.1,
+   "badge_ok": true,
+   "window_drawn": true,
+   "right_margin_clear": true
+  },
+  {
+   "id": "term_error",
+   "t": 12.53,
+   "badge_diff": 3.4,
+   "badge_ok": true,
+   "window_drawn": true,
+   "right_margin_clear": true
+  },
+  {
+   "id": "term_fix",
+   "t": 15.27,
+   "badge_diff": 3.2,
+   "badge_ok": true,
+   "window_drawn": true,
+   "right_margin_clear": true
+  },
+  {
+   "id": "term_success",
+   "t": 18.9,
+   "badge_diff": 3.2,
+   "badge_ok": true,
+   "window_drawn": true,
+   "right_margin_clear": true
+  }
+ ],
+ "terminal_frames_ok": true,
+ "no_illustrative_text": true,
+ "no_photo_lint_errors": [],
+ "engine_image_opens": 1,
+ "no_photos": true,
+ "PASS": true
+}
+{
+ "video": "1080x1920 h264 28.7s",
+ "audio_stream": true,
+ "duration_ok_25_40": true,
+ "mean_volume_db": -15.8,
+ "pause_rms_db_max": -180.0,
+ "voice_only": true,
+ "whisper_full": "GetPush said your branch has no upstream. Here is the fix. A new branch has no upstream, so Push does not know where to send it. You run GetPush on the new branch. Fatal. The current branch has no upstream. Push with SetUpstreamOriginMain. It is pushed, and Main now tracks OriginMain. Set the upstream once, or turn on Auto Setup Remote. Comment your answer. Follow K4 coding for Part 16.",
+ "full_match_ratio": 0.905,
+ "lines_to_redo": [],
+ "script_match_ratio": 0.922,
+ "badge_frames": 861,
+ "badge_worst_diff": 3.8,
+ "badge_every_frame": true,
+ "terminal_segment": true,
+ "terminal_required": true,
+ "terminal_max_cols": 34,
+ "terminal_wrap_ok_34": true,
+ "terminal_layout_ok": true,
+ "terminal_frames": [
+  {
+   "id": "term_broken",
+   "t": 10.65,
+   "badge_diff": 3.1,
+   "badge_ok": true,
+   "window_drawn": true,
+   "right_margin_clear": true
+  },
+  {
+   "id": "term_error",
+   "t": 13.8,
+   "badge_diff": 3.5,
+   "badge_ok": true,
+   "window_drawn": true,
+   "right_margin_clear": true
+  },
+  {
+   "id": "term_fix",
+   "t": 16.54,
+   "badge_diff": 3.3,
+   "badge_ok": true,
+   "window_drawn": true,
+   "right_margin_clear": true
+  },
+  {
+   "id": "term_success",
+   "t": 20.17,
+   "badge_diff": 3.3,
+   "badge_ok": true,
+   "window_drawn": true,
+   "right_margin_clear": true
+  }
+ ],
+ "terminal_frames_ok": true,
+ "no_illustrative_text": true,
+ "no_photo_lint_errors": [],
+ "engine_image_opens": 1,
+ "no_photos": true,
+ "PASS": true
+}
+ALL OK in 273s

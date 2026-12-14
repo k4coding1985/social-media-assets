@@ -1,0 +1,175 @@
+{
+ "slug": "git-push-no-upstream-branch-set-upstream",
+ "series": "Git Mistakes #15",
+ "next": 16,
+ "handle": "@K4CODING",
+ "title": "git push: no upstream branch",
+ "hook": "GIT PUSH FAILED: NO UPSTREAM!",
+ "accent": "#FFC857",
+ "watermark": "GIT",
+ "topic_card": 0,
+ "question": "Set upstream once, or auto setup?",
+ "fact_source": "https://git-scm.com/docs/git-push (--set-upstream; push.autoSetupRemote); terminal output reproduced with git 2.47.3 on the box",
+ "voice": {
+  "ref": "/workspace/ingress/work/tts2/ref_am_michael.wav",
+  "exaggeration": 0.45,
+  "cfg_weight": 0.4,
+  "seed": 2100
+ },
+ "scenes": [
+  {
+   "id": "hook",
+   "bg": "#5A1F2B",
+   "icon": "git",
+   "motion": "popin",
+   "tags": [
+    "THE BUG"
+   ],
+   "headline": "git push: no upstream branch",
+   "sub": "fatal: The current branch main has no upstream branch.",
+   "illustration": {
+    "type": "terminal",
+    "title": "git",
+    "lines": [
+     "$ git push",
+     "fatal: The current branch",
+     "main has no upstream branch."
+    ],
+    "chips": [
+     {
+      "text": "PUSH FAILED",
+      "color": "red"
+     }
+    ]
+   },
+   "voice": "Git push failed, no upstream branch?",
+   "caption": "Git push failed, no upstream branch?"
+  },
+  {
+   "id": "why",
+   "bg": "#1F3A5F",
+   "icon": "bug",
+   "motion": "slide",
+   "tags": [
+    "WHY",
+    "GIT DOCS"
+   ],
+   "headline": "New branch tracks nothing yet",
+   "illustration": {
+    "type": "git_branch",
+    "main": "local main",
+    "branch": "no upstream",
+    "chips": [
+     {
+      "text": "NO UPSTREAM",
+      "color": "red"
+     }
+    ]
+   },
+   "voice": "A new branch has no upstream, so push does not know where to send it.",
+   "caption": "A new branch has no upstream, so push doesn't know where to send it."
+  },
+  {
+   "id": "bait",
+   "type": "question",
+   "bg": "#4A2C6B",
+   "icon": "question",
+   "tags": [
+    "YOUR TURN"
+   ],
+   "voice": "Set the upstream once, or turn on auto setup remote? Comment your answer.",
+   "caption": "Set the upstream once, or turn on auto setup remote? Comment your answer.",
+   "yes": "SET IT ONCE",
+   "no": "AUTO SETUP"
+  },
+  {
+   "id": "follow",
+   "type": "end",
+   "bg": "#12233B",
+   "icon": "follow",
+   "illustration": {
+    "type": "terminal",
+    "title": "git",
+    "lines": [
+     "$ git push",
+     "fatal: The current branch",
+     "main has no upstream branch."
+    ],
+    "chips": [
+     {
+      "text": "PUSH FAILED",
+      "color": "red"
+     }
+    ]
+   },
+   "voice": "Follow K four coding for part sixteen.",
+   "caption": "Follow K4Coding for part 16."
+  }
+ ],
+ "terminal": {
+  "after": "why",
+  "title": "my-app  \u2014  zsh  \u2014  git",
+  "broken_cmd": "git push",
+  "error_lines": [
+   "fatal: The current branch main has no upstream branch.",
+   "To push the current branch and set the remote as upstream, use",
+   "    git push --set-upstream origin main"
+  ],
+  "fix_cmd": "git push --set-upstream origin main",
+  "success_lines": [
+   "To ../remote.git",
+   " * [new branch]      main -> main",
+   "branch 'main' set up to track 'origin/main'."
+  ],
+  "beats": {
+   "broken": {
+    "headline": "Run git push",
+    "voice": "You run git push on the new branch.",
+    "caption": "You run git push on the new branch."
+   },
+   "error": {
+    "headline": "Fatal: no upstream branch",
+    "voice": "Fatal, the current branch has no upstream.",
+    "caption": "Fatal: the current branch has no upstream."
+   },
+   "fix": {
+    "headline": "Push and set upstream",
+    "voice": "Push with set upstream origin main.",
+    "caption": "git push --set-upstream origin main"
+   },
+   "success": {
+    "headline": "Pushed and tracking",
+    "voice": "It is pushed, and main now tracks origin main.",
+    "caption": "It's pushed, and main now tracks origin/main."
+   }
+  }
+ },
+ "variants": {
+  "facebook": {
+   "title": "Why git push says no upstream branch",
+   "hook": "GIT PUSH SAYS NO UPSTREAM? FIX IT.",
+   "scenes": {
+    "hook": {
+     "voice": "Git push said your branch has no upstream? Here is the fix.",
+     "caption": "Git push said your branch has no upstream? Here's the fix.",
+     "headline": "git push said no upstream branch"
+    }
+   }
+  }
+ },
+ "cover_illustration": {
+  "type": "terminal",
+  "title": "git",
+  "lines": [
+   "$ git push",
+   "fatal: The current branch",
+   "main has no upstream branch."
+  ],
+  "chips": [
+   {
+    "text": "PUSH FAILED",
+    "color": "red"
+   }
+  ]
+ }
+}

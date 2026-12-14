@@ -1,0 +1,6 @@
+Git Mistakes #16 fatal: not a git repository
+
+Graphics: built-in flat 2D vector illustrations drawn in PIL (tools/flat_illustrations.py). No photos used.
+Terminal segment: drawn with PIL (tools/terminal_panel.py), JetBrains Mono.
+Voice: Chatterbox TTS (Resemble AI, MIT), reference voice ref_am_michael. Voice only, no music.
+Fonts: Poppins, JetBrains Mono (SIL OFL 1.1).

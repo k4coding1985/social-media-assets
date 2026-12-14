@@ -1,0 +1,60 @@
+{
+ "video": "1080x1920 h264 28.7s",
+ "audio_stream": true,
+ "duration_ok_25_40": true,
+ "mean_volume_db": -15.8,
+ "pause_rms_db_max": -180.0,
+ "voice_only": true,
+ "whisper_full": "GetPush said your branch has no upstream. Here is the fix. A new branch has no upstream, so Push does not know where to send it. You run GetPush on the new branch. Fatal. The current branch has no upstream. Push with SetUpstreamOriginMain. It is pushed, and Main now tracks OriginMain. Set the upstream once, or turn on Auto Setup Remote. Comment your answer. Follow K4 coding for Part 16.",
+ "full_match_ratio": 0.905,
+ "lines_to_redo": [],
+ "script_match_ratio": 0.922,
+ "badge_frames": 861,
+ "badge_worst_diff": 3.8,
+ "badge_every_frame": true,
+ "terminal_segment": true,
+ "terminal_required": true,
+ "terminal_max_cols": 34,
+ "terminal_wrap_ok_34": true,
+ "terminal_layout_ok": true,
+ "terminal_frames": [
+  {
+   "id": "term_broken",
+   "t": 10.65,
+   "badge_diff": 3.1,
+   "badge_ok": true,
+   "window_drawn": true,
+   "right_margin_clear": true
+  },
+  {
+   "id": "term_error",
+   "t": 13.8,
+   "badge_diff": 3.5,
+   "badge_ok": true,
+   "window_drawn": true,
+   "right_margin_clear": true
+  },
+  {
+   "id": "term_fix",
+   "t": 16.54,
+   "badge_diff": 3.3,
+   "badge_ok": true,
+   "window_drawn": true,
+   "right_margin_clear": true
+  },
+  {
+   "id": "term_success",
+   "t": 20.17,
+   "badge_diff": 3.3,
+   "badge_ok": true,
+   "window_drawn": true,
+   "right_margin_clear": true
+  }
+ ],
+ "terminal_frames_ok": true,
+ "no_illustrative_text": true,
+ "no_photo_lint_errors": [],
+ "engine_image_opens": 1,
+ "no_photos": true,
+ "PASS": true
+}

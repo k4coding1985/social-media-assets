@@ -1,0 +1,148 @@
+[2d] chatterbox loaded 14s
+[2d] tts 4.2s audio in 12s: Two identical arrays, and triple equals says false
+[2d] tts 7.2s audio in 16s: Triple equals checks if both sides are the same ar
+[2d] tts 2.6s audio in 7s: You compare a with a new array.
+[2d] tts 3.8s audio in 10s: It prints false, though both hold one and two.
+[2d] tts 3.0s audio in 8s: Check the length, then compare every item.
+[2d] tts 4.3s audio in 12s: Now it prints true, because the values match.
+[2d] tts 6.6s audio in 15s: Do you compare arrays with triple equals, or item 
+[2d] tts 2.9s audio in 8s: Follow K four coding for part seventeen.
+[2d] voice 34.4s ready in 109s
+[2d] preview frames -> work-1211-1800/out/preview-instagram
+[2d] frame 0/1033
+[2d] frame 300/1033
+[2d] frame 600/1033
+[2d] frame 900/1033
+[2d] DONE work-1211-1800/out/javascript-array-equality-reference-compare-items.mp4 (34.4s) voice 109s + video 27s = 136s total
+{"mp4": "work-1211-1800/out/javascript-array-equality-reference-compare-items.mp4", "cover": "work-1211-1800/out/javascript-array-equality-reference-compare-items-cover.jpg", "credits": "work-1211-1800/out/javascript-array-equality-reference-compare-items-credits.txt", "duration": 34.41, "seconds": 136}
+[2d] chatterbox loaded 9s
+[2d] tts 5.9s audio in 14s: JavaScript said two identical arrays are not equal
+[2d] voice 36.0s ready in 29s
+[2d] preview frames -> work-1211-1800/out/preview-facebook
+[2d] frame 0/1081
+[2d] frame 300/1081
+[2d] frame 600/1081
+[2d] frame 900/1081
+[2d] DONE work-1211-1800/out/javascript-array-equality-reference-compare-items-facebook.mp4 (36.0s) voice 29s + video 27s = 55s total
+{"mp4": "work-1211-1800/out/javascript-array-equality-reference-compare-items-facebook.mp4", "cover": "work-1211-1800/out/javascript-array-equality-reference-compare-items-facebook-cover.jpg", "credits": "work-1211-1800/out/javascript-array-equality-reference-compare-items-facebook-credits.txt", "duration": 36.03, "seconds": 55}
+{
+ "video": "1080x1920 h264 34.4s",
+ "audio_stream": true,
+ "duration_ok_25_40": true,
+ "mean_volume_db": -16.0,
+ "pause_rms_db_max": -180.0,
+ "voice_only": true,
+ "whisper_full": "Two identical arrays, and triple equals says false, triple equals checks, if both sides are the same array object, not if the values match. You compare A with a new array. It prints false, though both hold one and two. Check the length, then compare every item. Now it prints true, because the values match. Do you compare arrays with triple equals or item by item? Comment your answer. Follow K-4 Coding for Part 17.",
+ "full_match_ratio": 1.0,
+ "lines_to_redo": [],
+ "script_match_ratio": 0.987,
+ "badge_frames": 1033,
+ "badge_worst_diff": 3.8,
+ "badge_every_frame": true,
+ "terminal_segment": true,
+ "terminal_required": true,
+ "terminal_max_cols": 31,
+ "terminal_wrap_ok_34": true,
+ "terminal_layout_ok": true,
+ "terminal_frames": [
+  {
+   "id": "term_broken",
+   "t": 13.47,
+   "badge_diff": 3.1,
+   "badge_ok": true,
+   "window_drawn": true,
+   "right_margin_clear": true
+  },
+  {
+   "id": "term_error",
+   "t": 17.25,
+   "badge_diff": 3.4,
+   "badge_ok": true,
+   "window_drawn": true,
+   "right_margin_clear": true
+  },
+  {
+   "id": "term_fix",
+   "t": 20.25,
+   "badge_diff": 3.2,
+   "badge_ok": true,
+   "window_drawn": true,
+   "right_margin_clear": true
+  },
+  {
+   "id": "term_success",
+   "t": 24.34,
+   "badge_diff": 3.2,
+   "badge_ok": true,
+   "window_drawn": true,
+   "right_margin_clear": true
+  }
+ ],
+ "terminal_frames_ok": true,
+ "no_illustrative_text": true,
+ "no_photo_lint_errors": [],
+ "engine_image_opens": 1,
+ "no_photos": true,
+ "PASS": true
+}
+{
+ "video": "1080x1920 h264 36.0s",
+ "audio_stream": true,
+ "duration_ok_25_40": true,
+ "mean_volume_db": -16.2,
+ "pause_rms_db_max": -180.0,
+ "voice_only": true,
+ "whisper_full": "JavaScript said two identical arrays are not equal. Here is the fix, triple equals checks, if both sides are the same array object, not if the values match. You compare a with a new array. It prints false, though both hold one and two. Check the length, then compare every item. Now it prints true because the values match. Do you compare arrays with triple equals or item by item? Comment your answer. Follow K4 Coding for Part 17.",
+ "full_match_ratio": 1.0,
+ "lines_to_redo": [],
+ "script_match_ratio": 0.988,
+ "badge_frames": 1081,
+ "badge_worst_diff": 3.7,
+ "badge_every_frame": true,
+ "terminal_segment": true,
+ "terminal_required": true,
+ "terminal_max_cols": 31,
+ "terminal_wrap_ok_34": true,
+ "terminal_layout_ok": true,
+ "terminal_frames": [
+  {
+   "id": "term_broken",
+   "t": 15.09,
+   "badge_diff": 3.2,
+   "badge_ok": true,
+   "window_drawn": true,
+   "right_margin_clear": true
+  },
+  {
+   "id": "term_error",
+   "t": 18.87,
+   "badge_diff": 3.4,
+   "badge_ok": true,
+   "window_drawn": true,
+   "right_margin_clear": true
+  },
+  {
+   "id": "term_fix",
+   "t": 21.87,
+   "badge_diff": 3.2,
+   "badge_ok": true,
+   "window_drawn": true,
+   "right_margin_clear": true
+  },
+  {
+   "id": "term_success",
+   "t": 25.96,
+   "badge_diff": 3.2,
+   "badge_ok": true,
+   "window_drawn": true,
+   "right_margin_clear": true
+  }
+ ],
+ "terminal_frames_ok": true,
+ "no_illustrative_text": true,
+ "no_photo_lint_errors": [],
+ "engine_image_opens": 1,
+ "no_photos": true,
+ "PASS": true
+}
+ALL OK in 264s

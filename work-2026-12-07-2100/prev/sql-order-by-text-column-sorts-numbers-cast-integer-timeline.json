@@ -1,0 +1,115 @@
+{
+ "total": 34.93954166666666,
+ "lines": [
+  {
+   "id": "hook",
+   "start": 0.15,
+   "end": 4.204,
+   "voice": "Your top prices query says nine beats one hundred fifty.",
+   "caption": "Your top prices query says 9 beats 150."
+  },
+  {
+   "id": "why",
+   "start": 4.424,
+   "end": 10.7,
+   "voice": "The price column is text, so the database compares characters, not numbers. Nine sorts after one.",
+   "caption": "The price column is TEXT, so the database compares characters, not numbers. '9' sorts after '1'."
+  },
+  {
+   "id": "term_broken",
+   "start": 10.92,
+   "end": 13.862,
+   "voice": "You order by price, descending, limit three.",
+   "caption": "You ORDER BY price DESC LIMIT 3."
+  },
+  {
+   "id": "term_error",
+   "start": 14.082,
+   "end": 17.395,
+   "voice": "Nine comes first, and one fifty lands last.",
+   "caption": "9 comes first, and 150 lands last."
+  },
+  {
+   "id": "term_fix",
+   "start": 17.615,
+   "end": 20.928,
+   "voice": "Cast price as integer inside the order by.",
+   "caption": "CAST(price AS INTEGER) inside the ORDER BY."
+  },
+  {
+   "id": "term_success",
+   "start": 21.148,
+   "end": 24.461,
+   "voice": "Now monitor, cable, keyboard. Real numbers, real order.",
+   "caption": "Now monitor, cable, keyboard. Real numbers, real order."
+  },
+  {
+   "id": "bait",
+   "start": 24.681,
+   "end": 30.957,
+   "voice": "For prices, do you cast in the query, or change the column type? Comment your answer.",
+   "caption": "For prices, do you CAST in the query, or change the column type? Comment your answer."
+  },
+  {
+   "id": "follow",
+   "start": 31.177,
+   "end": 34.12,
+   "voice": "Follow K four coding for part fifteen.",
+   "caption": "Follow K4Coding for part 15."
+  }
+ ],
+ "terminal": [
+  {
+   "id": "term_broken",
+   "phase": "broken",
+   "x0": 40,
+   "y0": 592,
+   "x1": 1032,
+   "y1": 936,
+   "text_x1": 737,
+   "max_cols": 28,
+   "rows": 5,
+   "start": 10.86,
+   "end": 14.022
+  },
+  {
+   "id": "term_error",
+   "phase": "error",
+   "x0": 40,
+   "y0": 592,
+   "x1": 1032,
+   "y1": 936,
+   "text_x1": 737,
+   "max_cols": 28,
+   "rows": 5,
+   "start": 14.022,
+   "end": 17.555
+  },
+  {
+   "id": "term_fix",
+   "phase": "fix",
+   "x0": 40,
+   "y0": 577,
+   "x1": 1032,
+   "y1": 969,
+   "text_x1": 802,
+   "max_cols": 31,
+   "rows": 6,
+   "start": 17.555,
+   "end": 21.088
+  },
+  {
+   "id": "term_success",
+   "phase": "success",
+   "x0": 40,
+   "y0": 577,
+   "x1": 1032,
+   "y1": 969,
+   "text_x1": 802,
+   "max_cols": 31,
+   "rows": 6,
+   "start": 21.088,
+   "end": 24.621
+  }
+ ]
+}

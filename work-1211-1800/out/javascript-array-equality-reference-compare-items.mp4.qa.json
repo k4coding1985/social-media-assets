@@ -1,0 +1,60 @@
+{
+ "video": "1080x1920 h264 26.2s",
+ "audio_stream": true,
+ "duration_ok_25_40": true,
+ "mean_volume_db": -15.9,
+ "pause_rms_db_max": -180.0,
+ "voice_only": true,
+ "whisper_full": "2 identical arrays and triple equals says false? Arrays compare by reference, not by their values. You compare A with a new array. False, though both hold 1 and 2. Check the length, then compare every item. Now, it prints true. Compare arrays with triple equals, or item by item. Comment your answer. Follow K4 coding for Part 17.",
+ "full_match_ratio": 1.0,
+ "lines_to_redo": [],
+ "script_match_ratio": 0.983,
+ "badge_frames": 786,
+ "badge_worst_diff": 3.8,
+ "badge_every_frame": true,
+ "terminal_segment": true,
+ "terminal_required": true,
+ "terminal_max_cols": 31,
+ "terminal_wrap_ok_34": true,
+ "terminal_layout_ok": true,
+ "terminal_frames": [
+  {
+   "id": "term_broken",
+   "t": 10.07,
+   "badge_diff": 3.1,
+   "badge_ok": true,
+   "window_drawn": true,
+   "right_margin_clear": true
+  },
+  {
+   "id": "term_error",
+   "t": 12.58,
+   "badge_diff": 3.5,
+   "badge_ok": true,
+   "window_drawn": true,
+   "right_margin_clear": true
+  },
+  {
+   "id": "term_fix",
+   "t": 15.58,
+   "badge_diff": 3.2,
+   "badge_ok": true,
+   "window_drawn": true,
+   "right_margin_clear": true
+  },
+  {
+   "id": "term_success",
+   "t": 17.26,
+   "badge_diff": 3.2,
+   "badge_ok": true,
+   "window_drawn": true,
+   "right_margin_clear": true
+  }
+ ],
+ "terminal_frames_ok": true,
+ "no_illustrative_text": true,
+ "no_photo_lint_errors": [],
+ "engine_image_opens": 1,
+ "no_photos": true,
+ "PASS": true
+}

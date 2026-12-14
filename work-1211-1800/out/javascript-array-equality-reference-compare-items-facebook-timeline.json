@@ -1,0 +1,115 @@
+{
+ "total": 27.809875,
+ "lines": [
+  {
+   "id": "hook",
+   "start": 0.15,
+   "end": 5.633,
+   "voice": "JavaScript said two identical arrays are not equal? Here is the fix.",
+   "caption": "JavaScript said two identical arrays are not equal? Here's the fix."
+  },
+  {
+   "id": "why",
+   "start": 5.853,
+   "end": 9.048,
+   "voice": "Arrays compare by reference, not by their values.",
+   "caption": "Arrays compare by reference, not by their values."
+  },
+  {
+   "id": "term_broken",
+   "start": 9.268,
+   "end": 11.65,
+   "voice": "You compare a with a new array.",
+   "caption": "You compare a with a new array."
+  },
+  {
+   "id": "term_error",
+   "start": 11.87,
+   "end": 14.159,
+   "voice": "False, though both hold one and two.",
+   "caption": "False, though both hold 1 and 2."
+  },
+  {
+   "id": "term_fix",
+   "start": 14.379,
+   "end": 17.163,
+   "voice": "Check the length, then compare every item.",
+   "caption": "Check the length, then compare every item."
+  },
+  {
+   "id": "term_success",
+   "start": 17.383,
+   "end": 18.838,
+   "voice": "Now it prints true.",
+   "caption": "Now it prints true."
+  },
+  {
+   "id": "bait",
+   "start": 19.058,
+   "end": 24.114,
+   "voice": "Compare arrays with triple equals, or item by item? Comment your answer.",
+   "caption": "Compare arrays with ===, or item by item? Comment your answer."
+  },
+  {
+   "id": "follow",
+   "start": 24.334,
+   "end": 26.99,
+   "voice": "Follow K four coding for part seventeen.",
+   "caption": "Follow K4Coding for part 17."
+  }
+ ],
+ "terminal": [
+  {
+   "id": "term_broken",
+   "phase": "broken",
+   "x0": 40,
+   "y0": 621,
+   "x1": 1032,
+   "y1": 869,
+   "text_x1": 478,
+   "max_cols": 16,
+   "rows": 3,
+   "start": 9.208,
+   "end": 11.81
+  },
+  {
+   "id": "term_error",
+   "phase": "error",
+   "x0": 40,
+   "y0": 621,
+   "x1": 1032,
+   "y1": 869,
+   "text_x1": 478,
+   "max_cols": 16,
+   "rows": 3,
+   "start": 11.81,
+   "end": 14.319
+  },
+  {
+   "id": "term_fix",
+   "phase": "fix",
+   "x0": 40,
+   "y0": 652,
+   "x1": 1032,
+   "y1": 948,
+   "text_x1": 802,
+   "max_cols": 31,
+   "rows": 4,
+   "start": 14.319,
+   "end": 17.323
+  },
+  {
+   "id": "term_success",
+   "phase": "success",
+   "x0": 40,
+   "y0": 606,
+   "x1": 1032,
+   "y1": 902,
+   "text_x1": 802,
+   "max_cols": 31,
+   "rows": 4,
+   "start": 17.323,
+   "end": 18.998
+  }
+ ]
+}

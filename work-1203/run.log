@@ -1,0 +1,148 @@
+[2d] chatterbox loaded 17s
+[2d] tts 5.2s audio in 12s: One missing middle name, and the whole full name c
+[2d] tts 5.6s audio in 12s: In SQL, joining text to a null with double pipes m
+[2d] tts 4.0s audio in 9s: You join first, middle and last name with pipes.
+[2d] tts 3.7s audio in 9s: Ana Roy has no middle name, so her row is null.
+[2d] tts 3.8s audio in 9s: Switch to concat with separator. It skips nulls.
+[2d] tts 3.5s audio in 9s: Now Ana Roy shows up, and every name is complete.
+[2d] tts 7.6s audio in 15s: For null columns, do you use coalesce, or concat w
+[2d] tts 2.8s audio in 8s: Follow K four coding for part twelve.
+[2d] voice 35.7s ready in 107s
+[2d] preview frames -> work-1203/out/preview-instagram
+[2d] frame 0/1072
+[2d] frame 300/1072
+[2d] frame 600/1072
+[2d] frame 900/1072
+[2d] DONE work-1203/out/sql-null-concat-wipes-string-concat-ws.mp4 (35.7s) voice 107s + video 26s = 133s total
+{"mp4": "work-1203/out/sql-null-concat-wipes-string-concat-ws.mp4", "cover": "work-1203/out/sql-null-concat-wipes-string-concat-ws-cover.jpg", "credits": "work-1203/out/sql-null-concat-wipes-string-concat-ws-credits.txt", "duration": 35.71, "seconds": 133}
+[2d] chatterbox loaded 7s
+[2d] tts 5.8s audio in 13s: Your query returns null for a full name, just beca
+[2d] voice 36.5s ready in 24s
+[2d] preview frames -> work-1203/out/preview-facebook
+[2d] frame 0/1096
+[2d] frame 300/1096
+[2d] frame 600/1096
+[2d] frame 900/1096
+[2d] DONE work-1203/out/sql-null-concat-wipes-string-concat-ws-facebook.mp4 (36.5s) voice 24s + video 25s = 50s total
+{"mp4": "work-1203/out/sql-null-concat-wipes-string-concat-ws-facebook.mp4", "cover": "work-1203/out/sql-null-concat-wipes-string-concat-ws-facebook-cover.jpg", "credits": "work-1203/out/sql-null-concat-wipes-string-concat-ws-facebook-credits.txt", "duration": 36.51, "seconds": 50}
+{
+ "video": "1080x1920 h264 35.7s",
+ "audio_stream": true,
+ "duration_ok_25_40": true,
+ "mean_volume_db": -15.4,
+ "pause_rms_db_max": -180.0,
+ "voice_only": true,
+ "whisper_full": "One missing middle name and the whole full name comes back null. In SQL, joining text to a null with double pipes makes the whole result null. You join first, middle, and last name with pipes. AnnaRoy has no middle name, so her row is null. Switch to Concat with separator. It skips nulls. Now AnnaRoy shows up and every name is complete. For null columns, do you use coalesce or concat with separator? Comment your answer. Follow K4 coding for Part 12.",
+ "full_match_ratio": 0.953,
+ "lines_to_redo": [],
+ "script_match_ratio": 0.953,
+ "badge_frames": 1072,
+ "badge_worst_diff": 3.8,
+ "badge_every_frame": true,
+ "terminal_segment": true,
+ "terminal_required": true,
+ "terminal_max_cols": 31,
+ "terminal_wrap_ok_34": true,
+ "terminal_layout_ok": true,
+ "terminal_frames": [
+  {
+   "id": "term_broken",
+   "t": 14.14,
+   "badge_diff": 3.2,
+   "badge_ok": true,
+   "window_drawn": true,
+   "right_margin_clear": true
+  },
+  {
+   "id": "term_error",
+   "t": 17.81,
+   "badge_diff": 3.4,
+   "badge_ok": true,
+   "window_drawn": true,
+   "right_margin_clear": true
+  },
+  {
+   "id": "term_fix",
+   "t": 21.36,
+   "badge_diff": 3.2,
+   "badge_ok": true,
+   "window_drawn": true,
+   "right_margin_clear": true
+  },
+  {
+   "id": "term_success",
+   "t": 24.83,
+   "badge_diff": 3.2,
+   "badge_ok": true,
+   "window_drawn": true,
+   "right_margin_clear": true
+  }
+ ],
+ "terminal_frames_ok": true,
+ "no_illustrative_text": true,
+ "no_photo_lint_errors": [],
+ "engine_image_opens": 1,
+ "no_photos": true,
+ "PASS": true
+}
+{
+ "video": "1080x1920 h264 36.5s",
+ "audio_stream": true,
+ "duration_ok_25_40": true,
+ "mean_volume_db": -15.2,
+ "pause_rms_db_max": -180.0,
+ "voice_only": true,
+ "whisper_full": "Your query returns null for a full name, just because one middle name is empty. In SQL, joining text to a null with double pipes makes the whole result null. You join first, middle, and last name with pipes. Anaroy has no middle name, so her row is null. Switch to Concat with separator. It skips nulls. Now Anaroy shows up, and every name is complete. For null columns, do you use coalesce or concat with separator? Comment your answer. Follow K4 coding for Part 12.",
+ "full_match_ratio": 0.955,
+ "lines_to_redo": [],
+ "script_match_ratio": 0.966,
+ "badge_frames": 1096,
+ "badge_worst_diff": 3.8,
+ "badge_every_frame": true,
+ "terminal_segment": true,
+ "terminal_required": true,
+ "terminal_max_cols": 31,
+ "terminal_wrap_ok_34": true,
+ "terminal_layout_ok": true,
+ "terminal_frames": [
+  {
+   "id": "term_broken",
+   "t": 14.95,
+   "badge_diff": 3.1,
+   "badge_ok": true,
+   "window_drawn": true,
+   "right_margin_clear": true
+  },
+  {
+   "id": "term_error",
+   "t": 18.61,
+   "badge_diff": 3.4,
+   "badge_ok": true,
+   "window_drawn": true,
+   "right_margin_clear": true
+  },
+  {
+   "id": "term_fix",
+   "t": 22.16,
+   "badge_diff": 3.2,
+   "badge_ok": true,
+   "window_drawn": true,
+   "right_margin_clear": true
+  },
+  {
+   "id": "term_success",
+   "t": 25.63,
+   "badge_diff": 3.2,
+   "badge_ok": true,
+   "window_drawn": true,
+   "right_margin_clear": true
+  }
+ ],
+ "terminal_frames_ok": true,
+ "no_illustrative_text": true,
+ "no_photo_lint_errors": [],
+ "engine_image_opens": 1,
+ "no_photos": true,
+ "PASS": true
+}
+ALL OK in 216s

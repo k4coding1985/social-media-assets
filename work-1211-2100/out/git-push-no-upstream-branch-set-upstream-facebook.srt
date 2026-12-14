@@ -1,0 +1,75 @@
+1
+00:00:00,150 --> 00:00:01,387
+Git push said your
+
+2
+00:00:01,387 --> 00:00:02,949
+branch has no upstream?
+
+3
+00:00:02,949 --> 00:00:03,990
+Here's the fix.
+
+4
+00:00:04,210 --> 00:00:05,208
+A new branch has
+
+5
+00:00:05,208 --> 00:00:05,972
+no upstream,
+
+6
+00:00:05,972 --> 00:00:07,205
+so push doesn't know
+
+7
+00:00:07,205 --> 00:00:08,262
+where to send it.
+
+8
+00:00:08,482 --> 00:00:09,486
+You run git push
+
+9
+00:00:09,486 --> 00:00:10,608
+on the new branch.
+
+10
+00:00:10,828 --> 00:00:12,601
+Fatal: the current branch
+
+11
+00:00:12,601 --> 00:00:13,761
+has no upstream.
+
+12
+00:00:13,981 --> 00:00:16,499
+git push --set-upstream origin main
+
+13
+00:00:16,719 --> 00:00:17,682
+It's pushed,
+
+14
+00:00:17,682 --> 00:00:20,128
+and main now tracks origin/main.
+
+15
+00:00:20,348 --> 00:00:21,889
+Set the upstream once,
+
+16
+00:00:21,889 --> 00:00:22,960
+or turn on auto
+
+17
+00:00:22,960 --> 00:00:23,898
+setup remote?
+
+18
+00:00:23,898 --> 00:00:25,305
+Comment your answer.
+
+19
+00:00:25,524 --> 00:00:27,873
+Follow K4Coding for part 16.
