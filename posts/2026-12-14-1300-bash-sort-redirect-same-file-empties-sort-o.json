@@ -1,0 +1,190 @@
+{
+ "slug": "bash-sort-redirect-same-file-empties-sort-o",
+ "series": "Backend Basics #18",
+ "next": 19,
+ "handle": "@K4CODING",
+ "title": "sort file > file emptied it (use sort -o)",
+ "hook": "ONE SORT = FILE EMPTIED",
+ "accent": "#FFC857",
+ "watermark": "sort",
+ "topic_card": 0,
+ "question": "A: sort -o or B: temp file?",
+ "fact_source": "https://www.gnu.org/software/bash/manual/html_node/Redirections.html (output redirection: if the file exists it is truncated to zero size) + https://www.gnu.org/software/coreutils/manual/html_node/sort-invocation.html (-o: sort reads all input before opening output-file, so sort -o F F sorts in place); terminal output reproduced on the box with GNU bash 5.2.37 + GNU coreutils sort 9.7",
+ "voice": {
+  "ref": "/workspace/ingress/work/tts2/ref_am_michael.wav",
+  "exaggeration": 0.45,
+  "cfg_weight": 0.4,
+  "seed": 1400
+ },
+ "scenes": [
+  {
+   "id": "hook",
+   "bg": "#5A1F2B",
+   "icon": "warning",
+   "motion": "popin",
+   "tags": [
+    "THE BUG"
+   ],
+   "headline": "sort emptied the file",
+   "sub": "users.txt: 4 lines -> 0 lines",
+   "illustration": {
+    "type": "terminal",
+    "title": "bash",
+    "lines": [
+     "$ sort users.txt > users.txt",
+     "$ wc -l users.txt",
+     "0 users.txt"
+    ],
+    "chips": [
+     {
+      "text": "FILE EMPTIED",
+      "color": "red"
+     }
+    ]
+   },
+   "voice": "One sort command just emptied your users file. Every line is gone.",
+   "caption": "One sort command just emptied your users file. Every line is gone."
+  },
+  {
+   "id": "why",
+   "bg": "#1F3A5F",
+   "icon": "code",
+   "motion": "slide",
+   "tags": [
+    "WHY",
+    "BASH"
+   ],
+   "headline": "> empties the file first",
+   "illustration": {
+    "type": "server_rack",
+    "chips": [
+     {
+      "text": "> users.txt = 0 bytes",
+      "color": "red"
+     },
+     {
+      "text": "then sort reads it",
+      "color": "cyan"
+     }
+    ]
+   },
+   "voice": "The shell empties the output file before sort even reads it.",
+   "caption": "The shell empties the output file before sort even reads it."
+  },
+  {
+   "id": "bait",
+   "type": "question",
+   "bg": "#4A2C6B",
+   "icon": "question",
+   "tags": [
+    "YOUR TURN"
+   ],
+   "voice": "A, sort with the o flag, or B, a temp file? Comment A or B.",
+   "caption": "A: sort -o or B: temp file? Comment A or B.",
+   "yes": "A",
+   "no": "B"
+  },
+  {
+   "id": "follow",
+   "type": "end",
+   "bg": "#12233B",
+   "icon": "follow",
+   "illustration": {
+    "type": "terminal",
+    "title": "bash",
+    "lines": [
+     "$ sort users.txt > users.txt",
+     "$ wc -l users.txt",
+     "0 users.txt"
+    ],
+    "chips": [
+     {
+      "text": "FILE EMPTIED",
+      "color": "red"
+     }
+    ]
+   },
+   "voice": "Follow K four coding for part nineteen.",
+   "caption": "Follow K4Coding for part 19."
+  }
+ ],
+ "terminal": {
+  "after": "why",
+  "title": "server  —  bash",
+  "broken_cmd": "sort users.txt > users.txt",
+  "error_lines": [
+   {
+    "text": "$ wc -l users.txt",
+    "hl": false
+   },
+   {
+    "text": "0 users.txt",
+    "hl": "red"
+   }
+  ],
+  "fix_cmd": "sort -o users.txt users.txt",
+  "success_lines": [
+   {
+    "text": "$ wc -l users.txt",
+    "hl": false
+   },
+   "4 users.txt",
+   {
+    "text": "$ head -2 users.txt",
+    "hl": false
+   },
+   "asha",
+   "meena"
+  ],
+  "beats": {
+   "broken": {
+    "headline": "Sort into itself",
+    "voice": "You sort the file back into itself.",
+    "caption": "You sort the file back into itself."
+   },
+   "error": {
+    "headline": "0 lines left",
+    "voice": "Zero lines. The file is now empty.",
+    "caption": "0 lines. The file is now empty."
+   },
+   "fix": {
+    "headline": "Use sort -o",
+    "voice": "Use sort with the o flag and the same file name.",
+    "caption": "Use sort -o with the same file name."
+   },
+   "success": {
+    "headline": "Sorted. Nothing lost",
+    "voice": "All the lines are back, sorted, and nothing is lost.",
+    "caption": "All 4 lines, sorted. Nothing lost."
+   }
+  }
+ },
+ "variants": {
+  "facebook": {
+   "title": "Fix: sort > same file wipes your data",
+   "hook": "THIS SORT WIPED THE FILE",
+   "scenes": {
+    "hook": {
+     "voice": "Sorting a file into itself wipes it clean. Here is the safe fix.",
+     "caption": "Sorting a file into itself wipes it clean. Here's the safe fix.",
+     "headline": "sort wiped the file"
+    }
+   }
+  }
+ },
+ "cover_illustration": {
+  "type": "terminal",
+  "title": "bash",
+  "lines": [
+   "$ sort users.txt > users.txt",
+   "$ wc -l users.txt",
+   "0 users.txt"
+  ],
+  "chips": [
+   {
+    "text": "FILE EMPTIED",
+    "color": "red"
+   }
+  ]
+ }
+}

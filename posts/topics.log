@@ -72,9 +72,10 @@
 2026-12-11 1300 Backend Basics #15 python-round-half-to-even-decimal-round-half-up 2D | ig48h views=102 watch=1.94s comments=0 shares=0
 2026-12-11 1800 JS Gotchas #16 javascript-array-equality-reference-compare-items 2D | ig48h views=38 watch=1.68s comments=0 shares=0
 2026-12-11 2100 Git Mistakes #15 git-push-no-upstream-branch-set-upstream 2D | ig48h views=19 watch=2.78s comments=0 shares=0
-2026-12-12 1300 JS Gotchas #17 javascript-indexof-nan-minus-one-use-includes 2D
-2026-12-12 1800 Backend Basics #16 bash-script-crlf-required-file-not-found 2D
-2026-12-12 2100 Git Mistakes #16 git-fatal-not-a-git-repository-git-init 2D
+2026-12-12 1300 JS Gotchas #17 javascript-indexof-nan-minus-one-use-includes 2D | ig48h views=64 watch=2.58s comments=0 shares=0
+2026-12-12 1800 Backend Basics #16 bash-script-crlf-required-file-not-found 2D | ig48h views=29 watch=1.75s comments=0 shares=0
+2026-12-12 2100 Git Mistakes #16 git-fatal-not-a-git-repository-git-init 2D | ig48h views=87 watch=1.48s comments=0 shares=0
 2026-12-13 1300 Backend Basics #17 bash-unset-variable-rm-rf-set-u 2D
 2026-12-13 1800 JS Gotchas #18 javascript-parsefloat-comma-price-wrong-amount-remove-commas 2D
 2026-12-13 2100 Git Mistakes #17 git-push-force-overwrites-teammate-force-with-lease 2D
+2026-12-14 1300 Backend Basics #18 bash-sort-redirect-same-file-empties-sort-o 2D

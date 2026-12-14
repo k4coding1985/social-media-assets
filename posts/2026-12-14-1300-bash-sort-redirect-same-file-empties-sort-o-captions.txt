@@ -1,0 +1,18 @@
+INSTAGRAM:
+Why did sort file > file empty my file in bash and delete every line?
+
+The shell opens users.txt for output and truncates it to zero size before sort even runs, so sort reads an empty file. Use sort -o users.txt users.txt instead: sort reads all input before opening the output file, so it sorts in place without losing data.
+A: sort -o or B: a temp file? Comment A or B.
+Send this to a dev who writes sort data.txt > data.txt.
+Save this for later.
+Backend Basics, part 18
+#bash #linux #shellscripting #devops
+Follow @k4coding for part 19 of Backend Basics
+
+FACEBOOK:
+Fix: sort > same file wipes your data
+
+Run sort users.txt > users.txt and the file ends up with 0 lines. The shell truncates the output file before sort reads it, so there is nothing left to sort. The safe fix: sort -o users.txt users.txt. GNU sort reads all of its input before opening the output file, so the in-place sort keeps every line.
+A: sort -o or B: a temp file? Comment A or B.
+Backend Basics, part 18. Follow K4coding for part 19.
+#bash #linux #devops
