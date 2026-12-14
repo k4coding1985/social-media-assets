@@ -1,0 +1,27 @@
+Your test report skips on failure.
+
+The one run where you need it most.
+
+Here's why. Every step in a GitHub Actions job gets an implicit condition: if: success().
+
+So when npm test exits 1, every step after it is skipped. That includes the step that uploads your test report, coverage or screenshots.
+
+The common fix is if: always().
+
+It works, but it's broader than it looks. Per the GitHub docs, always() runs the step even when the workflow is canceled. For "run whether it passed or failed", the docs recommend a different expression:
+
+if: ${{ !cancelled() }}
+
+A quick guide:
+→ success() (the default): only if every earlier step passed
+→ failure(): only when an earlier step failed. Good for alerts.
+→ !cancelled(): pass or fail, but not after a cancel. Good for reports and artifacts.
+→ always(): every time, even after a cancel. Keep it for small, safe cleanup steps.
+
+One check worth doing today: open your main workflow and find the step that uploads results. If its if has no status function, it only runs on green builds.
+
+For report uploads in your pipelines, which do you use today: always() or !cancelled()?
+
+Follow me for one DevOps fix every day.
+
+#GitHubActions #CICD #DevOps
