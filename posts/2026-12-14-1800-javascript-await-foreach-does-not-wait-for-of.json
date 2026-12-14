@@ -1,0 +1,204 @@
+{
+ "slug": "javascript-await-foreach-does-not-wait-for-of",
+ "series": "JS Gotchas #19",
+ "next": 20,
+ "handle": "@K4CODING",
+ "title": "await in forEach doesn't wait (use for...of)",
+ "hook": "\"SAVED ALL\" BUT DB HAS 0",
+ "accent": "#F7DF1E",
+ "watermark": "JS",
+ "topic_card": 0,
+ "question": "A: for...of or B: Promise.all?",
+ "fact_source": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/forEach (forEach expects a synchronous function, it does not wait for promises) + https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for...of + https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/all; terminal output reproduced on the box with Node.js v24.22.3",
+ "voice": {
+  "ref": "/workspace/ingress/work/tts2/ref_am_michael.wav",
+  "exaggeration": 0.45,
+  "cfg_weight": 0.4,
+  "seed": 1900
+ },
+ "scenes": [
+  {
+   "id": "hook",
+   "bg": "#5A1F2B",
+   "icon": "warning",
+   "motion": "popin",
+   "tags": [
+    "DATA LOST"
+   ],
+   "headline": "Saved all? DB: 0",
+   "sub": "forEach did not wait for await",
+   "illustration": {
+    "type": "terminal",
+    "title": "node",
+    "lines": [
+     "$ node save-foreach.js",
+     "saved all orders",
+     "orders in db: 0"
+    ],
+    "chips": [
+     {
+      "text": "ORDERS NOT SAVED",
+      "color": "red"
+     }
+    ]
+   },
+   "voice": "It said all saved. Zero orders were saved. Data lost.",
+   "caption": "It said all saved. 0 orders were saved. Data lost."
+  },
+  {
+   "id": "why",
+   "bg": "#1F3A5F",
+   "icon": "code",
+   "motion": "slide",
+   "tags": [
+    "WHY",
+    "JAVASCRIPT"
+   ],
+   "headline": "forEach doesn't wait",
+   "illustration": {
+    "type": "laptop",
+    "ok": false,
+    "chips": [
+     {
+      "text": "FIRES, MOVES ON",
+      "color": "red"
+     },
+     {
+      "text": "NO WAIT",
+      "color": "cyan"
+     }
+    ]
+   },
+   "code": {
+    "file": "save.js",
+    "lines": [
+     "ids.forEach(async id => {",
+     "  await save(id);",
+     "});",
+     "exit(); // saves cut off"
+    ],
+    "bad": [
+     0
+    ],
+    "mark_at": 1.4,
+    "stamp": {
+     "text": "NOT AWAITED",
+     "color": "red"
+    }
+   },
+   "voice": "Await inside for each does not wait. It moves on.",
+   "caption": "await inside forEach does not wait. It moves on."
+  },
+  {
+   "id": "bait",
+   "type": "question",
+   "bg": "#4A2C6B",
+   "icon": "question",
+   "tags": [
+    "YOUR TURN"
+   ],
+   "voice": "A, for of, or B, promise all? Comment A or B.",
+   "caption": "A: for...of or B: Promise.all? Comment A or B.",
+   "yes": "A",
+   "no": "B",
+   "seed": 1941
+  },
+  {
+   "id": "follow",
+   "type": "end",
+   "bg": "#12233B",
+   "icon": "follow",
+   "illustration": {
+    "type": "terminal",
+    "title": "node",
+    "lines": [
+     "$ node save-foreach.js",
+     "saved all orders",
+     "orders in db: 0"
+    ],
+    "chips": [
+     {
+      "text": "ORDERS NOT SAVED",
+      "color": "red"
+     }
+    ]
+   },
+   "voice": "Follow K four coding for part twenty.",
+   "caption": "Follow K4Coding for part 20."
+  }
+ ],
+ "terminal": {
+  "after": "why",
+  "title": "shop  —  zsh  —  node",
+  "broken_cmd": "node save-foreach.js",
+  "error_lines": [
+   {
+    "text": "saved all orders",
+    "hl": false
+   },
+   {
+    "text": "orders in db: 0",
+    "hl": "red"
+   }
+  ],
+  "fix_cmd": "node save-forof.js",
+  "success_lines": [
+   "saved order 101",
+   "saved order 102",
+   "saved order 103",
+   "saved all orders",
+   "orders in db: 3"
+  ],
+  "beats": {
+   "broken": {
+    "headline": "Save inside forEach",
+    "voice": "You save each order in for each.",
+    "caption": "You save each order in forEach."
+   },
+   "error": {
+    "headline": "DB: 0 orders",
+    "voice": "Saved all, but the database has zero.",
+    "caption": "\"saved all\", but the database has 0."
+   },
+   "fix": {
+    "headline": "for...of + await",
+    "voice": "Use a for of loop with await.",
+    "caption": "Use a for...of loop with await.",
+    "seed": 1932
+   },
+   "success": {
+    "headline": "All 3 saved",
+    "voice": "Now all three orders are saved.",
+    "caption": "Now all 3 orders are saved."
+   }
+  }
+ },
+ "variants": {
+  "facebook": {
+   "title": "Fix: async forEach loses your saves",
+   "hook": "FOREACH LOST YOUR ORDERS",
+   "scenes": {
+    "hook": {
+     "voice": "Await inside for each lost your orders. Here is the fix.",
+     "caption": "await inside forEach lost your orders. Here's the fix.",
+     "headline": "forEach lost the data"
+    }
+   }
+  }
+ },
+ "cover_illustration": {
+  "type": "terminal",
+  "title": "node",
+  "lines": [
+   "$ node save-foreach.js",
+   "saved all orders",
+   "orders in db: 0"
+  ],
+  "chips": [
+   {
+    "text": "ORDERS NOT SAVED",
+    "color": "red"
+   }
+  ]
+ }
+}

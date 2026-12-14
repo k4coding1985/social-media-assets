@@ -1,0 +1,19 @@
+INSTAGRAM:
+Why doesn't await inside forEach wait in JavaScript, so your data never gets saved?
+
+forEach does not wait for promises: it fires every async callback and returns right away, so the code after it runs before the saves finish.
+Fix: for (const order of orders) { await save(order); } saves them one by one, or await Promise.all(orders.map(save)) runs them in parallel and waits for all.
+A: for...of or B: Promise.all? Comment A or B.
+Send this to a dev who puts await inside forEach.
+Save this for later.
+JS Gotchas, part 19
+#javascript #asyncawait #nodejs #webdevelopment
+Follow @k4coding for part 20 of JS Gotchas
+
+FACEBOOK:
+Fix: async forEach loses your saves
+
+Putting await inside forEach looks fine, but forEach never waits for promises. It starts every save and moves on, so "saved all orders" prints (and the process can exit) before anything is actually saved. Use a for...of loop with await to save one at a time, or await Promise.all(orders.map(save)) to run them in parallel and wait for all of them.
+A: for...of or B: Promise.all? Comment A or B.
+JS Gotchas, part 19. Follow K4coding for part 20.
+#javascript #nodejs #webdevelopment
