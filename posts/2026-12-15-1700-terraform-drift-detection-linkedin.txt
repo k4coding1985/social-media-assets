@@ -1,0 +1,29 @@
+Your Terraform drift is invisible.
+
+Imagine this: mid-incident, someone opens port 22 on a security group in the cloud console.
+The incident ends.
+The rule stays.
+
+Terraform finds out only when someone runs the next plan.
+That could be weeks.
+
+Why?
+Terraform compares real infrastructure with its state and config when you run plan or apply.
+Nothing watches in between.
+
+The fix: a scheduled drift check in CI.
+
+1. Run terraform plan -detailed-exitcode on a schedule.
+2. Read the exit code: 0 = no changes, 1 = error, 2 = changes present.
+3. Treat 2 as drift. Alert the team that owns the stack.
+4. Review it with terraform plan -refresh-only, which shows changes made outside Terraform without planning any infrastructure changes.
+
+Then decide: revert the drift with apply, or accept it by updating the code.
+
+One catch: exit code 2 is non-zero, so most CI steps mark it as failed. Capture the code and handle 2 on purpose, so drift doesn't look like a broken pipeline.
+
+Do you revert drift automatically, or review it first?
+
+Follow me for one DevOps fix every day.
+
+#Terraform #InfrastructureAsCode #DevOps
