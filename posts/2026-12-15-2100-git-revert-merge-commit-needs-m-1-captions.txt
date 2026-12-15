@@ -1,0 +1,18 @@
+INSTAGRAM:
+Why does git revert fail on a merge commit with "is a merge but no -m option was given"?
+
+A merge commit has two parents, so Git doesn't know which side to keep. Fix: git revert -m 1 HEAD (parent 1 = the branch you merged into, usually main). One new commit undoes the merge, and history stays intact.
+A: revert the merge or B: reset and force push? Comment A or B.
+Send this to a dev who tries to undo a bad merge on main.
+Save this for later.
+Git Mistakes, part 18
+#git #github #devops #programming
+Follow @k4coding for part 19 of Git Mistakes
+
+FACEBOOK:
+Bad merge broke the site? Revert it like this
+
+Running git revert on a merge commit fails with "is a merge but no -m option was given", because a merge has two parents and Git can't guess which side to keep. Use git revert -m 1 <merge-commit> to keep parent 1 (the branch you merged into, usually main). You get one new commit that undoes the merge, without rewriting shared history.
+A: revert the merge or B: reset and force push? Comment A or B.
+Git Mistakes, part 18. Follow K4coding for part 19.
+#git #github #devops
