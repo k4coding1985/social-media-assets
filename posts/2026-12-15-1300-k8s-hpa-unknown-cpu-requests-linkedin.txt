@@ -1,0 +1,31 @@
+HPA said <unknown>. Nothing scaled.
+
+A classic Kubernetes autoscaling trap.
+
+You add a HorizontalPodAutoscaler with a 70% CPU target.
+Traffic climbs. Replicas stay at 2.
+kubectl get hpa shows the target as <unknown>.
+
+Why it happens:
+
+CPU utilization is measured against the container's CPU request.
+No request, no percentage.
+
+The Kubernetes docs are explicit: if any container in the Pod has no request for that resource, utilization isn't defined and the autoscaler takes no action on that metric.
+
+That includes sidecars. One container without a request is enough.
+
+The fix:
+
+1. Set a CPU request on every container in the Pod, sidecars included.
+2. Make sure metrics-server is running. kubectl top pods should return numbers.
+3. Run kubectl describe hpa and read the Conditions and Events. They usually name the exact problem.
+
+Then size requests from real usage, not guesses.
+Too low and you scale on noise. Too high and you barely scale at all.
+
+Do you set CPU requests by hand from metrics, or let VPA recommend them?
+
+Follow me for one DevOps fix every day.
+
+#Kubernetes #Autoscaling #SRE
