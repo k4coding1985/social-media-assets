@@ -82,3 +82,4 @@
 2026-12-14 1800 JS Gotchas #19 javascript-await-foreach-does-not-wait-for-of 2D
 2026-12-14 2100 SQL Bugs #16 sql-update-without-where-wipes-every-row 2D
 2026-12-15 1300 Backend Basics #19 bash-password-in-history-read-s 2D
+2026-12-15 1800 JS Gotchas #20 javascript-splice-deletes-array-items-use-slice 2D

@@ -1,0 +1,198 @@
+{
+ "slug": "javascript-splice-deletes-array-items-use-slice",
+ "series": "JS Gotchas #20",
+ "next": 21,
+ "handle": "@K4CODING",
+ "title": "splice() deleted my cart items (use slice)",
+ "hook": "2 CART ITEMS DELETED",
+ "accent": "#F7DF1E",
+ "watermark": "JS",
+ "topic_card": 0,
+ "question": "A: slice or B: copy, then splice?",
+ "fact_source": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/splice (splice changes the contents of the array in place) + https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/slice (slice returns a shallow copy; the original array is not modified); terminal output reproduced on the box with Node.js v24.22.3",
+ "voice": {
+  "ref": "/workspace/ingress/work/tts2/ref_am_michael.wav",
+  "exaggeration": 0.45,
+  "cfg_weight": 0.4,
+  "seed": 2000
+ },
+ "scenes": [
+  {
+   "id": "hook",
+   "bg": "#5A1F2B",
+   "icon": "warning",
+   "motion": "popin",
+   "tags": [
+    "DATA DELETED"
+   ],
+   "headline": "Cart lost 2 items",
+   "sub": "splice() removed them from the array",
+   "illustration": {
+    "type": "terminal",
+    "title": "node",
+    "lines": [
+     "$ node cart.js",
+     "preview: [ 'pen', 'book' ]",
+     "cart: [ 'bag' ]"
+    ],
+    "chips": [
+     {
+      "text": "2 ITEMS DELETED",
+      "color": "red"
+     }
+    ]
+   },
+   "voice": "You wanted a preview, but two cart items got deleted.",
+   "caption": "You wanted a preview, but 2 cart items got deleted."
+  },
+  {
+   "id": "why",
+   "bg": "#1F3A5F",
+   "icon": "code",
+   "motion": "slide",
+   "tags": [
+    "WHY",
+    "JAVASCRIPT"
+   ],
+   "headline": "splice() edits in place",
+   "illustration": {
+    "type": "laptop",
+    "ok": false,
+    "chips": [
+     {
+      "text": "SPLICE: REMOVES",
+      "color": "red"
+     },
+     {
+      "text": "SLICE: COPIES",
+      "color": "cyan"
+     }
+    ]
+   },
+   "code": {
+    "file": "cart.js",
+    "lines": [
+     "const preview =",
+     "  cart.splice(0, 2);",
+     "// cart is now ['bag']"
+    ],
+    "bad": [
+     1
+    ],
+    "mark_at": 1.4,
+    "stamp": {
+     "text": "CART CHANGED",
+     "color": "red"
+    }
+   },
+   "voice": "Splice removes items from the array. Slice only copies.",
+   "caption": "splice removes items from the array. slice only copies."
+  },
+  {
+   "id": "bait",
+   "type": "question",
+   "bg": "#4A2C6B",
+   "icon": "question",
+   "tags": [
+    "YOUR TURN"
+   ],
+   "voice": "A, slice, or B, copy, then splice? Comment A or B.",
+   "caption": "A: slice or B: copy, then splice? Comment A or B.",
+   "yes": "A",
+   "no": "B"
+  },
+  {
+   "id": "follow",
+   "type": "end",
+   "bg": "#12233B",
+   "icon": "follow",
+   "illustration": {
+    "type": "terminal",
+    "title": "node",
+    "lines": [
+     "$ node cart.js",
+     "preview: [ 'pen', 'book' ]",
+     "cart: [ 'bag' ]"
+    ],
+    "chips": [
+     {
+      "text": "2 ITEMS DELETED",
+      "color": "red"
+     }
+    ]
+   },
+   "voice": "Follow K four coding for part twenty one.",
+   "caption": "Follow K4Coding for part 21."
+  }
+ ],
+ "terminal": {
+  "after": "why",
+  "title": "shop  —  zsh  —  node",
+  "broken_cmd": "node cart.js",
+  "error_lines": [
+   {
+    "text": "preview: [ 'pen', 'book' ]",
+    "hl": false
+   },
+   {
+    "text": "cart: [ 'bag' ]",
+    "hl": "red"
+   }
+  ],
+  "fix_cmd": "node cart-fixed.js",
+  "success_lines": [
+   "preview: [ 'pen', 'book' ]",
+   "cart: [ 'pen', 'book', 'bag' ]"
+  ],
+  "beats": {
+   "broken": {
+    "headline": "Preview with splice",
+    "voice": "You take a preview with splice.",
+    "caption": "You take a preview with splice()."
+   },
+   "error": {
+    "headline": "Cart: 1 item left",
+    "voice": "The preview works, but the cart has one item left.",
+    "caption": "The preview works, but the cart has 1 item left."
+   },
+   "fix": {
+    "headline": "Use slice()",
+    "voice": "Use slice. It never changes the array.",
+    "caption": "Use slice(). It never changes the array."
+   },
+   "success": {
+    "headline": "All 3 items kept",
+    "voice": "The cart keeps all three items.",
+    "caption": "The cart keeps all 3 items."
+   }
+  }
+ },
+ "variants": {
+  "facebook": {
+   "title": "Fix: splice() is deleting your array items",
+   "hook": "SPLICE DELETED YOUR DATA",
+   "scenes": {
+    "hook": {
+     "voice": "Splice deleted items from your cart. Here is the fix.",
+     "caption": "splice() deleted items from your cart. Here's the fix.",
+     "headline": "splice() ate the cart"
+    }
+   }
+  }
+ },
+ "cover_illustration": {
+  "type": "terminal",
+  "title": "node",
+  "lines": [
+   "$ node cart.js",
+   "preview: [ 'pen', 'book' ]",
+   "cart: [ 'bag' ]"
+  ],
+  "chips": [
+   {
+    "text": "2 ITEMS DELETED",
+    "color": "red"
+   }
+  ]
+ }
+}

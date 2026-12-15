@@ -1,0 +1,19 @@
+INSTAGRAM:
+Why did splice() delete items from my JavaScript array when I only wanted a copy?
+
+splice() changes the original array: cart.splice(0, 2) removes those items from cart for good.
+Fix: use cart.slice(0, 2). It returns a copy and never changes the original array.
+A: slice or B: copy, then splice? Comment A or B.
+Send this to a dev who uses splice to grab a preview.
+Save this for later.
+JS Gotchas, part 20
+#javascript #jsarrays #webdevelopment #codingtips
+Follow @k4coding for part 21 of JS Gotchas
+
+FACEBOOK:
+Fix: splice() is deleting your array items
+
+You only wanted the first two items for a preview, but cart.splice(0, 2) removes them from the cart itself. splice edits the original array in place. slice(0, 2) gives you the same two items as a copy and leaves the cart untouched.
+A: slice or B: copy, then splice? Comment A or B.
+JS Gotchas, part 20. Follow K4coding for part 21.
+#javascript #webdevelopment #codingtips
