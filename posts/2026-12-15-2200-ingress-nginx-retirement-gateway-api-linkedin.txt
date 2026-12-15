@@ -1,0 +1,35 @@
+Ingress NGINX gets no more patches.
+
+Kubernetes SIG Network and the Security Response Committee announced its retirement in November 2025. Best-effort maintenance ran until March 2026. After that: no new releases, no bug fixes, and no fixes for newly found security vulnerabilities. The repositories were made read-only.
+
+Your cluster will not break tomorrow. Existing deployments keep running, and the Helm charts and images stay available. That is exactly why this is easy to ignore, and why it is risky: it is often your internet-facing front door.
+
+Here is a calm migration plan.
+
+1. Find out if you run it
+With cluster-admin rights, list pods in all namespaces that carry the ingress-nginx app name label. The exact command is on slide 3 of the PDF. Check managed add-ons too; it often came bundled.
+
+2. Inventory the annotations
+Plain host and path rules translate easily. Rewrites, auth and rate limits need real mapping work. Configuration snippets need a rethink: the project itself called snippets annotations a serious security flaw.
+
+3. Pick a destination
+The recommendation is Gateway API, the modern replacement for Ingress. If you must keep the Ingress API, move to another maintained Ingress controller.
+
+4. Generate a first draft
+ingress2gateway, a tool from the Gateway API subproject, reads your Ingress objects and prints Gateway and HTTPRoute resources:
+ingress2gateway print --providers=ingress-nginx -A
+It warns about fields it could not translate, and it does not copy annotations. Review every warning.
+
+5. Run both side by side
+Give the new Gateway its own address and test every route. Lower your DNS TTL, then shift traffic gradually. Keep the old controller as a fallback until the move is done.
+
+6. Remove it for good
+Delete the controller, its IngressClass and its admission webhook once nothing points at it.
+
+The full slide version is attached as a PDF.
+
+For your clusters: Gateway API or another Ingress controller?
+
+Follow me for one DevOps fix every day.
+
+#Kubernetes #GatewayAPI #PlatformEngineering
