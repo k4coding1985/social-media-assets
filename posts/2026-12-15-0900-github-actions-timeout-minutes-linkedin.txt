@@ -1,0 +1,32 @@
+A stuck CI job can run 6 hours.
+
+That's the default.
+
+If you never set timeout-minutes on a GitHub Actions job, GitHub waits 360 minutes before cancelling it.
+
+Imagine a test waiting on a database that never came up. Or a deploy script stuck at an interactive prompt. Nothing fails. Nothing alerts. The runner just sits there, burning minutes and blocking the queue.
+
+The fix is one line per job:
+
+timeout-minutes: 15
+
+How I pick the number:
+→ Look at your last 20 successful runs
+→ Take the slowest one
+→ Set the timeout at roughly 2x that
+
+You can also set it on a single step. Handy for the one integration test or network call that likes to hang, while the rest of the job keeps a wider limit.
+
+Two details worth knowing:
+• Step timeouts take whole numbers only. No fractions.
+• A step timeout maxes out at 360 minutes.
+
+A timed-out job fails loudly and fast. That's the point. A fast red build beats a silent six-hour yellow one every time.
+
+Quick audit for today: open your workflow files and search for timeout-minutes. If it's missing, every job there is on the 6-hour default.
+
+Which bites your team more: jobs that hang forever, or timeouts so tight they fail on a slow day?
+
+Follow me for one DevOps fix every day.
+
+#GitHubActions #CICD #DevOps
