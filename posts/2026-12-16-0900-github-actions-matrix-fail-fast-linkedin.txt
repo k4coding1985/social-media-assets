@@ -1,0 +1,36 @@
+One matrix job failed. Five vanished.
+
+Imagine this: you test on Node 18, 20 and 22, across Linux and Windows. Six jobs.
+
+Node 18 on Windows fails first.
+The other five show "cancelled".
+
+Did they pass? Did they fail? You have no idea.
+You fix the Windows bug, push again, and only then discover Node 22 on Linux was broken too.
+
+That is not a flaky runner. That is a default.
+
+In GitHub Actions, strategy.fail-fast defaults to true. If any job in the matrix fails, GitHub cancels every in-progress and queued job in that matrix.
+
+Great for saving minutes on a pull request.
+Painful when you need the full picture.
+
+What I do now:
+
+→ Set fail-fast: false on test matrices, so every combination reports its real result.
+→ Keep fail-fast on for expensive matrices where one failure makes the rest wasted work.
+→ Mark experimental combinations (like a beta runtime) with continue-on-error: true. Their failure won't cancel the others.
+→ Add max-parallel if turning fail-fast off would flood your runners.
+
+It is two lines under strategy:
+fail-fast: false
+max-parallel: 4
+
+One failure tells you something broke.
+All the results tell you what broke.
+
+Which do you prefer on pull requests: fail fast to save minutes, or run everything to see every failure?
+
+Follow me for one DevOps fix every day.
+
+#GitHubActions #CICD #DevOps
