@@ -86,3 +86,4 @@
 2026-12-15 2100 Git Mistakes #18 git-revert-merge-commit-needs-m-1 2D
 2026-12-16 1300 Backend Basics #20 python-os-path-join-absolute-path-leaks-files 2D
 2026-12-16 1800 JS Gotchas #21 javascript-number-empty-string-zero-price ISO
+2026-12-16 2100 Git Mistakes #19 git-reset-hard-lost-commit-reflog-recover ISO

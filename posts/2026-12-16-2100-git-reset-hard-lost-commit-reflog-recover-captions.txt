@@ -1,0 +1,25 @@
+=== INSTAGRAM ===
+Did git reset --hard just delete your commit? Here's how to get it back.
+
+git reset --hard moves your branch back, but the reflog still remembers where HEAD was. Run git reflog, then git reset --hard HEAD@{1} to restore the lost commit.
+
+Undo a shared commit: A: git revert or B: reset --hard? Comment A or B.
+Send this to a dev who panics after git reset --hard.
+Save this for later.
+
+Git Mistakes, part 19
+
+#git #gitreflog #github #versioncontrol #coding
+
+Follow @k4coding for part 20 of Git Mistakes
+
+=== FACEBOOK ===
+Lost a commit after git reset --hard? It's not gone yet.
+
+Git's reflog records every place HEAD has pointed. Check git reflog, then run git reset --hard HEAD@{1} to jump back to the commit you just "deleted".
+
+Quick question: to undo a commit your team already pulled, would you use A: git revert or B: reset --hard? Comment A or B.
+
+Git Mistakes, part 19. Follow K4coding for part 20.
+
+#git #programming #developers
