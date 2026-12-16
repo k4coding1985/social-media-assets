@@ -1,0 +1,17 @@
+=== INSTAGRAM ===
+Why does Python os.path.join ignore my uploads folder and let users read /etc/passwd?
+If a part passed to os.path.join is an absolute path, every earlier part is dropped, so os.path.join("uploads", "/etc/passwd") is just "/etc/passwd".
+Fix: build the path with pathlib, call .resolve(), then check .is_relative_to(uploads_dir) and reject anything outside.
+A: resolve + check or B: block slashes? Comment A or B.
+Send this to a dev who joins user file names straight into paths.
+Save this for later.
+Backend Basics, part 20
+#python #backenddeveloper #websecurity #pathtraversal
+Follow @k4coding for part 21 of Backend Basics
+
+=== FACEBOOK ===
+os.path.join("uploads", name) looks safe, until name starts with a slash. Python then throws away "uploads" and opens whatever absolute path the user sent, like /etc/passwd.
+The fix: resolve the full path with pathlib and only serve it if it is still inside your uploads folder (Path.is_relative_to). Normal files keep working, outside paths get blocked.
+Which would you ship: A: resolve + check or B: block slashes? Comment A or B.
+Follow K4coding for part 21
+#python #backend #websecurity
