@@ -1,0 +1,30 @@
+Your NAT Gateway bills every image pull.
+
+A quiet AWS cost leak in a lot of EKS and ECS setups.
+
+Nodes live in private subnets.
+Outbound traffic goes through a NAT Gateway.
+Every deploy, every scale-out, every new node pulls container images.
+
+The part people miss:
+
+Amazon ECR stores image layers in Amazon S3.
+The manifest comes from ECR. The heavy layers come from S3.
+
+Without a VPC endpoint, those bytes flow through the NAT Gateway, and AWS charges a NAT Gateway for every hour it runs and every GB it processes.
+
+The fix:
+
+1. Add an S3 gateway endpoint and attach it to your private route tables. AWS lists no additional charge for gateway endpoints.
+2. Need fully private pulls? Add ECR interface endpoints too (ecr.api and ecr.dkr). Those are priced separately, so compare against your NAT data first.
+3. Measure before you change: check Cost Explorer for NAT data processing and VPC Flow Logs for where the bytes go.
+
+Bonus: DynamoDB supports gateway endpoints as well.
+
+Small change. No code. Often a visible line on the bill.
+
+Do your private subnets reach S3 through a gateway endpoint, or still through NAT?
+
+Follow me for one DevOps fix every day.
+
+#AWS #FinOps #DevOps
