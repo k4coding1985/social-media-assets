@@ -1,0 +1,16 @@
+=== INSTAGRAM ===
+Why did an empty price field save your product as 0 in JavaScript?
+Number("") returns 0, not NaN, so an isNaN check lets an empty input through. Trim the input and reject "" before converting.
+A: trim + empty check or B: parseFloat? Comment A or B.
+Send this to a dev who converts form inputs with Number().
+Save this for later.
+JS Gotchas, part 21
+#javascript #webdevelopment #jsbugs #coding #frontend
+Follow @k4coding for part 22 of JS Gotchas
+
+=== FACEBOOK ===
+An empty input box turned a product's price into 0. Here's why.
+In JavaScript, Number("") returns 0 (not NaN), so a NaN check never catches an empty field. Fix: trim the input and reject empty strings before you convert.
+Which would you use: A) trim + empty check or B) parseFloat? Comment A or B.
+JS Gotchas, part 21. Follow K4coding for part 22.
+#javascript #webdevelopment #coding
