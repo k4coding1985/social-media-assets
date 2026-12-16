@@ -1,0 +1,44 @@
+Your service died. Nobody restarted it.
+
+A guide to making Linux services survive crashes and reboots with systemd.
+
+Imagine this: the app crashes at 2 AM on a plain VM. systemd sees the process exit... and does nothing. Users find out before you do.
+
+That is the default. Restart= is "no" unless you set it.
+
+1. Restart on failure, with a pause
+In the [Service] section:
+Restart=on-failure
+RestartSec=5
+on-failure covers non-zero exits, crashes from signals, timeouts and watchdog kills. A clean exit stays stopped. Use always only for daemons that should never stop on their own.
+
+2. Know the crash-loop brake
+By default systemd allows 5 starts in 10 seconds, then marks the unit failed and stops trying. Tune it in the [Unit] section, not [Service]:
+StartLimitIntervalSec=300
+StartLimitBurst=5
+Pair this with an alert on failed units, so a crash loop pages someone instead of going quiet.
+
+3. Start on boot, after the network
+WantedBy=multi-user.target in [Install], then systemctl enable --now.
+Need the network up first? Use both Wants= and After= on network-online.target. After= alone only sets ordering.
+
+4. Don't run it as root
+User= and Group= with a dedicated account. Add NoNewPrivileges=yes and ProtectSystem=strict, then allow write paths with ReadWritePaths=.
+
+5. Change units the safe way
+systemctl edit creates a drop-in override, so package updates don't wipe your changes. After editing unit files by hand, run systemctl daemon-reload.
+
+6. Read the evidence
+systemctl status shows the last exit code.
+journalctl -u <unit> -b shows logs since boot.
+systemctl list-units --failed lists everything that gave up.
+
+Containers hide this layer. Plain VMs, bastions, agents and runners still live on it.
+
+The swipe-through version is in the PDF below.
+
+Which do you rely on for VM services: systemd restarts, or a supervisor like a container runtime?
+
+Follow me for one DevOps fix every day.
+
+#Linux #SRE #DevOps
