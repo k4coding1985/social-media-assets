@@ -1,0 +1,562 @@
+{
+ "slug": "2026-12-16-1700-terraform-create-before-destroy-linkedin",
+ "watermark": "",
+ "voice": {
+  "name": "en-IN-NeerjaExpressiveNeural",
+  "rate": "+5%",
+  "pitch": "+0Hz"
+ },
+ "captions": {
+  "enabled": true,
+  "keywords": [
+   "Terraform",
+   "destroy",
+   "create",
+   "replacement",
+   "downtime",
+   "lifecycle",
+   "unique",
+   "name",
+   "first",
+   "after"
+  ],
+  "keyword_color": "yellow",
+  "max_chars": 30
+ },
+ "cover_at": "fix@lifecycle+0.6",
+ "tail": 1.8,
+ "chapters": [
+  {
+   "id": "hook",
+   "text": "DELETED {{FIRST}}",
+   "color": "red"
+  },
+  {
+   "id": "bug",
+   "at": "bug:start",
+   "text": "THE {{GAP}}",
+   "color": "red"
+  },
+  {
+   "id": "why",
+   "at": "why:start",
+   "text": "DEFAULT {{ORDER}}",
+   "color": "yellow"
+  },
+  {
+   "id": "fix",
+   "at": "fix:start",
+   "text": "CREATE {{FIRST}}",
+   "color": "purple"
+  },
+  {
+   "id": "bait",
+   "at": "bait:start",
+   "text": "OPT IN OR {{NOT}}?",
+   "color": "yellow"
+  }
+ ],
+ "voiceover": [
+  {
+   "id": "hook",
+   "text": "Terraform deleted it first. Then created it."
+  },
+  {
+   "id": "bug",
+   "text": "Imagine: one argument can't update in place. The plan says destroy, then create replacement. In between, nothing serves traffic."
+  },
+  {
+   "id": "why",
+   "text": "Why? By default, Terraform destroys the old object before it creates the new one."
+  },
+  {
+   "id": "fix",
+   "text": "The fix: a lifecycle block with create before destroy. New object first, old one after. Watch unique names, or both can't exist together."
+  },
+  {
+   "id": "bait",
+   "text": "Do you set create before destroy by default, or only where it matters?"
+  },
+  {
+   "id": "follow",
+   "text": "Follow me for one DevOps fix every day."
+  }
+ ],
+ "elements": [
+  {
+   "id": "sub",
+   "type": "text",
+   "x": 540,
+   "y": 430,
+   "text": "terraform {{replaced}} prod",
+   "font": "sans",
+   "size": 50,
+   "weight": "ExtraBold",
+   "color": "white",
+   "hl": "red",
+   "upper": true,
+   "start_visible": true
+  },
+  {
+   "id": "term",
+   "type": "code",
+   "x": 540,
+   "y": 860,
+   "w": 1020,
+   "size": 42,
+   "min_lines": 3,
+   "title": "terraform plan",
+   "hl": "red",
+   "border": "red",
+   "lines": [
+    "aws_lb_target_group.web",
+    "{{-/+ destroy and then}}",
+    "{{    create replacement}}"
+   ],
+   "start_visible": true
+  },
+  {
+   "id": "xmark",
+   "type": "badge",
+   "kind": "x",
+   "x": 540,
+   "y": 540,
+   "r": 54,
+   "color": "red"
+  },
+  {
+   "id": "panic",
+   "type": "text",
+   "x": 540,
+   "y": 720,
+   "text": "one {{forced replace}}",
+   "font": "sans",
+   "size": 50,
+   "weight": "ExtraBold",
+   "color": "white",
+   "hl": "red",
+   "upper": true
+  },
+  {
+   "id": "tmpl",
+   "type": "code",
+   "x": 540,
+   "y": 1060,
+   "w": 1020,
+   "size": 42,
+   "min_lines": 3,
+   "title": "apply order",
+   "hl": "red",
+   "border": "red",
+   "lines": [
+    "1. destroy old",
+    "{{   ... no target ...}}",
+    "2. create new"
+   ]
+  },
+  {
+   "id": "two",
+   "type": "window",
+   "x": 540,
+   "y": 560,
+   "w": 960,
+   "h": 190,
+   "title": "terraform default",
+   "status": "yellow",
+   "body": "{{destroy, then create}}",
+   "body_size": 46,
+   "hl": "yellow",
+   "border": "yellow"
+  },
+  {
+   "id": "info",
+   "type": "code",
+   "x": 540,
+   "y": 900,
+   "w": 1020,
+   "size": 42,
+   "min_lines": 3,
+   "title": "why the gap",
+   "hl": "yellow",
+   "border": "yellow",
+   "lines": [
+    "arg can't update in place",
+    "old object: {{gone}}",
+    "new object: {{not yet}}"
+   ]
+  },
+  {
+   "id": "chk",
+   "type": "code",
+   "x": 540,
+   "y": 700,
+   "w": 1020,
+   "size": 42,
+   "min_lines": 3,
+   "title": "main.tf",
+   "hl": "purple",
+   "border": "purple",
+   "lines": [
+    "lifecycle {",
+    "  {{create_before_destroy}}",
+    "    {{= true}}  }"
+   ]
+  },
+  {
+   "id": "gen",
+   "type": "code",
+   "x": 540,
+   "y": 1000,
+   "w": 1020,
+   "size": 42,
+   "min_lines": 2,
+   "title": "new order",
+   "hl": "cyan",
+   "border": "cyan",
+   "lines": [
+    "{{1. create new}}",
+    "2. destroy old"
+   ]
+  },
+  {
+   "id": "ci",
+   "type": "code",
+   "x": 540,
+   "y": 1240,
+   "w": 1020,
+   "size": 42,
+   "min_lines": 2,
+   "title": "watch out",
+   "hl": "red",
+   "border": "red",
+   "lines": [
+    "{{unique names}} collide",
+    "use name_prefix"
+   ]
+  },
+  {
+   "id": "baitq",
+   "type": "text",
+   "x": 540,
+   "y": 560,
+   "text": "{{default}} or case by case?",
+   "font": "marker",
+   "size": 50,
+   "weight": "ExtraBold",
+   "color": "white",
+   "hl": "yellow",
+   "upper": true
+  },
+  {
+   "id": "yesbox",
+   "type": "window",
+   "x": 320,
+   "y": 880,
+   "w": 420,
+   "h": 200,
+   "title": "",
+   "body": "{{DEFAULT}}",
+   "body_size": 46,
+   "hl": "cyan",
+   "border": "cyan",
+   "status": "cyan"
+  },
+  {
+   "id": "nobox",
+   "type": "window",
+   "x": 760,
+   "y": 880,
+   "w": 420,
+   "h": 200,
+   "title": "",
+   "body": "{{CASE BY CASE}}",
+   "body_size": 44,
+   "hl": "yellow",
+   "border": "yellow",
+   "status": "yellow"
+  },
+  {
+   "id": "follow",
+   "type": "text",
+   "x": 540,
+   "y": 1110,
+   "text": "Follow me for {{one DevOps fix}} every day",
+   "font": "sans",
+   "size": 44,
+   "weight": "ExtraBold",
+   "color": "white",
+   "hl": "cyan",
+   "upper": false
+  },
+  {
+   "id": "tags",
+   "type": "text",
+   "x": 540,
+   "y": 1240,
+   "text": "#Terraform #InfrastructureAsCode #DevOps",
+   "font": "sans",
+   "size": 40,
+   "weight": "Bold",
+   "color": "white",
+   "hl": "purple",
+   "upper": false
+  }
+ ],
+ "timeline": [
+  {
+   "at": 0,
+   "do": "type",
+   "target": "term",
+   "dur": 0.01
+  },
+  {
+   "at": 0.15,
+   "do": "color",
+   "target": [
+    "term",
+    "term:hl"
+   ],
+   "color": "red",
+   "dur": 0.25,
+   "sfx": "alert"
+  },
+  {
+   "at": 0.3,
+   "do": "shake",
+   "target": "term",
+   "dur": 0.45
+  },
+  {
+   "at": "hook@deleted",
+   "do": "pulse",
+   "target": "sub"
+  },
+  {
+   "at": "hook@created",
+   "do": "shake",
+   "target": "term",
+   "dur": 0.4
+  },
+  {
+   "at": "bug:start",
+   "do": "hide",
+   "target": [
+    "sub",
+    "term"
+   ],
+   "dur": 0.2
+  },
+  {
+   "at": "bug:start",
+   "do": "show",
+   "target": [
+    "xmark",
+    "panic"
+   ],
+   "anim": "pop",
+   "dur": 0.4,
+   "sfx": "whoosh",
+   "stagger": 0.08
+  },
+  {
+   "at": "bug@argument",
+   "do": "pulse",
+   "target": "panic"
+  },
+  {
+   "at": "bug@plan",
+   "do": "show",
+   "target": "tmpl",
+   "anim": "slide_up",
+   "dur": 0.4
+  },
+  {
+   "at": "bug@replacement",
+   "do": "pulse",
+   "target": "tmpl"
+  },
+  {
+   "at": "bug@nothing",
+   "do": "shake",
+   "target": "tmpl",
+   "dur": 0.4,
+   "sfx": "alert"
+  },
+  {
+   "at": "why:start",
+   "do": "hide",
+   "target": [
+    "xmark",
+    "panic",
+    "tmpl"
+   ],
+   "dur": 0.25
+  },
+  {
+   "at": "why:start",
+   "do": "show",
+   "target": "two",
+   "anim": "pop",
+   "dur": 0.4
+  },
+  {
+   "at": "why@default",
+   "do": "pulse",
+   "target": "two"
+  },
+  {
+   "at": "why@destroys",
+   "do": "show",
+   "target": "info",
+   "anim": "slide_up",
+   "dur": 0.4
+  },
+  {
+   "at": "why@new",
+   "do": "pulse",
+   "target": "info"
+  },
+  {
+   "at": "fix:start",
+   "do": "hide",
+   "target": [
+    "two",
+    "info"
+   ],
+   "dur": 0.25
+  },
+  {
+   "at": "fix:start",
+   "do": "show",
+   "target": "chk",
+   "anim": "slide_up",
+   "dur": 0.4
+  },
+  {
+   "at": "fix@lifecycle",
+   "do": "pulse",
+   "target": "chk"
+  },
+  {
+   "at": "fix@first",
+   "do": "show",
+   "target": "gen",
+   "anim": "slide_up",
+   "dur": 0.4,
+   "sfx": "ding"
+  },
+  {
+   "at": "fix@after",
+   "do": "pulse",
+   "target": "gen"
+  },
+  {
+   "at": "fix@unique",
+   "do": "show",
+   "target": "ci",
+   "anim": "slide_up",
+   "dur": 0.4
+  },
+  {
+   "at": "fix@together",
+   "do": "shake",
+   "target": "ci",
+   "dur": 0.4
+  },
+  {
+   "at": "bait:start",
+   "do": "hide",
+   "target": [
+    "chk",
+    "gen",
+    "ci"
+   ],
+   "dur": 0.25
+  },
+  {
+   "at": "bait:start",
+   "do": "show",
+   "target": "baitq",
+   "anim": "pop",
+   "dur": 0.4
+  },
+  {
+   "at": "bait@default",
+   "do": "show",
+   "target": "yesbox",
+   "anim": "slide_up",
+   "dur": 0.4
+  },
+  {
+   "at": "bait@matters",
+   "do": "show",
+   "target": "nobox",
+   "anim": "slide_up",
+   "dur": 0.4
+  },
+  {
+   "at": "follow:start",
+   "do": "show",
+   "target": [
+    "follow",
+    "tags"
+   ],
+   "anim": "slide_up",
+   "dur": 0.4,
+   "stagger": 0.1
+  },
+  {
+   "at": "follow@DevOps",
+   "do": "pulse",
+   "target": [
+    "follow",
+    "tags"
+   ]
+  },
+  {
+   "at": "bug@update",
+   "do": "pulse",
+   "target": "panic"
+  },
+  {
+   "at": "bug@create",
+   "do": "pulse",
+   "target": "tmpl"
+  },
+  {
+   "at": "bug@serves",
+   "do": "color",
+   "target": "tmpl:hl",
+   "color": "red",
+   "dur": 0.3
+  },
+  {
+   "at": "why@before",
+   "do": "pulse",
+   "target": "two"
+  },
+  {
+   "at": "why@creates",
+   "do": "shake",
+   "target": "info",
+   "dur": 0.4
+  },
+  {
+   "at": "fix@block",
+   "do": "pulse",
+   "target": "chk"
+  },
+  {
+   "at": "fix@destroy",
+   "do": "color",
+   "target": "chk:hl",
+   "color": "cyan",
+   "dur": 0.3
+  },
+  {
+   "at": "fix@names",
+   "do": "pulse",
+   "target": "ci"
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+Terraform deleted it first.
+
+Then it created the replacement.
+
+Imagine this: you change one argument on a load balancer target group, and that argument can't be updated in place.
+
+The plan shows:
+-/+ destroy and then create replacement
+
+Read that line slowly.
+Old object goes first.
+New object comes second.
+In between, whatever depended on it has nothing to point at.
+
+Why?
+When an argument can't change in place, Terraform's default is to destroy the existing object and then create the new one.
+
+The fix is one lifecycle block:
+
+lifecycle {
+  create_before_destroy = true
+}
+
+Now Terraform creates the replacement first and destroys the old object after.
+
+Three things to know before you turn it on:
+
+1. Unique names. If the old and new object need the same name, the create fails. Use a generated name (name_prefix or a random suffix) where the resource supports it.
+2. It spreads. Terraform applies create_before_destroy to the resources it depends on too, and you can't switch it off on those.
+3. Read every -/+ in the plan before apply. That symbol is where the gap lives.
+
+Do you set create_before_destroy by default, or only on resources that serve traffic?
+
+Follow me for one DevOps fix every day.
+
+#Terraform #InfrastructureAsCode #DevOps
