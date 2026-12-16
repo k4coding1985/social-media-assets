@@ -111,7 +111,7 @@ def main():
     res['no_illustrative_text'] = not any(re.search('illustrat', t, re.I) for t in texts) and 'illustrat' not in hyp.lower(); ok &= res['no_illustrative_text']
     # no photos: spec lint + the engine opens no image except the K4 badge
     lint = R2.lint_no_photos(json.load(open(a.spec))); res['no_photo_lint_errors'] = lint
-    src = ''.join(open(os.path.join(HERE, f)).read() for f in ('render_2d_reel.py', 'flat_illustrations.py', 'terminal_panel.py'))
+    src = ''.join(open(os.path.join(HERE, f)).read() for f in ('render_2d_reel.py', 'flat_illustrations.py', 'terminal_panel.py', 'iso_scenes.py', 'iso_base.py'))
     res['engine_image_opens'] = src.count('Image.open(')
     res['no_photos'] = not lint and res['engine_image_opens'] == 1; ok &= res['no_photos']
     res['PASS'] = bool(ok); json.dump(res, open(a.mp4 + '.qa.json', 'w'), indent=1); print(json.dumps(res, indent=1)); sys.exit(0 if ok else 1)

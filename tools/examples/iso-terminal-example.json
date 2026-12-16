@@ -1,0 +1,219 @@
+{
+ "slug": "python-os-path-join-absolute-path-leaks-files-iso",
+ "template": "isometric",
+ "series": "Backend Basics #20",
+ "next": 21,
+ "handle": "@K4CODING",
+ "title": "os.path.join let users read /etc/passwd",
+ "hook": "ONE FILENAME = SERVER FILE LEAK",
+ "accent": "#FFC857",
+ "watermark": "join",
+ "topic_card": 0,
+ "question": "A: resolve + check or B: block slashes?",
+ "fact_source": "https://docs.python.org/3/library/os.path.html#os.path.join (if a segment is an absolute path, all previous segments are ignored) + https://docs.python.org/3/library/pathlib.html (Path.resolve, PurePath.is_relative_to, 3.9+); terminal output reproduced on the box with Python 3.13.5",
+ "voice": {
+  "ref": "/workspace/ingress/work/tts2/ref_am_michael.wav",
+  "exaggeration": 0.45,
+  "cfg_weight": 0.4,
+  "seed": 1600
+ },
+ "scenes": [
+  {
+   "id": "hook",
+   "bg": "#5A1F2B",
+   "icon": "warning",
+   "motion": "popin",
+   "tags": [
+    "THE BUG"
+   ],
+   "headline": "Your server leaked a file",
+   "sub": "file=/etc/passwd -> sent back",
+   "illustration": {
+    "type": "iso",
+    "scene": "datacenter",
+    "fail_at": 0.3,
+    "banner": [
+     "FILE LEAKED",
+     0.2
+    ],
+    "svc": "serve.py"
+   },
+   "voice": "One file name just leaked your server's system files.",
+   "caption": "One file name just leaked your server's system files."
+  },
+  {
+   "id": "why",
+   "bg": "#1F3A5F",
+   "icon": "code",
+   "motion": "slide",
+   "tags": [
+    "WHY",
+    "PYTHON"
+   ],
+   "headline": "Absolute path wins",
+   "illustration": {
+    "type": "iso",
+    "scene": "layers",
+    "items": [
+     [
+      "uploads/",
+      "cyan"
+     ],
+     [
+      "os.path.join",
+      "violet"
+     ],
+     [
+      "/etc/passwd",
+      "red"
+     ]
+    ],
+    "bad_idx": 0,
+    "fail_at": 0.9
+   },
+   "code": {
+    "file": "serve.py",
+    "lines": [
+     "os.path.join(\"uploads\",",
+     "             name)",
+     "# name = \"/etc/passwd\"",
+     "# -> \"/etc/passwd\""
+    ],
+    "bad": [
+     0,
+     1
+    ],
+    "mark_at": 1.4,
+    "stamp": {
+     "text": "uploads/ GONE",
+     "color": "red"
+    }
+   },
+   "voice": "A leading slash makes path join drop your uploads folder.",
+   "caption": "A leading slash makes os.path.join drop your uploads folder."
+  },
+  {
+   "id": "bait",
+   "type": "question",
+   "bg": "#4A2C6B",
+   "icon": "question",
+   "tags": [
+    "YOUR TURN"
+   ],
+   "voice": "A, resolve and check, or B, block slashes? Comment A or B.",
+   "caption": "A: resolve + check or B: block slashes? Comment A or B.",
+   "yes": "A",
+   "no": "B",
+   "illustration": {
+    "type": "iso",
+    "scene": "compare",
+    "left": [
+     "A: RESOLVE",
+     "cyan",
+     [
+      "resolve()",
+      "is_relative_to",
+      "403 outside"
+     ]
+    ],
+    "right": [
+     "B: BLOCK /",
+     "violet",
+     [
+      "reject /",
+      "reject ..",
+      "manual list"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "follow",
+   "type": "end",
+   "bg": "#12233B",
+   "icon": "follow",
+   "illustration": {
+    "type": "iso",
+    "scene": "datacenter",
+    "fail_at": 0.3,
+    "banner": [
+     "FILE LEAKED",
+     0.2
+    ],
+    "svc": "serve.py"
+   },
+   "voice": "Follow K four coding for part twenty-one.",
+   "caption": "Follow K4Coding for part 21."
+  }
+ ],
+ "terminal": {
+  "after": "why",
+  "title": "server  \u2014  bash",
+  "broken_cmd": "python3 serve.py /etc/passwd",
+  "error_lines": [
+   {
+    "text": "open: /etc/passwd",
+    "hl": false
+   },
+   {
+    "text": "root:x:0:0:root:/root:/bin/bash",
+    "hl": "red"
+   }
+  ],
+  "fix_cmd": "python3 safe.py /etc/passwd",
+  "success_lines": [
+   "403: outside uploads",
+   {
+    "text": "$ python3 safe.py cat.txt",
+    "hl": false
+   },
+   "open: cat.txt",
+   "meow"
+  ],
+  "beats": {
+   "broken": {
+    "headline": "Ask for /etc/passwd",
+    "voice": "A user sends a name starting with a slash.",
+    "caption": "A user sends a name starting with a slash."
+   },
+   "error": {
+    "headline": "File sent back",
+    "voice": "Your server opens the password file and returns it.",
+    "caption": "Your server opens /etc/passwd and returns it."
+   },
+   "fix": {
+    "headline": "resolve() + check",
+    "voice": "Resolve the path, then check it stays inside uploads.",
+    "caption": "resolve() the path, then is_relative_to(uploads)."
+   },
+   "success": {
+    "headline": "Blocked. Uploads work",
+    "voice": "Outside paths blocked. Normal files load.",
+    "caption": "Outside paths blocked. Normal files load."
+   }
+  }
+ },
+ "variants": {
+  "facebook": {
+   "title": "Fix: os.path.join path leak in Python",
+   "hook": "THIS JOIN LEAKED A SERVER FILE",
+   "scenes": {
+    "hook": {
+     "voice": "Path join can hand your server files to any user. Here is the fix.",
+     "caption": "os.path.join can hand your server files to any user. Here's the fix.",
+     "headline": "path join leaked a file"
+    }
+   }
+  }
+ },
+ "cover_illustration": {
+  "type": "iso",
+  "scene": "datacenter",
+  "fail_at": 0.3,
+  "banner": [
+   "FILE LEAKED",
+   0.2
+  ],
+  "svc": "serve.py"
+ }
+}

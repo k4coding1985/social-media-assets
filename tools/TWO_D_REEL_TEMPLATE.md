@@ -17,6 +17,8 @@ Spec key: `terminal` (see below). Same look as the approved Short in
 `/workspace/shorts-template/2d-explainer-template/approved-short-terminal-nov30/`; the engine is `tools/terminal_panel.py`
 (copied from there and extended). All rules below still apply to the terminal frames (badge, voice, no music, no photos, no "illustrative").
 
+**16 Dec 2026: isometric mode.** Add `"template": "isometric"` to a spec to render the same Reel with isometric scenes; see `ISOMETRIC_REEL_TEMPLATE.md`. Without that key this 2D template renders exactly as before.
+
 ## Rules (do not break)
 
 - **Flat 2D motion graphics** drawn with PIL and encoded with ffmpeg. No 3D, no Pixar look, no AI video, **no photos or stock images**.

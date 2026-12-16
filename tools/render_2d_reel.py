@@ -20,6 +20,12 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import flat_illustrations as FLAT
 import terminal_panel as TP
+ISO = None   # tools/iso_scenes.py, imported only for isometric scenes ("template": "isometric" or illustration type "iso")
+def iso_mod():
+    global ISO
+    if ISO is None:
+        import iso_scenes as _iso; ISO = _iso
+    return ISO
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FONTS = os.path.join(HERE, 'fonts')
@@ -308,10 +314,33 @@ def load_spec(path, variant):
         ill = s.get('illustration')
         if ill is not None:
             typ = ill if isinstance(ill, str) else ill.get('type')
-            if typ not in FLAT.TYPES: sys.exit(f'scene {s["id"]}: unknown illustration {typ!r}; use one of {FLAT.TYPES}')
+            if typ == 'iso':
+                if isinstance(ill, str) or ill.get('scene') not in iso_mod().ISO_TYPES: sys.exit(f'scene {s["id"]}: iso illustration needs "scene" = one of {iso_mod().ISO_TYPES}')
+                for k_, v_ in ill.items():
+                    if isinstance(v_, (str, list)) and BANNED.search(json.dumps(v_)): sys.exit(f'banned word in scene {s["id"]} iso illustration')
+            elif typ not in FLAT.TYPES: sys.exit(f'scene {s["id"]}: unknown illustration {typ!r}; use one of {FLAT.TYPES} or "iso"')
             for c in ([] if isinstance(ill, str) else ill.get('chips', [])):
                 if BANNED.search(c if isinstance(c, str) else c.get('text', '')): sys.exit('banned word in chip')
+    tpl = spec.get('template', '2d')
+    if tpl not in ('2d', 'isometric'): sys.exit(f'unknown template {tpl!r}: use "2d" (default) or "isometric"')
+    if tpl == 'isometric':   # isometric Reels: every explainer/end scene is an isometric scene (terminal + question scenes stay as they are)
+        for s in spec['scenes']:
+            typ = s.get('type', 'scene'); ill = s.get('illustration')
+            if typ in ('scene', 'end') and not (isinstance(ill, dict) and ill.get('type') == 'iso'):
+                sys.exit(f'template isometric: scene {s["id"]} needs "illustration": {{"type": "iso", "scene": ...}}')
+            if typ == 'question' and ill is not None and not (isinstance(ill, dict) and ill.get('type') == 'iso'):
+                sys.exit(f'template isometric: question scene {s["id"]} illustration must be iso (or none)')
+        ci = spec.get('cover_illustration')
+        if ci is not None and not (isinstance(ci, dict) and ci.get('type') == 'iso'): sys.exit('template isometric: cover_illustration must be iso')
     return spec
+
+def iso_bg(bg, w, h):
+    # Isometric template background: deep navy gradient tinted by the scene colour (flat, no images).
+    top = tuple(int(10 * .6 + c * .30) for c in bg); bot = tuple(int(26 * .7 + c * .42) for c in bg)
+    g = Image.new('RGBA', (1, h))
+    for y in range(h): k = y / h; g.putpixel((0, y), tuple(int(top[i] + (bot[i] - top[i]) * k) for i in range(3)) + (255,))
+    im = g.resize((w, h))
+    return im
 
 def build_timeline(spec, voice, fake):
     lead = spec.get('lead', 0.15); t = lead; chunks = [np.zeros(int(lead * SR), np.float32)]; tl = []
@@ -350,7 +379,8 @@ class Reel:
     def prep(self, s, i, L=None, st=0.0, en=0.0):
         a = {}; typ = s.get('type', 'scene'); typ = 'scene' if typ == 'photo' else typ
         a['bg'] = hexrgb(s.get('bg', PALETTE[i % len(PALETTE)]))
-        bgim = Image.new('RGBA', (W, H), a['bg'] + (255,))
+        self.iso_tpl = self.spec.get('template', '2d') == 'isometric'
+        bgim = iso_bg(a['bg'], W, H) if self.iso_tpl else Image.new('RGBA', (W, H), a['bg'] + (255,))
         wm = s.get('watermark', self.spec.get('watermark', ''))
         if wm:
             wl = text_layer(wm.upper(), F('Black', 360), (255, 255, 255, 16), pad=0); paste_t(bgim, wl, W / 2, 1660)
@@ -364,7 +394,15 @@ class Reel:
         if s.get('sub'): a['sub'] = multiline(s['sub'], F('Medium', 38), (255, 255, 255, 225), W - 120, 1.15)
         a['icon'] = icon(s.get('icon', 'code'), tuple(int(c * .8) for c in self.accent) if s.get('icon_color') is None else hexrgb(s['icon_color']), 150)
         has_code = bool(s.get('code'))
-        if s.get('illustration') is not None:
+        ill = s.get('illustration')
+        if isinstance(ill, dict) and ill.get('type') == 'iso':
+            size = (1000, 420) if has_code else (1040, 800)
+            if typ == 'question': size = (900, 440)
+            if typ == 'end': size = (960, 560)
+            dur = max(1.0, en - st) + (2.0 if i == 0 else 0.0)
+            a['panel_size'] = size; a['panel_items'] = None; a['panel_iso'] = iso_mod().IsoPanel(ill, size[0], size[1], dur=dur)
+            a['panel_base'] = Image.new('RGBA', size, (0, 0, 0, 0)); a['panel_shadow'] = self.iso_glow(size)
+        elif ill is not None:
             size = (940, 360) if has_code else (960, 620)
             if typ in ('question', 'end'): size = (800, 440)
             a['panel_size'] = size; a['panel_items'] = FLAT.build(s['illustration'], size[0], size[1], self.accent)
@@ -410,6 +448,12 @@ class Reel:
                                      text_x1=round(TERM_X + TP.PAD_X + widest), max_cols=max(len(x) for x in T['cmd'] + T['out']),
                                      rows=T['rows'], start=round(st, 3), end=round(en, 3)))
         return dict(beat=beat, t0=t0, out_at=out_at, top=top, h=h, enter=T['enter'])
+
+    def iso_glow(self, size):
+        # soft floor glow under a floating isometric stage (replaces the 2D card shadow)
+        w, h = size; im = Image.new('RGBA', size, (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+        d.ellipse([w * .08, h * .30, w * .92, h * .95], fill=(120, 170, 255, 34))
+        return im.filter(ImageFilter.GaussianBlur(40))
 
     def panel_base(self, size, bg):
         w, h = size; k = 3; im = Image.new('RGBA', (w * k, h * k), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
@@ -475,7 +519,9 @@ class Reel:
     # ---- frame drawing
     def draw_panel(self, c, a, s, t, cx, cy):
         size = a['panel_size']; mo = s.get('motion', 'popin'); sd = 0.55
-        panel = a['panel_base'].copy(); FLAT.draw(panel, a['panel_items'], t)
+        panel = a['panel_base'].copy()
+        if a.get('panel_iso') is not None: panel.alpha_composite(a['panel_iso'].draw(t))
+        else: FLAT.draw(panel, a['panel_items'], t)
         p = t / sd; scale, ang, dx, alpha = 1.0, -1.2, 0, clamp(t / 0.15)
         if mo == 'popin': scale = 0.55 + 0.45 * back(p)
         elif mo == 'slide': dx = (1 - eo3(p)) * 900
@@ -620,9 +666,14 @@ class Reel:
         s = self.spec; sc = next((x for x in self.scenes if 'panel_items' in x['a']), None)
         c = Image.new('RGBA', (W, H), hexrgb(s.get('cover_bg', '#12233B')) + (255,))
         if sc:
-            a = sc['a']; size = (980, 760); panel = self.panel_base(size, a['bg'])
-            FLAT.draw(panel, FLAT.build(s.get('cover_illustration', sc['s']['illustration']), size[0], size[1], self.accent), 30.0)
-            paste_t(c, shadow_for(size, r=34), W / 2, 1290, 1, -2); paste_t(c, panel, W / 2, 1270, 1, -2)
+            a = sc['a']; size = (980, 760); cil = s.get('cover_illustration', sc['s']['illustration'])
+            if isinstance(cil, dict) and cil.get('type') == 'iso':
+                c.alpha_composite(iso_bg(a['bg'], W, H)); panel = iso_mod().IsoPanel(cil, size[0], size[1], dur=6.0).draw(4.0)
+                paste_t(c, self.iso_glow(size), W / 2, 1290); paste_t(c, panel, W / 2, 1270)
+            else:
+                panel = self.panel_base(size, a['bg'])
+                FLAT.draw(panel, FLAT.build(cil, size[0], size[1], self.accent), 30.0)
+                paste_t(c, shadow_for(size, r=34), W / 2, 1290, 1, -2); paste_t(c, panel, W / 2, 1270, 1, -2)
             paste_t(c, a['icon'], W / 2 - 430, 900, 1.1, 0)
         t = s['title']; f = fit_font(t, 'Black', 130, W - 120, 4, 64)
         tl = multiline(t, f, WHITE, W - 120, 1.05, 'center', stroke=6, stroke_fill=(8, 14, 26))
@@ -669,6 +720,7 @@ def main():
     open(os.path.join(a.out_dir, slug + '.srt'), 'w').write('\n'.join(f"{i + 1}\n{ts(c['st'])} --> {ts(c['en'])}\n{' '.join(w for w, _, _ in c['words'])}\n" for i, c in enumerate(r.caps)))
     # credits
     cr = [f"{spec.get('series', '')} {spec['title']}".strip(), '', 'Graphics: built-in flat 2D vector illustrations drawn in PIL (tools/flat_illustrations.py). No photos used.']
+    if spec.get('template') == 'isometric': cr[2] = 'Graphics: built-in isometric vector scenes drawn in PIL (tools/iso_scenes.py). No photos used.'
     if r.term_layout: cr.append('Terminal segment: drawn with PIL (tools/terminal_panel.py), JetBrains Mono.')
     cr += ['Voice: Chatterbox TTS (Resemble AI, MIT), reference voice ref_am_michael. Voice only, no music.', 'Fonts: Poppins, JetBrains Mono (SIL OFL 1.1).']
     open(os.path.join(a.out_dir, slug + '-credits.txt'), 'w').write('\n'.join(cr) + '\n')
