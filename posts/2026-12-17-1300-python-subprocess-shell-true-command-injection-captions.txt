@@ -1,0 +1,18 @@
+INSTAGRAM:
+Can one input let a hacker run commands through your Python script?
+
+subprocess.run with shell=True hands user input to the shell, so a semicolon starts a second command (shell injection). Fix: pass a list, subprocess.run(["cat", name]), and drop shell=True. The whole input stays one argument.
+For user input: A: list of args or B: shell=True? Comment A or B.
+Send this to a dev who builds shell commands from user input.
+Save this for later.
+Backend Basics, part 21
+#python #cybersecurity #backenddevelopment #programming
+Follow @k4coding for part 22 of Backend Basics
+
+FACEBOOK:
+One line of Python can let a hacker run commands on your server.
+
+subprocess.run("cat " + name, shell=True) passes user input to the shell, so "a; echo HACKED" runs a second command. Pass a list instead, subprocess.run(["cat", name]), with no shell=True, and the input stays one file name.
+For user input: A: a list of args or B: shell=True? Comment A or B.
+Follow K4coding for part 22 of Backend Basics.
+#python #cybersecurity #programming

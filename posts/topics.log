@@ -81,9 +81,10 @@
 2026-12-14 1300 Backend Basics #18 bash-sort-redirect-same-file-empties-sort-o 2D | ig48h views=6 watch=1.07s comments=0 shares=0
 2026-12-14 1800 JS Gotchas #19 javascript-await-foreach-does-not-wait-for-of 2D | ig48h views=3 watch=0.58s comments=0 shares=0
 2026-12-14 2100 SQL Bugs #16 sql-update-without-where-wipes-every-row 2D | ig48h views=8 watch=1.22s comments=0 shares=0
-2026-12-15 1300 Backend Basics #19 bash-password-in-history-read-s 2D
-2026-12-15 1800 JS Gotchas #20 javascript-splice-deletes-array-items-use-slice 2D
-2026-12-15 2100 Git Mistakes #18 git-revert-merge-commit-needs-m-1 2D
+2026-12-15 1300 Backend Basics #19 bash-password-in-history-read-s 2D | ig48h views=10 watch=1.9s comments=0 shares=0
+2026-12-15 1800 JS Gotchas #20 javascript-splice-deletes-array-items-use-slice 2D | ig48h views=17 watch=2.22s comments=0 shares=0
+2026-12-15 2100 Git Mistakes #18 git-revert-merge-commit-needs-m-1 2D | ig48h views=6 watch=0.93s comments=0 shares=0
 2026-12-16 1300 Backend Basics #20 python-os-path-join-absolute-path-leaks-files 2D
 2026-12-16 1800 JS Gotchas #21 javascript-number-empty-string-zero-price ISO
 2026-12-16 2100 Git Mistakes #19 git-reset-hard-lost-commit-reflog-recover ISO
+2026-12-17 1300 Backend Basics #21 python-subprocess-shell-true-command-injection ISO
