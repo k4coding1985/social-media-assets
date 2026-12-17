@@ -1,0 +1,16 @@
+=== INSTAGRAM ===
+Why is your SQL cart total wrong when prices are stored as REAL (float)?
+A REAL column stores binary floating point, so 0.1 + 0.2 is not exactly 0.3 and SUM(price) - 0.3 returns 5.55111512312578e-17, not 0. Store money as whole cents in an INTEGER column so the math stays exact.
+A: INTEGER cents or B: NUMERIC? Comment A or B.
+Send this to a dev who stores prices in a float column.
+Save this for later.
+SQL Bugs, part 17
+#sql #sqlite #database #backenddeveloper
+Follow @k4coding for part 18 of SQL Bugs
+
+=== FACEBOOK ===
+Storing prices as floats in SQL made a cart total come out wrong. Here's why.
+SQLite stores REAL values as IEEE 754 binary floating point, which can't represent 0.1 exactly, so SUM(price) - 0.3 gives 5.55111512312578e-17 instead of 0. Fix: store money as whole cents in an INTEGER column, and the check passes.
+Which would you use: A) INTEGER cents or B) NUMERIC? Comment A or B.
+SQL Bugs, part 17. Follow K4coding for part 18.
+#sql #database #coding
