@@ -1,0 +1,31 @@
+Still on gp2? You're overpaying.
+
+gp2 to gp3: the cheapest AWS fix you can ship this week
+
+Most AWS accounts I look at still have gp2 EBS volumes. They work, so nobody touches them. But AWS prices gp3 up to 20% lower per GB than gp2, and the switch needs no downtime.
+
+Why gp3 is different
+gp2 ties performance to size. Small volumes lean on burst credits to reach 3,000 IOPS, and when the credits run out, disk I/O drops.
+gp3 gives a 3,000 IOPS and 125 MiB/s baseline at any size, with no burst credits. Need more? Provision IOPS and throughput separately, without buying extra storage.
+
+The 5-step migration
+1. Find them. Run aws ec2 describe-volumes with a filter on volume-type gp2, in every region you use. Include volumes your Kubernetes clusters created.
+
+2. Check real performance first. Large gp2 volumes can have more than 3,000 IOPS baseline. Read actual IOPS and throughput from CloudWatch, and provision that on gp3 if needed.
+
+3. Modify in place. aws ec2 modify-volume with --volume-type gp3. The volume stays attached and the app keeps running (Elastic Volumes).
+
+4. Let it finish. The state moves through modifying and optimizing to completed. AWS says a fully used 1 TiB volume takes about 6 hours, and performance stays at least at the source level during the change.
+
+5. Stop new gp2. Set gp3 in your Kubernetes StorageClass (EBS CSI driver, type: gp3) and make it the default. Use gp3 in Terraform, launch templates and AMI block device mappings. Existing PVs stay gp2 until you modify them.
+
+The mistake to avoid
+Switching a big, busy gp2 volume to gp3 at default settings without checking its numbers. Measure first, then match.
+
+Full slide guide in the PDF below.
+
+Which is bigger in your account right now: forgotten gp2 volumes or unattached volumes nobody owns?
+
+Follow me for one DevOps fix every day.
+
+#AWS #FinOps #DevOps
