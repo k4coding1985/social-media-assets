@@ -1,0 +1,16 @@
+=== INSTAGRAM ===
+Why does DEBUG=false still turn on debug mode in JavaScript and leak your password?
+process.env values are always strings, and the string "false" is truthy, so if (process.env.DEBUG) still runs. Compare the exact string: process.env.DEBUG === "true".
+A: === "true" or B: JSON.parse? Comment A or B.
+Send this to a dev who checks env flags with a plain if.
+Save this for later.
+JS Gotchas, part 22
+#javascript #nodejs #webdevelopment #jsbugs
+Follow @k4coding for part 23 of JS Gotchas
+
+=== FACEBOOK ===
+Setting DEBUG=false still printed a password into the server logs. Here's why.
+In Node.js, process.env values are strings, and "false" is a non-empty string, so it counts as true in an if check. Fix: compare against the exact string, process.env.DEBUG === "true".
+Which would you use: A) === "true" or B) JSON.parse? Comment A or B.
+JS Gotchas, part 22. Follow K4coding for part 23.
+#javascript #nodejs #coding

@@ -88,3 +88,4 @@
 2026-12-16 1800 JS Gotchas #21 javascript-number-empty-string-zero-price ISO
 2026-12-16 2100 Git Mistakes #19 git-reset-hard-lost-commit-reflog-recover ISO
 2026-12-17 1300 Backend Basics #21 python-subprocess-shell-true-command-injection ISO
+2026-12-17 1800 JS Gotchas #22 javascript-env-string-false-is-truthy-debug-leaks-password ISO
