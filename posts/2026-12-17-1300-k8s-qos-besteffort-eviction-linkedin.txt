@@ -1,0 +1,29 @@
+No requests set. Evicted first.
+
+A quiet Kubernetes default that bites during node pressure.
+
+Every Pod gets a QoS class from its resources:
+
+Guaranteed: every container sets CPU and memory requests, and limits equal to them.
+Burstable: at least one request or limit is set.
+BestEffort: nothing set at all.
+
+When a node runs short on memory or disk, the kubelet prefers to evict BestEffort Pods first, then Burstable, and Guaranteed last.
+
+So that "temporary" Deployment with no resources block is the first thing to go when the node gets busy. And the scheduler places it with zero reservation, so it can land on an already crowded node.
+
+The fix:
+
+1. Check what you are running:
+kubectl get pod <name> -o jsonpath='{.status.qosClass}'
+2. Set requests on everything, based on real usage, not guesses.
+3. For critical workloads, set limits equal to requests to get Guaranteed.
+4. Add a LimitRange per namespace so new containers get default requests.
+
+Requests are not just a scheduling hint. They decide who survives.
+
+Do your production Pods run as Burstable, or have you made the critical ones Guaranteed?
+
+Follow me for one DevOps fix every day.
+
+#Kubernetes #SRE #DevOps
