@@ -1,0 +1,32 @@
+Your container ignored SIGTERM.
+
+Every rollout, the same pattern:
+Pods sit in Terminating for the full grace period.
+Then they exit with code 137.
+In-flight requests get cut off.
+
+The app wasn't slow to shut down.
+It never heard the signal.
+
+Often the cause is one line in the Dockerfile:
+
+CMD node server.js
+
+That's shell form. Docker runs it as /bin/sh -c "node server.js".
+The shell becomes PID 1.
+Kubernetes (or docker stop) sends SIGTERM to PID 1, and the shell may not pass it on to your app.
+When the grace period ends, it sends SIGKILL. Exit 137.
+
+The fix:
+→ Use exec form: CMD ["node", "server.js"]
+→ In entrypoint scripts, end with exec "$@" so your app replaces the shell
+→ Handle SIGTERM in code: stop taking new work, finish open requests, close connections
+→ If your app spawns child processes, add a tiny init (tini, or docker run --init)
+
+Quick check: open a shell in the container and run ps. If PID 1 is sh, your app may never see SIGTERM.
+
+Exec form everywhere, or tini in every image?
+
+Follow me for one DevOps fix every day.
+
+#Docker #Kubernetes #DevOps

@@ -1,0 +1,517 @@
+{
+ "slug": "2026-12-17-1700-docker-shell-form-sigterm-linkedin",
+ "watermark": "",
+ "voice": {
+  "name": "en-IN-NeerjaExpressiveNeural",
+  "rate": "+5%",
+  "pitch": "+0Hz"
+ },
+ "captions": {
+  "enabled": true,
+  "keywords": [
+   "SIGTERM",
+   "PID",
+   "shell",
+   "exec",
+   "form",
+   "killed",
+   "137",
+   "signal",
+   "tini",
+   "grace"
+  ],
+  "keyword_color": "yellow",
+  "max_chars": 30
+ },
+ "cover_at": "why@shell+0.6",
+ "tail": 1.8,
+ "chapters": [
+  {
+   "id": "hook",
+   "text": "SIGTERM {{IGNORED}}",
+   "color": "red"
+  },
+  {
+   "id": "bug",
+   "at": "bug:start",
+   "text": "EXIT {{137}}",
+   "color": "red"
+  },
+  {
+   "id": "why",
+   "at": "why:start",
+   "text": "SHELL IS {{PID 1}}",
+   "color": "yellow"
+  },
+  {
+   "id": "fix",
+   "at": "fix:start",
+   "text": "EXEC {{FORM}}",
+   "color": "purple"
+  },
+  {
+   "id": "bait",
+   "at": "bait:start",
+   "text": "EXEC OR {{TINI}}?",
+   "color": "yellow"
+  }
+ ],
+ "voiceover": [
+  {
+   "id": "hook",
+   "text": "Your container ignored SIGTERM. Then it got killed."
+  },
+  {
+   "id": "bug",
+   "text": "Imagine: every deploy drops requests. Pods hang in Terminating, then exit with code 137."
+  },
+  {
+   "id": "why",
+   "text": "Why? Shell form CMD runs your app under slash bin slash sh. The shell is PID 1, and may not pass the signal on."
+  },
+  {
+   "id": "fix",
+   "text": "The fix: exec form, a JSON array, so your app is PID 1. Exec it from entrypoint scripts, and handle SIGTERM in code."
+  },
+  {
+   "id": "bait",
+   "text": "Do you use exec form everywhere, or a tiny init like tini?"
+  },
+  {
+   "id": "follow",
+   "text": "Follow me for one DevOps fix every day."
+  }
+ ],
+ "elements": [
+  {
+   "id": "sub",
+   "type": "text",
+   "x": 540,
+   "y": 430,
+   "text": "pod {{terminating}}...",
+   "font": "sans",
+   "size": 50,
+   "weight": "ExtraBold",
+   "color": "white",
+   "hl": "red",
+   "upper": true,
+   "start_visible": true
+  },
+  {
+   "id": "term",
+   "type": "code",
+   "x": 540,
+   "y": 860,
+   "w": 1020,
+   "size": 42,
+   "min_lines": 3,
+   "title": "kubectl get pods",
+   "hl": "red",
+   "border": "red",
+   "lines": [
+    "api-7f9c  1/1",
+    "{{Terminating}}  30s",
+    "{{exit code 137}}"
+   ],
+   "start_visible": true
+  },
+  {
+   "id": "xmark",
+   "type": "badge",
+   "kind": "x",
+   "x": 540,
+   "y": 540,
+   "r": 54,
+   "color": "red"
+  },
+  {
+   "id": "panic",
+   "type": "text",
+   "x": 540,
+   "y": 720,
+   "text": "{{requests}} dropped",
+   "font": "sans",
+   "size": 50,
+   "weight": "ExtraBold",
+   "color": "white",
+   "hl": "red",
+   "upper": true
+  },
+  {
+   "id": "tmpl",
+   "type": "code",
+   "x": 540,
+   "y": 1060,
+   "w": 1020,
+   "size": 42,
+   "min_lines": 3,
+   "title": "shutdown",
+   "hl": "red",
+   "border": "red",
+   "lines": [
+    "1. SIGTERM -> PID 1",
+    "{{   ... app never hears ...}}",
+    "2. SIGKILL after grace"
+   ]
+  },
+  {
+   "id": "two",
+   "type": "window",
+   "x": 540,
+   "y": 560,
+   "w": 960,
+   "h": 190,
+   "title": "Dockerfile",
+   "status": "yellow",
+   "body": "{{CMD node server.js}}",
+   "body_size": 46,
+   "hl": "yellow",
+   "border": "yellow"
+  },
+  {
+   "id": "info",
+   "type": "code",
+   "x": 540,
+   "y": 900,
+   "w": 1020,
+   "size": 42,
+   "min_lines": 3,
+   "title": "ps inside container",
+   "hl": "yellow",
+   "border": "yellow",
+   "lines": [
+    "PID 1  {{/bin/sh -c ...}}",
+    "PID 7  node server.js",
+    "signal: {{stuck at sh}}"
+   ]
+  },
+  {
+   "id": "chk",
+   "type": "code",
+   "x": 540,
+   "y": 700,
+   "w": 1020,
+   "size": 42,
+   "min_lines": 3,
+   "title": "Dockerfile",
+   "hl": "purple",
+   "border": "purple",
+   "lines": [
+    "{{CMD [\"node\",}}",
+    "{{     \"server.js\"]}}",
+    "# app is PID 1"
+   ]
+  },
+  {
+   "id": "gen",
+   "type": "code",
+   "x": 540,
+   "y": 1000,
+   "w": 1020,
+   "size": 42,
+   "min_lines": 2,
+   "title": "entrypoint.sh",
+   "hl": "cyan",
+   "border": "cyan",
+   "lines": [
+    "...setup...",
+    "{{exec \"$@\"}}"
+   ]
+  },
+  {
+   "id": "ci",
+   "type": "code",
+   "x": 540,
+   "y": 1240,
+   "w": 1020,
+   "size": 42,
+   "min_lines": 2,
+   "title": "in your code",
+   "hl": "cyan",
+   "border": "cyan",
+   "lines": [
+    "on {{SIGTERM}}: stop intake",
+    "finish requests, exit 0"
+   ]
+  },
+  {
+   "id": "baitq",
+   "type": "text",
+   "x": 540,
+   "y": 560,
+   "text": "{{exec form}} or tini?",
+   "font": "marker",
+   "size": 50,
+   "weight": "ExtraBold",
+   "color": "white",
+   "hl": "yellow",
+   "upper": true
+  },
+  {
+   "id": "yesbox",
+   "type": "window",
+   "x": 320,
+   "y": 880,
+   "w": 420,
+   "h": 200,
+   "title": "",
+   "body": "{{EXEC FORM}}",
+   "body_size": 46,
+   "hl": "cyan",
+   "border": "cyan",
+   "status": "cyan"
+  },
+  {
+   "id": "nobox",
+   "type": "window",
+   "x": 760,
+   "y": 880,
+   "w": 420,
+   "h": 200,
+   "title": "",
+   "body": "{{TINI}}",
+   "body_size": 46,
+   "hl": "yellow",
+   "border": "yellow",
+   "status": "yellow"
+  },
+  {
+   "id": "follow",
+   "type": "text",
+   "x": 540,
+   "y": 1110,
+   "text": "Follow me for {{one DevOps fix}} every day",
+   "font": "sans",
+   "size": 44,
+   "weight": "ExtraBold",
+   "color": "white",
+   "hl": "cyan",
+   "upper": false
+  },
+  {
+   "id": "tags",
+   "type": "text",
+   "x": 540,
+   "y": 1240,
+   "text": "#Docker #Kubernetes #DevOps",
+   "font": "sans",
+   "size": 40,
+   "weight": "Bold",
+   "color": "white",
+   "hl": "purple",
+   "upper": false
+  }
+ ],
+ "timeline": [
+  {
+   "at": 0,
+   "do": "type",
+   "target": "term",
+   "dur": 0.01
+  },
+  {
+   "at": 0.15,
+   "do": "color",
+   "target": [
+    "term",
+    "term:hl"
+   ],
+   "color": "red",
+   "dur": 0.25,
+   "sfx": "alert"
+  },
+  {
+   "at": 0.3,
+   "do": "shake",
+   "target": "term",
+   "dur": 0.45
+  },
+  {
+   "at": "hook@ignored",
+   "do": "pulse",
+   "target": "sub"
+  },
+  {
+   "at": "hook@killed",
+   "do": "shake",
+   "target": "term",
+   "dur": 0.4
+  },
+  {
+   "at": "bug:start",
+   "do": "hide",
+   "target": [
+    "sub",
+    "term"
+   ],
+   "dur": 0.2
+  },
+  {
+   "at": "bug:start",
+   "do": "show",
+   "target": [
+    "xmark",
+    "panic"
+   ],
+   "anim": "pop",
+   "dur": 0.4,
+   "sfx": "whoosh",
+   "stagger": 0.08
+  },
+  {
+   "at": "bug@requests",
+   "do": "pulse",
+   "target": "panic"
+  },
+  {
+   "at": "bug@Terminating",
+   "do": "show",
+   "target": "tmpl",
+   "anim": "slide_up",
+   "dur": 0.4
+  },
+  {
+   "at": "bug@hang",
+   "do": "pulse",
+   "target": "tmpl"
+  },
+  {
+   "at": "bug@137",
+   "do": "shake",
+   "target": "tmpl",
+   "dur": 0.4,
+   "sfx": "alert"
+  },
+  {
+   "at": "why:start",
+   "do": "hide",
+   "target": [
+    "xmark",
+    "panic",
+    "tmpl"
+   ],
+   "dur": 0.25
+  },
+  {
+   "at": "why:start",
+   "do": "show",
+   "target": "two",
+   "anim": "pop",
+   "dur": 0.4
+  },
+  {
+   "at": "why@Shell",
+   "do": "pulse",
+   "target": "two"
+  },
+  {
+   "at": "why@shell",
+   "do": "show",
+   "target": "info",
+   "anim": "slide_up",
+   "dur": 0.4
+  },
+  {
+   "at": "why@PID",
+   "do": "pulse",
+   "target": "info"
+  },
+  {
+   "at": "why@signal",
+   "do": "shake",
+   "target": "info",
+   "dur": 0.4
+  },
+  {
+   "at": "fix:start",
+   "do": "hide",
+   "target": [
+    "two",
+    "info"
+   ],
+   "dur": 0.25
+  },
+  {
+   "at": "fix:start",
+   "do": "show",
+   "target": "chk",
+   "anim": "slide_up",
+   "dur": 0.4
+  },
+  {
+   "at": "fix@JSON",
+   "do": "pulse",
+   "target": "chk"
+  },
+  {
+   "at": "fix@entrypoint",
+   "do": "show",
+   "target": "gen",
+   "anim": "slide_up",
+   "dur": 0.4,
+   "sfx": "ding"
+  },
+  {
+   "at": "fix@handle",
+   "do": "show",
+   "target": "ci",
+   "anim": "slide_up",
+   "dur": 0.4
+  },
+  {
+   "at": "fix@code",
+   "do": "pulse",
+   "target": "ci"
+  },
+  {
+   "at": "bait:start",
+   "do": "hide",
+   "target": [
+    "chk",
+    "gen",
+    "ci"
+   ],
+   "dur": 0.25
+  },
+  {
+   "at": "bait:start",
+   "do": "show",
+   "target": "baitq",
+   "anim": "pop",
+   "dur": 0.4
+  },
+  {
+   "at": "bait@exec",
+   "do": "show",
+   "target": "yesbox",
+   "anim": "slide_up",
+   "dur": 0.4
+  },
+  {
+   "at": "bait@tini",
+   "do": "show",
+   "target": "nobox",
+   "anim": "slide_up",
+   "dur": 0.4
+  },
+  {
+   "at": "follow:start",
+   "do": "show",
+   "target": [
+    "follow",
+    "tags"
+   ],
+   "anim": "slide_up",
+   "dur": 0.4,
+   "stagger": 0.1
+  },
+  {
+   "at": "follow@DevOps",
+   "do": "pulse",
+   "target": [
+    "follow",
+    "tags"
+   ]
+  }
+ ]
+}
