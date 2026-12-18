@@ -1,0 +1,17 @@
+=== INSTAGRAM ===
+Why can one slow API call freeze your entire Python server?
+In Python's requests library, requests.get() has no default timeout (timeout=None). If the remote server stalls, your worker hangs indefinitely until every worker is blocked. Pass timeout=2 (or a connect/read tuple) so it raises ReadTimeout and frees the worker.
+A: timeout per call or B: Session wrapper? Comment A or B.
+Send this to a dev who calls requests.get() without a timeout.
+Save this for later.
+Backend Basics, part 22
+#python #backenddeveloper #webdev #pythonprogramming
+Follow @k4coding for part 23 of Backend Basics
+
+=== FACEBOOK ===
+Did a slow third-party API just hang your whole Python backend?
+requests.get() defaults to no timeout at all, so a stalled response can lock up your worker threads forever. Adding timeout=2 raises ReadTimeout after 2 seconds so your server can return a fallback and stay up.
+How do you enforce it — A: pass timeout on every call, or B: wrap a requests.Session with a default? Comment A or B.
+Backend Basics, part 22
+#python #backend #coding
+Follow K4coding for part 23
