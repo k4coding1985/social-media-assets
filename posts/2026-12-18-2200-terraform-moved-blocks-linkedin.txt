@@ -1,0 +1,43 @@
+One rename destroyed the database.
+
+Terraform moved blocks: refactor IaC without recreating prod
+
+Imagine renaming a Terraform resource in a cleanup PR, merging it, and watching CI destroy and recreate a production RDS instance.
+
+By default, Terraform ties every real cloud object to its address in state. Change a resource label, move it into a module, or switch from count to for_each, and Terraform plans two separate actions: destroy the old address, create the new one.
+
+That is why so many teams either freeze messy Terraform code forever or run manual "terraform state mv" commands from a laptop outside PR review.
+
+Since Terraform 1.1, there is a safer way: the moved block.
+
+What a moved block does
+You declare the address change right in HCL:
+
+moved {
+  from = aws_db_instance.legacy
+  to   = aws_db_instance.primary
+}
+
+Before planning the new address, Terraform checks state for an existing object at the old address. If it finds one, the plan records a state move instead of a replacement: 0 to add, 0 to destroy.
+
+3 refactors you can ship safely
+1. Rename resources cleanly. Change a single label and Terraform moves every instance of that resource together.
+
+2. Switch count to for_each. Map aws_subnet.private[0] to aws_subnet.private["az1"] so removing one item later never shifts every index behind it.
+
+3. Extract or split modules. Move aws_s3_bucket.logs into module.logging.aws_s3_bucket.logs without touching the live bucket.
+
+Why CI/CD loves it
+Every environment (dev, staging, prod) applies the same reviewed PR in order. Fresh environments that never had the old address simply ignore the moved block.
+
+Two guardrails before you clean up
+- Keep moved blocks until every state file using that config has applied them. Removing one early is a breaking change.
+- You cannot move a managed resource into a data source, and moved blocks only work within the same state file.
+
+The full 9-slide visual guide is attached as a PDF.
+
+When you refactor Terraform state, do you use moved blocks in PRs or still run terraform state mv by hand?
+
+Follow me for one DevOps fix every day.
+
+#Terraform #IaC #DevOps
