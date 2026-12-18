@@ -1,0 +1,24 @@
+You deleted the YAML. Prod kept it.
+
+You remove an old CronJob or a stale RoleBinding from Git.
+The PR merges. Argo CD runs automated sync.
+
+And the resource is still running in your cluster.
+
+That surprises a lot of teams moving to GitOps. By default, Argo CD automated sync does not delete resources that disappear from Git. It is a deliberate safety guard so a bad refactor does not wipe live workloads.
+
+The catch: if you never turn pruning on, Git quietly stops being the source of truth for deletions. Retired jobs keep firing. Old Services and RBAC rules linger for months.
+
+A cleaner default for most apps takes three settings:
+
+1. Turn on automatic pruning in your Application sync policy by setting prune to true under automated sync (or via argocd app set --auto-prune).
+2. Leave allowEmpty as false (the default). If someone accidentally empties a manifest folder, Argo CD refuses to delete the entire app.
+3. Protect stateful objects like PersistentVolumeClaims or shared Namespaces with the Argo CD sync-options annotation set to Prune=false, or Prune=confirm if you want a manual check before removal.
+
+Now Git controls creation, updates, and cleanup, without turning one bad commit into an outage.
+
+Do you run Argo CD with auto-prune on everywhere, or prune manually per app?
+
+Follow me for one DevOps fix every day.
+
+#GitOps #ArgoCD #Kubernetes
