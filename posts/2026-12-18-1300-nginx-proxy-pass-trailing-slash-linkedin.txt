@@ -1,0 +1,27 @@
+One slash changes the whole route.
+
+In Nginx, a single "/" at the end of proxy_pass decides whether your backend sees the location prefix or loses it.
+
+Take location /api/ receiving GET /api/users:
+
+Without a trailing slash (no URI path):
+Nginx forwards the full client URI as sent.
+Upstream receives: /api/users
+
+With a trailing slash (a "/" URI path):
+Nginx replaces the matched /api/ prefix with "/".
+Upstream receives: /users
+
+A small config cleanup adds or drops that one character.
+nginx -t passes. Nginx reloads cleanly.
+Then every endpoint starts returning 404 from the app.
+
+Two rules to keep in mind:
+1. Avoid putting a URI path on proxy_pass inside a regex location (~) or a named location (@). Nginx cannot compute the replacement there.
+2. Never stop at nginx -t after a proxy edit. Check upstream access logs or hit the route with curl to confirm the exact path your service receives.
+
+Do you prefer stripping the /api/ prefix at Nginx, or keeping full paths all the way to the backend service?
+
+Follow me for one DevOps fix every day.
+
+#Nginx #DevOps #SRE
