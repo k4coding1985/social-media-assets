@@ -1,0 +1,495 @@
+{
+ "slug": "2026-12-18-1700-k8s-liveness-probe-db-cascade-linkedin",
+ "watermark": "",
+ "voice": {
+  "name": "en-IN-NeerjaExpressiveNeural",
+  "rate": "+5%",
+  "pitch": "+0Hz"
+ },
+ "captions": {
+  "enabled": true,
+  "keywords": [
+   "liveness",
+   "readiness",
+   "database",
+   "kubelet",
+   "restarts",
+   "storm",
+   "livez",
+   "readyz",
+   "outage",
+   "traffic"
+  ],
+  "keyword_color": "yellow",
+  "max_chars": 30
+ },
+ "cover_at": "why@liveness+0.6",
+ "tail": 1.8,
+ "chapters": [
+  {
+   "id": "hook",
+   "text": "LIVENESS {{OUTAGE}}",
+   "color": "red"
+  },
+  {
+   "id": "bug",
+   "at": "bug:start",
+   "text": "RESTART {{STORM}}",
+   "color": "red"
+  },
+  {
+   "id": "why",
+   "at": "why:start",
+   "text": "DON'T PING {{DB}}",
+   "color": "yellow"
+  },
+  {
+   "id": "fix",
+   "at": "fix:start",
+   "text": "SPLIT {{PROBES}}",
+   "color": "purple"
+  },
+  {
+   "id": "bait",
+   "at": "bait:start",
+   "text": "SPLIT OR {{SKIP}}?",
+   "color": "yellow"
+  }
+ ],
+ "voiceover": [
+  {
+   "id": "hook",
+   "text": "Your liveness probe just caused a production outage."
+  },
+  {
+   "id": "bug",
+   "text": "Picture a 3-second database blip. Every pod fails healthz, and kubelet restarts all replicas at once."
+  },
+  {
+   "id": "why",
+   "text": "Why? Liveness checks kill containers. Pinging your database inside liveness turns a tiny hiccup into a restart storm."
+  },
+  {
+   "id": "fix",
+   "text": "The fix: keep liveness local on livez. Check dependencies in readiness on readyz, so pods pause traffic without restarting."
+  },
+  {
+   "id": "bait",
+   "text": "Do you split livez and readyz, or skip liveness probes?"
+  },
+  {
+   "id": "follow",
+   "text": "Follow me for one DevOps fix every day."
+  }
+ ],
+ "elements": [
+  {
+   "id": "sub",
+   "type": "text",
+   "x": 540,
+   "y": 430,
+   "text": "db blip: {{3 seconds}}",
+   "font": "sans",
+   "size": 50,
+   "weight": "ExtraBold",
+   "color": "white",
+   "hl": "red",
+   "upper": true,
+   "start_visible": true
+  },
+  {
+   "id": "term",
+   "type": "code",
+   "x": 540,
+   "y": 860,
+   "w": 1020,
+   "size": 44,
+   "min_lines": 3,
+   "title": "kubectl get pods",
+   "hl": "red",
+   "border": "red",
+   "lines": [
+    "api-1  0/1  {{CrashLoop}}",
+    "api-2  0/1  {{CrashLoop}}",
+    "api-3  0/1  {{CrashLoop}}"
+   ],
+   "start_visible": true
+  },
+  {
+   "id": "xmark",
+   "type": "badge",
+   "kind": "x",
+   "x": 540,
+   "y": 540,
+   "r": 54,
+   "color": "red"
+  },
+  {
+   "id": "panic",
+   "type": "text",
+   "x": 540,
+   "y": 720,
+   "text": "all replicas {{restarted}}",
+   "font": "sans",
+   "size": 50,
+   "weight": "ExtraBold",
+   "color": "white",
+   "hl": "red",
+   "upper": true
+  },
+  {
+   "id": "tmpl",
+   "type": "code",
+   "x": 540,
+   "y": 1060,
+   "w": 1020,
+   "size": 44,
+   "min_lines": 3,
+   "title": "cascade",
+   "hl": "red",
+   "border": "red",
+   "lines": [
+    "1. DB slows -> {{/healthz}} fails",
+    "2. kubelet {{kills}} all pods",
+    "3. reconnect flood hits DB"
+   ]
+  },
+  {
+   "id": "two",
+   "type": "window",
+   "x": 540,
+   "y": 560,
+   "w": 960,
+   "h": 190,
+   "title": "livenessProbe",
+   "status": "yellow",
+   "body": "{{GET /healthz -> DB}}",
+   "body_size": 46,
+   "hl": "yellow",
+   "border": "yellow"
+  },
+  {
+   "id": "info",
+   "type": "code",
+   "x": 540,
+   "y": 900,
+   "w": 1020,
+   "size": 44,
+   "min_lines": 3,
+   "title": "kubelet behavior",
+   "hl": "yellow",
+   "border": "yellow",
+   "lines": [
+    "liveness fail = {{KILL pod}}",
+    "meant for deadlocks only",
+    "result: {{restart storm}}"
+   ]
+  },
+  {
+   "id": "chk",
+   "type": "code",
+   "x": 540,
+   "y": 660,
+   "w": 1020,
+   "size": 44,
+   "min_lines": 2,
+   "title": "livenessProbe",
+   "hl": "purple",
+   "border": "purple",
+   "lines": [
+    "path: {{/livez}}",
+    "# local process only, no DB"
+   ]
+  },
+  {
+   "id": "gen",
+   "type": "code",
+   "x": 540,
+   "y": 960,
+   "w": 1020,
+   "size": 44,
+   "min_lines": 2,
+   "title": "readinessProbe",
+   "hl": "cyan",
+   "border": "cyan",
+   "lines": [
+    "path: {{/readyz}}",
+    "# pauses traffic, no restart"
+   ]
+  },
+  {
+   "id": "ci",
+   "type": "code",
+   "x": 540,
+   "y": 1240,
+   "w": 1020,
+   "size": 44,
+   "min_lines": 2,
+   "title": "EndpointSlice",
+   "hl": "cyan",
+   "border": "cyan",
+   "lines": [
+    "unready pod {{pulled}} from Svc",
+    "recovers cleanly with DB"
+   ]
+  },
+  {
+   "id": "baitq",
+   "type": "text",
+   "x": 540,
+   "y": 560,
+   "text": "{{split probes}} or skip?",
+   "font": "marker",
+   "size": 50,
+   "weight": "ExtraBold",
+   "color": "white",
+   "hl": "yellow",
+   "upper": true
+  },
+  {
+   "id": "yesbox",
+   "type": "window",
+   "x": 320,
+   "y": 880,
+   "w": 420,
+   "h": 200,
+   "title": "",
+   "body": "{{SPLIT}}",
+   "body_size": 46,
+   "hl": "cyan",
+   "border": "cyan",
+   "status": "cyan"
+  },
+  {
+   "id": "nobox",
+   "type": "window",
+   "x": 760,
+   "y": 880,
+   "w": 420,
+   "h": 200,
+   "title": "",
+   "body": "{{SKIP}}",
+   "body_size": 46,
+   "hl": "yellow",
+   "border": "yellow",
+   "status": "yellow"
+  },
+  {
+   "id": "follow",
+   "type": "text",
+   "x": 540,
+   "y": 1110,
+   "text": "Follow me for {{one DevOps fix}} every day",
+   "font": "sans",
+   "size": 44,
+   "weight": "ExtraBold",
+   "color": "white",
+   "hl": "cyan",
+   "upper": false
+  },
+  {
+   "id": "tags",
+   "type": "text",
+   "x": 540,
+   "y": 1240,
+   "text": "#Kubernetes #SRE #DevOps",
+   "font": "sans",
+   "size": 44,
+   "weight": "Bold",
+   "color": "white",
+   "hl": "purple",
+   "upper": false
+  }
+ ],
+ "timeline": [
+  {
+   "at": 0,
+   "do": "type",
+   "target": "term",
+   "dur": 0.01
+  },
+  {
+   "at": 0.15,
+   "do": "color",
+   "target": [
+    "term",
+    "term:hl"
+   ],
+   "color": "red",
+   "dur": 0.25,
+   "sfx": "alert"
+  },
+  {
+   "at": 0.3,
+   "do": "shake",
+   "target": "term",
+   "dur": 0.45
+  },
+  {
+   "at": "hook@liveness",
+   "do": "pulse",
+   "target": "sub"
+  },
+  {
+   "at": "hook@outage",
+   "do": "shake",
+   "target": "term",
+   "dur": 0.4
+  },
+  {
+   "at": "bug:start",
+   "do": "hide",
+   "target": [
+    "sub",
+    "term"
+   ],
+   "dur": 0.2
+  },
+  {
+   "at": "bug:start",
+   "do": "show",
+   "target": [
+    "xmark",
+    "panic"
+   ],
+   "anim": "pop",
+   "dur": 0.4,
+   "sfx": "whoosh",
+   "stagger": 0.08
+  },
+  {
+   "at": "bug@database",
+   "do": "pulse",
+   "target": "panic"
+  },
+  {
+   "at": "bug@healthz",
+   "do": "show",
+   "target": "tmpl",
+   "anim": "slide_up",
+   "dur": 0.4
+  },
+  {
+   "at": "bug@restarts",
+   "do": "shake",
+   "target": "tmpl",
+   "dur": 0.4,
+   "sfx": "alert"
+  },
+  {
+   "at": "why:start",
+   "do": "hide",
+   "target": [
+    "xmark",
+    "panic",
+    "tmpl"
+   ],
+   "dur": 0.25
+  },
+  {
+   "at": "why:start",
+   "do": "show",
+   "target": "two",
+   "anim": "pop",
+   "dur": 0.4
+  },
+  {
+   "at": "why@kill",
+   "do": "pulse",
+   "target": "two"
+  },
+  {
+   "at": "why@database",
+   "do": "show",
+   "target": "info",
+   "anim": "slide_up",
+   "dur": 0.4
+  },
+  {
+   "at": "why@hiccup",
+   "do": "pulse",
+   "target": "info"
+  },
+  {
+   "at": "why@storm",
+   "do": "shake",
+   "target": "info",
+   "dur": 0.4,
+   "sfx": "alert"
+  },
+  {
+   "at": "fix:start",
+   "do": "hide",
+   "target": [
+    "two",
+    "info"
+   ],
+   "dur": 0.25
+  },
+  {
+   "at": "fix:start",
+   "do": "show",
+   "target": "chk",
+   "anim": "slide_up",
+   "dur": 0.4
+  },
+  {
+   "at": "fix@livez",
+   "do": "pulse",
+   "target": "chk"
+  },
+  {
+   "at": "fix@readiness",
+   "do": "show",
+   "target": "gen",
+   "anim": "slide_up",
+   "dur": 0.4
+  },
+  {
+   "at": "fix@traffic",
+   "do": "show",
+   "target": "ci",
+   "anim": "slide_up",
+   "dur": 0.4,
+   "sfx": "ding"
+  },
+  {
+   "at": "bait:start",
+   "do": "hide",
+   "target": [
+    "chk",
+    "gen",
+    "ci"
+   ],
+   "dur": 0.25
+  },
+  {
+   "at": "bait:start",
+   "do": "show",
+   "target": [
+    "baitq",
+    "yesbox",
+    "nobox"
+   ],
+   "anim": "pop",
+   "dur": 0.4,
+   "stagger": 0.08
+  },
+  {
+   "at": "bait@skip",
+   "do": "pulse",
+   "target": "nobox"
+  },
+  {
+   "at": "follow:start",
+   "do": "show",
+   "target": [
+    "follow",
+    "tags"
+   ],
+   "anim": "slide_up",
+   "dur": 0.35,
+   "stagger": 0.08
+  }
+ ]
+}

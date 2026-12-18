@@ -1,0 +1,27 @@
+Your liveness probe caused the outage.
+
+A brief database hiccup doesn't have to take your whole service down.
+Often, Kubernetes turns a 3-second blip into a full restart storm because of how the liveness probe is wired.
+
+Here's what happens when /healthz pings your database:
+
+1. The DB slows down for a few seconds.
+2. Every pod's livenessProbe times out.
+3. Kubelet assumes the app is deadlocked and restarts all replicas.
+4. Every restarted pod reconnects at once, hammering the recovering DB.
+
+That's a cascading failure. Even the Kubernetes docs warn against it.
+
+The two probes do completely different jobs:
+
+→ livenessProbe = "Is this process stuck?" If it fails, kubelet kills and restarts the container. Keep it local: check the event loop or process health (/livez), never external dependencies.
+→ readinessProbe = "Should this pod take traffic?" If it fails, the EndpointSlice controller pulls the pod's IP from the Service. No restart, no thundering herd, and traffic resumes once the dependency recovers.
+→ startupProbe = Give slow-booting apps room to initialize before liveness checks even begin.
+
+A healthy app waiting on a slow database should stop taking traffic, not get killed.
+
+Do you split /livez and /readyz on every service, or skip liveness probes altogether?
+
+Follow me for one DevOps fix every day.
+
+#Kubernetes #SRE #DevOps
