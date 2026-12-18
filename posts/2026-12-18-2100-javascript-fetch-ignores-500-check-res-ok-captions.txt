@@ -1,0 +1,18 @@
+=== INSTAGRAM ===
+Why did your JavaScript fetch() call say "saved" when the server returned a 500 error?
+fetch() only rejects on network failures, never on HTTP 404 or 500 responses, so your catch block is skipped. Always check if (!res.ok) throw new Error(res.status) right after awaiting fetch().
+A: check res.ok or B: wrap fetch? Comment A or B.
+Send this to a dev who trusts try/catch around fetch().
+Save this for later.
+JS Gotchas, part 23
+#javascript #webdev #nodejs #frontend
+Follow @k4coding for part 24 of JS Gotchas
+
+=== FACEBOOK ===
+Did your JavaScript try/catch miss a 500 server error from fetch()?
+Because fetch() only throws on network errors, an HTTP 500 response resolves normally and skips your catch block. Add if (!res.ok) throw new Error(res.status) so real API failures get caught before telling users their data was saved.
+A: check res.ok or B: wrap fetch? Comment A or B.
+Send this to a developer who wraps fetch() in try/catch without checking res.ok.
+JS Gotchas, part 23
+Follow K4coding for part 24
+#javascript #webdev #programming

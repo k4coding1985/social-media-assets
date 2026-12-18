@@ -92,3 +92,4 @@
 2026-12-17 2100 SQL Bugs #17 sql-real-float-money-sum-wrong-integer-cents ISO
 2026-12-18 1300 Backend Basics #22 python-requests-no-timeout-hangs-server ISO
 2026-12-18 1800 Git Mistakes #20 git-add-dot-stages-env-secret-restore-staged-gitignore ISO
+2026-12-18 2100 JS Gotchas #23 javascript-fetch-ignores-500-check-res-ok ISO
