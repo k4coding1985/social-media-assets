@@ -95,3 +95,4 @@
 2026-12-18 2100 JS Gotchas #23 javascript-fetch-ignores-500-check-res-ok ISO
 2026-12-19 1300 Backend Basics #23 bash-pipe-hides-failed-backup-set-o-pipefail ISO
 2026-12-19 1800 Git Mistakes #21 git-detached-head-lost-commit-switch-c-rescue ISO
+2026-12-19 2100 SQL Bugs #18 sql-not-in-null-returns-zero-rows-not-exists ISO

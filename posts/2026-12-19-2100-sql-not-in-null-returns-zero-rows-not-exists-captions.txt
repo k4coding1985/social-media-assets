@@ -1,0 +1,24 @@
+=== INSTAGRAM ===
+Why did your SQL NOT IN query return zero rows when unpaid orders still exist?
+
+If the subquery contains even one NULL, SQL evaluates every NOT IN comparison as UNKNOWN and drops the entire result set. Switch to NOT EXISTS (which safely ignores NULLs) to get every unpaid order back.
+
+A: NOT EXISTS or B: IS NOT NULL? Comment A or B.
+Send this to a dev who still uses NOT IN on nullable columns.
+Save this for later.
+
+SQL Bugs, part 18
+#sql #sqlite #database #backenddev #sqlbugs
+
+Follow @k4coding for part 19 of SQL Bugs
+
+=== FACEBOOK ===
+One NULL value inside a subquery can make SQL NOT IN return zero rows — silently hiding every unpaid order in your table.
+
+Because any comparison against NULL evaluates to UNKNOWN, WHERE id NOT IN (...) filters out every single row. Replace NOT IN with NOT EXISTS to ignore NULLs safely and return the exact rows you expect.
+
+Which fix do you use in production — A: NOT EXISTS or B: IS NOT NULL? Comment A or B.
+
+Follow K4coding for part 19
+
+#sql #database #programming
