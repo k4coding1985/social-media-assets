@@ -87,9 +87,10 @@
 2026-12-16 1300 Backend Basics #20 python-os-path-join-absolute-path-leaks-files 2D | ig48h views=19 watch=2.35s comments=0 shares=0
 2026-12-16 1800 JS Gotchas #21 javascript-number-empty-string-zero-price ISO | ig48h views=13 watch=2.69s comments=0 shares=0
 2026-12-16 2100 Git Mistakes #19 git-reset-hard-lost-commit-reflog-recover ISO | ig48h views=18 watch=6.9s comments=0 shares=0
-2026-12-17 1300 Backend Basics #21 python-subprocess-shell-true-command-injection ISO
-2026-12-17 1800 JS Gotchas #22 javascript-env-string-false-is-truthy-debug-leaks-password ISO
-2026-12-17 2100 SQL Bugs #17 sql-real-float-money-sum-wrong-integer-cents ISO
+2026-12-17 1300 Backend Basics #21 python-subprocess-shell-true-command-injection ISO | ig48h views=31 watch=3.52s comments=0 shares=0
+2026-12-17 1800 JS Gotchas #22 javascript-env-string-false-is-truthy-debug-leaks-password ISO | ig48h views=6 watch=1.58s comments=0 shares=0
+2026-12-17 2100 SQL Bugs #17 sql-real-float-money-sum-wrong-integer-cents ISO | ig48h views=56 watch=4.03s comments=0 shares=0
 2026-12-18 1300 Backend Basics #22 python-requests-no-timeout-hangs-server ISO
 2026-12-18 1800 Git Mistakes #20 git-add-dot-stages-env-secret-restore-staged-gitignore ISO
 2026-12-18 2100 JS Gotchas #23 javascript-fetch-ignores-500-check-res-ok ISO
+2026-12-19 1300 Backend Basics #23 bash-pipe-hides-failed-backup-set-o-pipefail ISO

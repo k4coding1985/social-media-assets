@@ -1,0 +1,24 @@
+=== INSTAGRAM ===
+Why did your Bash backup script return exit 0 even when the dump failed?
+
+By default, Bash returns only the exit status of the last command in a pipe — so if cat or pg_dump fails while gzip succeeds, the pipe exits 0 and writes an empty backup.
+Add set -o pipefail (or run bash -o pipefail) at the top of your script so any failed command in the pipe fails the whole job.
+
+A: set -o pipefail globally or B: check PIPESTATUS per pipe? Comment A or B.
+Send this to a dev who writes backup or CI scripts in Bash.
+Save this for later.
+
+Backend Basics, part 23
+#bash #linux #devops #backenddevelopment
+Follow @k4coding for part 24 of Backend Basics
+
+=== FACEBOOK ===
+A single pipe in Bash can hide a failed database backup and still report exit 0.
+
+Bash only returns the exit code of the last command in a pipeline. When gzip succeeds after a failed dump, your cron job looks green while saving a 0-byte file.
+Put set -o pipefail at the top of your script so Bash returns the real non-zero failure code and stops the bad backup.
+
+A: set -o pipefail globally or B: check PIPESTATUS? Comment A or B.
+
+Backend Basics, part 23 — Follow K4coding for part 24.
+#bash #linux #devops
