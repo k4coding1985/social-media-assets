@@ -1,0 +1,25 @@
+HTTP 500. curl exited 0.
+
+Your CI smoke test just passed against a broken deploy.
+
+By default, curl only fails on network or transport errors, not HTTP status codes. A 404 or 500 still returns exit code 0, so your pipeline, cron job, or Dockerfile RUN step keeps moving.
+
+Even worse, if you download an artifact with curl -o, a 404 error page gets written straight into that file and the build treats it as a valid download.
+
+Two flags fix this:
+
+1. curl -fsSL for downloads and health checks.
+-f (--fail) exits with code 22 on HTTP 400+ responses and skips writing the error body.
+-sS hides the progress bar while still printing errors.
+-L follows redirects.
+
+2. curl --fail-with-body for API smoke tests.
+It still exits 22 on HTTP 400+, while keeping the JSON error response in your CI logs so you can actually see why the endpoint failed. (It replaces -f; do not pass both.)
+
+One caveat from the curl docs: 401 and 407 auth responses can still behave differently with --fail, so check status codes explicitly when testing auth flows.
+
+In your CI pipelines, do you standardize on curl -fsSL or curl --fail-with-body?
+
+Follow me for one DevOps fix every day.
+
+#DevOps #CICD #Linux
