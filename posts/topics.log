@@ -94,3 +94,4 @@
 2026-12-18 1800 Git Mistakes #20 git-add-dot-stages-env-secret-restore-staged-gitignore ISO
 2026-12-18 2100 JS Gotchas #23 javascript-fetch-ignores-500-check-res-ok ISO
 2026-12-19 1300 Backend Basics #23 bash-pipe-hides-failed-backup-set-o-pipefail ISO
+2026-12-19 1800 Git Mistakes #21 git-detached-head-lost-commit-switch-c-rescue ISO

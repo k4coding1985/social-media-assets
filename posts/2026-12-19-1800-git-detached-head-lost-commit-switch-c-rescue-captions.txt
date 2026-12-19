@@ -1,0 +1,25 @@
+=== INSTAGRAM ===
+Why did your Git commit vanish right after switching back to main?
+
+When you check out an older commit, Git puts you in detached HEAD state with no branch pointing to new commits. Grab the commit hash from Git's warning and run git switch -c rescue <hash> to save your work immediately.
+
+A: branch before coding or B: rescue after? Comment A or B.
+Send this to a dev who has panicked after seeing detached HEAD.
+Save this for later.
+
+Git Mistakes, part 21
+#git #gitmistakes #versioncontrol #codingtips #devops
+Follow @k4coding for part 22 of Git Mistakes.
+
+=== FACEBOOK ===
+Detached HEAD just hid your latest Git commit — here's how to get it back in one command.
+
+When you check out an older commit directly, Git isn't tracking a branch. If you commit and switch back to main, Git warns that your commit is left behind. Copy the commit hash from that warning and run:
+git switch -c rescue <hash>
+
+A: branch before coding or B: rescue after? Comment A or B.
+Send this to a developer who has ever lost a commit on detached HEAD.
+
+Git Mistakes, part 21 — Follow K4coding for part 22.
+
+#git #coding #softwareengineering
