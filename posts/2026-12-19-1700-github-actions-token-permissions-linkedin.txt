@@ -1,0 +1,25 @@
+Your CI token has write access.
+
+Imagine a build job that only runs unit tests.
+No deployments. No releases. No package publishing.
+
+Yet if that workflow omits a permissions block, GITHUB_TOKEN inherits your repo or org default. On many repositories, that means broad write access to contents, pull requests, and packages. Even worse, workflows triggered by pull_request_target receive read-write permissions by default, even from a public fork.
+
+One compromised action or build script inside that job can push code, alter releases, or poison tags using the token GitHub automatically hands it.
+
+The fix takes two lines at the top of your workflow:
+
+permissions:
+  contents: read
+
+In GitHub Actions, declaring even one scope under permissions automatically sets every unspecified scope to none.
+
+Need a specific job to publish a container image or mint an OIDC token? Grant packages: write or id-token: write only on that single job, not the whole workflow.
+
+Lock the org or repository default to read-only too, so new workflows start safe without anyone remembering to add the block.
+
+Do you enforce read-only GITHUB_TOKEN defaults at the org level, or set permissions per workflow file?
+
+Follow me for one DevOps fix every day.
+
+#GitHubActions #DevSecOps #DevOps

@@ -1,0 +1,490 @@
+{
+ "slug": "2026-12-19-1700-github-actions-token-permissions-linkedin",
+ "watermark": "",
+ "voice": {
+  "name": "en-IN-NeerjaExpressiveNeural",
+  "rate": "+5%",
+  "pitch": "+0Hz"
+ },
+ "captions": {
+  "enabled": true,
+  "keywords": [
+   "token",
+   "write",
+   "permissions",
+   "compromised",
+   "push",
+   "defaults",
+   "read",
+   "none",
+   "deploy",
+   "workflow"
+  ],
+  "keyword_color": "yellow",
+  "max_chars": 30
+ },
+ "cover_at": "why@defaults+0.3",
+ "tail": 1.8,
+ "chapters": [
+  {
+   "id": "hook",
+   "text": "CI TOKEN {{RISK}}",
+   "color": "red"
+  },
+  {
+   "id": "bug",
+   "at": "bug:start",
+   "text": "BROAD {{ACCESS}}",
+   "color": "red"
+  },
+  {
+   "id": "why",
+   "at": "why:start",
+   "text": "DEFAULT {{WRITE}}",
+   "color": "yellow"
+  },
+  {
+   "id": "fix",
+   "at": "fix:start",
+   "text": "SET {{READ-ONLY}}",
+   "color": "purple"
+  },
+  {
+   "id": "bait",
+   "at": "bait:start",
+   "text": "ORG OR {{WORKFLOW}}?",
+   "color": "yellow"
+  }
+ ],
+ "voiceover": [
+  {
+   "id": "hook",
+   "text": "Your CI token has write access by default."
+  },
+  {
+   "id": "bug",
+   "text": "Imagine a test job with no permissions block. One compromised action can push code or alter releases."
+  },
+  {
+   "id": "why",
+   "text": "Why? Without a permissions key, GitHub falls back to broad repo defaults across every step."
+  },
+  {
+   "id": "fix",
+   "text": "The fix: set permissions to contents read at the top. Unspecified scopes drop to none, and only deploy jobs get write access."
+  },
+  {
+   "id": "bait",
+   "text": "Do you lock defaults at the org level, or per file?"
+  },
+  {
+   "id": "follow",
+   "text": "Follow me for one DevOps fix every day."
+  }
+ ],
+ "elements": [
+  {
+   "id": "sub",
+   "type": "text",
+   "x": 540,
+   "y": 430,
+   "text": "github_token: {{write-all}}",
+   "font": "sans",
+   "size": 50,
+   "weight": "ExtraBold",
+   "color": "white",
+   "hl": "red",
+   "upper": true,
+   "start_visible": true
+  },
+  {
+   "id": "term",
+   "type": "code",
+   "x": 540,
+   "y": 860,
+   "w": 1020,
+   "size": 44,
+   "min_lines": 3,
+   "title": "test-job.yaml",
+   "hl": "red",
+   "border": "red",
+   "lines": [
+    "contents:      {{write}}",
+    "packages:      {{write}}",
+    "pull-requests: {{write}}"
+   ],
+   "start_visible": true
+  },
+  {
+   "id": "xmark",
+   "type": "badge",
+   "kind": "x",
+   "x": 540,
+   "y": 540,
+   "r": 54,
+   "color": "red"
+  },
+  {
+   "id": "panic",
+   "type": "text",
+   "x": 540,
+   "y": 720,
+   "text": "test job can {{push code}}",
+   "font": "sans",
+   "size": 50,
+   "weight": "ExtraBold",
+   "color": "white",
+   "hl": "red",
+   "upper": true
+  },
+  {
+   "id": "tmpl",
+   "type": "code",
+   "x": 540,
+   "y": 1060,
+   "w": 1020,
+   "size": 44,
+   "min_lines": 3,
+   "title": "blast radius",
+   "hl": "red",
+   "border": "red",
+   "lines": [
+    "1. action runs in {{unit tests}}",
+    "2. reads env {{GITHUB_TOKEN}}",
+    "3. pushes tags or {{releases}}"
+   ]
+  },
+  {
+   "id": "two",
+   "type": "window",
+   "x": 540,
+   "y": 560,
+   "w": 960,
+   "h": 190,
+   "title": "no permissions block",
+   "status": "yellow",
+   "body": "{{INHERITS REPO DEFAULT}}",
+   "body_size": 46,
+   "hl": "yellow",
+   "border": "yellow"
+  },
+  {
+   "id": "info",
+   "type": "code",
+   "x": 540,
+   "y": 900,
+   "w": 1020,
+   "size": 44,
+   "min_lines": 3,
+   "title": "github actions",
+   "hl": "yellow",
+   "border": "yellow",
+   "lines": [
+    "missing key = {{broad default}}",
+    "pull_request_target = {{write}}",
+    "every step shares {{same token}}"
+   ]
+  },
+  {
+   "id": "chk",
+   "type": "code",
+   "x": 540,
+   "y": 660,
+   "w": 1020,
+   "size": 44,
+   "min_lines": 2,
+   "title": "workflow top-level",
+   "hl": "purple",
+   "border": "purple",
+   "lines": [
+    "permissions:",
+    "  contents: {{read}}"
+   ]
+  },
+  {
+   "id": "gen",
+   "type": "code",
+   "x": 540,
+   "y": 960,
+   "w": 1020,
+   "size": 44,
+   "min_lines": 2,
+   "title": "unspecified scopes",
+   "hl": "cyan",
+   "border": "cyan",
+   "lines": [
+    "all other scopes -> {{none}}",
+    "# automatic least privilege"
+   ]
+  },
+  {
+   "id": "ci",
+   "type": "code",
+   "x": 540,
+   "y": 1240,
+   "w": 1020,
+   "size": 44,
+   "min_lines": 2,
+   "title": "jobs.deploy",
+   "hl": "cyan",
+   "border": "cyan",
+   "lines": [
+    "permissions:",
+    "  packages: {{write}}"
+   ]
+  },
+  {
+   "id": "baitq",
+   "type": "text",
+   "x": 540,
+   "y": 560,
+   "text": "{{org default}} or per file?",
+   "font": "marker",
+   "size": 50,
+   "weight": "ExtraBold",
+   "color": "white",
+   "hl": "yellow",
+   "upper": true
+  },
+  {
+   "id": "yesbox",
+   "type": "window",
+   "x": 320,
+   "y": 880,
+   "w": 420,
+   "h": 200,
+   "title": "",
+   "body": "{{ORG LEVEL}}",
+   "body_size": 44,
+   "hl": "cyan",
+   "border": "cyan",
+   "status": "cyan"
+  },
+  {
+   "id": "nobox",
+   "type": "window",
+   "x": 760,
+   "y": 880,
+   "w": 420,
+   "h": 200,
+   "title": "",
+   "body": "{{PER FILE}}",
+   "body_size": 44,
+   "hl": "yellow",
+   "border": "yellow",
+   "status": "yellow"
+  },
+  {
+   "id": "follow",
+   "type": "text",
+   "x": 540,
+   "y": 1110,
+   "text": "Follow me for {{one DevOps fix}} every day",
+   "font": "sans",
+   "size": 44,
+   "weight": "ExtraBold",
+   "color": "white",
+   "hl": "cyan",
+   "upper": false
+  },
+  {
+   "id": "tags",
+   "type": "text",
+   "x": 540,
+   "y": 1240,
+   "text": "#GitHubActions #DevSecOps #DevOps",
+   "font": "sans",
+   "size": 44,
+   "weight": "Bold",
+   "color": "white",
+   "hl": "purple",
+   "upper": false
+  }
+ ],
+ "timeline": [
+  {
+   "at": 0,
+   "do": "type",
+   "target": "term",
+   "dur": 0.01
+  },
+  {
+   "at": 0.15,
+   "do": "color",
+   "target": [
+    "term",
+    "term:hl"
+   ],
+   "color": "red",
+   "dur": 0.25,
+   "sfx": "alert"
+  },
+  {
+   "at": 0.3,
+   "do": "shake",
+   "target": "term",
+   "dur": 0.45
+  },
+  {
+   "at": "hook@token",
+   "do": "pulse",
+   "target": "sub"
+  },
+  {
+   "at": "hook@write",
+   "do": "shake",
+   "target": "term",
+   "dur": 0.4
+  },
+  {
+   "at": "bug:start",
+   "do": "hide",
+   "target": [
+    "sub",
+    "term"
+   ],
+   "dur": 0.2
+  },
+  {
+   "at": "bug:start",
+   "do": "show",
+   "target": [
+    "xmark",
+    "panic"
+   ],
+   "anim": "pop",
+   "dur": 0.4,
+   "sfx": "whoosh",
+   "stagger": 0.08
+  },
+  {
+   "at": "bug@permissions",
+   "do": "pulse",
+   "target": "panic"
+  },
+  {
+   "at": "bug@compromised",
+   "do": "show",
+   "target": "tmpl",
+   "anim": "slide_up",
+   "dur": 0.4
+  },
+  {
+   "at": "bug@push",
+   "do": "shake",
+   "target": "tmpl",
+   "dur": 0.4,
+   "sfx": "alert"
+  },
+  {
+   "at": "why:start",
+   "do": "hide",
+   "target": [
+    "xmark",
+    "panic",
+    "tmpl"
+   ],
+   "dur": 0.25
+  },
+  {
+   "at": "why:start",
+   "do": "show",
+   "target": "two",
+   "anim": "pop",
+   "dur": 0.4
+  },
+  {
+   "at": "why@permissions",
+   "do": "pulse",
+   "target": "two"
+  },
+  {
+   "at": "why@falls",
+   "do": "show",
+   "target": "info",
+   "anim": "slide_up",
+   "dur": 0.4
+  },
+  {
+   "at": "why@defaults",
+   "do": "shake",
+   "target": "info",
+   "dur": 0.4,
+   "sfx": "alert"
+  },
+  {
+   "at": "fix:start",
+   "do": "hide",
+   "target": [
+    "two",
+    "info"
+   ],
+   "dur": 0.25
+  },
+  {
+   "at": "fix:start",
+   "do": "show",
+   "target": "chk",
+   "anim": "slide_up",
+   "dur": 0.4
+  },
+  {
+   "at": "fix@read",
+   "do": "pulse",
+   "target": "chk"
+  },
+  {
+   "at": "fix@none",
+   "do": "show",
+   "target": "gen",
+   "anim": "slide_up",
+   "dur": 0.4
+  },
+  {
+   "at": "fix@deploy",
+   "do": "show",
+   "target": "ci",
+   "anim": "slide_up",
+   "dur": 0.4,
+   "sfx": "ding"
+  },
+  {
+   "at": "bait:start",
+   "do": "hide",
+   "target": [
+    "chk",
+    "gen",
+    "ci"
+   ],
+   "dur": 0.25
+  },
+  {
+   "at": "bait:start",
+   "do": "show",
+   "target": [
+    "baitq",
+    "yesbox",
+    "nobox"
+   ],
+   "anim": "pop",
+   "dur": 0.4,
+   "stagger": 0.08
+  },
+  {
+   "at": "bait@file",
+   "do": "pulse",
+   "target": "nobox"
+  },
+  {
+   "at": "follow:start",
+   "do": "show",
+   "target": [
+    "follow",
+    "tags"
+   ],
+   "anim": "slide_up",
+   "dur": 0.35,
+   "stagger": 0.08
+  }
+ ]
+}
