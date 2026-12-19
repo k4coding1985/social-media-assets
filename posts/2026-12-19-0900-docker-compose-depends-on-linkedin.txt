@@ -1,0 +1,31 @@
+depends_on doesn't wait for readiness.
+
+You write this in a Compose file:
+
+  depends_on:
+    - db
+
+You run docker compose up.
+The database container starts. One second later, your API starts too, tries to open a connection, and crashes before Postgres finishes initializing.
+
+Why? Because short-form depends_on defaults to service_started. Docker Compose only waits for the container process to launch, not for the database inside it to accept queries.
+
+That is why teams end up stuffing sleep 10 into startup scripts or letting containers crash-loop until the database catches up.
+
+Compose has built-in readiness conditions for this:
+
+1. Define a healthcheck on the dependency (for Postgres, pg_isready with interval, timeout, retries, and start_period).
+2. Switch depends_on to long syntax with condition: service_healthy.
+3. For one-off migration containers that must finish first, use condition: service_completed_successfully.
+
+You can also add restart: true under that dependency so an explicit docker compose restart on the database restarts your app container too.
+
+Two quick caveats:
+- Your app should still retry transient DB errors at runtime, because depends_on only governs Compose lifecycle events.
+- A slow healthcheck interval slows every local and CI boot, so keep interval tight in dev and test stacks.
+
+How do you handle DB startup in Compose: healthchecks with service_healthy, or app-level retry loops?
+
+Follow me for one DevOps fix every day.
+
+#Docker #DevOps #CICD
