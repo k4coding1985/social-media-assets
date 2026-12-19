@@ -1,0 +1,40 @@
+One PDB can freeze every upgrade.
+
+Kubernetes PodDisruptionBudget: How to Keep Apps Up Without Blocking Node Drains
+
+Imagine starting a routine cluster upgrade on Friday afternoon.
+
+You run kubectl drain on the first node.
+One pod refuses to evict.
+The drain hangs. The upgrade stalls.
+
+The culprit is often a well-meaning PodDisruptionBudget (PDB).
+
+What a PDB actually protects
+A policy/v1 PodDisruptionBudget limits voluntary disruptions: node drains, cluster upgrades, and autoscaler scale-downs. It does not stop hardware failures, OOMKills, or accidental pod deletion.
+
+Without a PDB, a drain can evict every replica of your app at the same time.
+With a misconfigured PDB, the Eviction API refuses to evict any pod at all.
+
+3 PDB mistakes that stall upgrades
+
+1. Locking a single replica
+Setting minAvailable: 1 on a 1-replica Deployment (or maxUnavailable: 0 on any Deployment) leaves ALLOWED DISRUPTIONS at 0. No voluntary eviction can succeed until someone deletes the PDB or forces the drain.
+
+2. Letting CrashLooping pods block drains
+By default, unhealthyPodEvictionPolicy is IfHealthyBudget. If a pod is Running in CrashLoopBackOff while the app is already below desiredHealthy, Kubernetes blocks its eviction too. Setting unhealthyPodEvictionPolicy: AlwaysAllow lets node drains evict broken pods cleanly.
+
+3. Using a PDB without multiple replicas
+A PDB cannot create high availability out of one pod. Pair at least 2 replicas with maxUnavailable: 1 (or a percentage like 25%) so the cluster always has room to move one pod at a time.
+
+Quick check before your next upgrade
+Run: kubectl get pdb -A
+Look at the ALLOWED DISRUPTIONS column. Any 0 on a healthy workload is a drain blocker waiting to happen.
+
+The full 9-slide visual guide is attached as a PDF.
+
+When you write PDBs for stateless services, do you prefer setting maxUnavailable or minAvailable?
+
+Follow me for one DevOps fix every day.
+
+#Kubernetes #SRE #DevOps
