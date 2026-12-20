@@ -1,0 +1,30 @@
+=== INSTAGRAM ===
+Did git clean -fd just delete your untracked files permanently?
+
+git clean -fd removes untracked files like .env and new scripts straight from disk, and git reflog cannot recover them.
+Always run git clean -nd (dry run) first to preview every file before deleting.
+
+A: dry run first or B: force clean? Comment A or B.
+
+Send this to a dev who runs git clean without checking.
+Save this for later.
+
+Git Mistakes, part 22
+Follow @k4coding for part 23 of Git Mistakes
+
+#git #gitmistakes #coding #webdev #programming
+
+=== FACEBOOK ===
+Never run git clean -fd until you preview what it will delete.
+
+Untracked files like .env or brand-new scripts are not saved in git reflog, so once git clean -fd removes them, they are gone from disk. Run git clean -nd first to list every file safely without deleting anything.
+
+A: dry run first or B: force clean? Comment A or B.
+
+Send this to a dev who runs git clean without checking.
+Save this for later.
+
+Git Mistakes, part 22
+Follow K4coding for part 23
+
+#git #gitmistakes #programming
