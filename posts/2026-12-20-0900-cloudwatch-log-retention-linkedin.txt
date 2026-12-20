@@ -1,0 +1,25 @@
+CloudWatch keeps your logs forever.
+
+Not for 30 days. Not for a year. Indefinitely.
+
+When a Lambda function, ECS task, or API Gateway writes its first log line, AWS auto-creates the log group with retention set to Never Expire. Nobody notices in week one.
+
+Twelve months later, you are still paying monthly storage for debug logs from decommissioned services and test environments nobody will ever query again.
+
+The quiet part is how easy it is to miss in Terraform too.
+
+If you let AWS auto-create the log group instead of defining aws_cloudwatch_log_group with retention_in_days, your IaC never touches it. And even if you do define the resource, omitting retention_in_days leaves it at Never Expire.
+
+Three habits stop the bleed:
+
+1. Create log groups explicitly in Terraform with retention_in_days set (7 or 14 days for dev, 30 to 90 days for prod, archive to S3 if compliance needs longer).
+2. Audit existing log groups with AWS CLI: filter describe-log-groups where retentionInDays is missing.
+3. Set an account-level CloudWatch Logs retention policy (minimum 30 days) with RETROACTIVE enforcement so even auto-created log groups get a ceiling automatically.
+
+One catch: expiration deletes old log events, not the empty log groups themselves, and AWS doesn't purge them the exact second they expire.
+
+Do you enforce retention per log group in IaC, or set an account-level policy as a safety net?
+
+Follow me for one DevOps fix every day.
+
+#AWS #FinOps #DevOps
