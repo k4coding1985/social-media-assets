@@ -1,0 +1,46 @@
+One killed CI job locks Helm.
+
+How to Stop Helm Releases From Getting Stuck in pending-upgrade
+
+Your CI pipeline cancels a slow deploy.
+Next run starts.
+Helm rejects it immediately:
+"UPGRADE FAILED: another operation (install/upgrade/rollback) is in progress"
+
+Every deploy after that hits the exact same wall until someone steps in manually.
+
+Why Helm locks the release
+When `helm upgrade` starts, Helm writes a new release Secret in the namespace with status `pending-upgrade`.
+It only flips that status to `deployed` after the operation finishes.
+
+If your CI runner times out, gets canceled, or loses connectivity mid-rollout, Helm never gets to close out that revision. The lock stays behind in the cluster.
+
+The second trap: silent broken deploys
+Run `helm upgrade` with no wait flag and Helm exits 0 as soon as the Kubernetes API accepts the manifests.
+Your pods can CrashLoopBackOff five seconds later while the pipeline stays green.
+
+How to make CI upgrades self-healing
+
+1. Set a rollback flag and explicit timeout
+In Helm 3, pass `--atomic` and `--timeout 5m` (which automatically enables `--wait`).
+In Helm 4, `--atomic` was replaced by `--rollback-on-failure` (which sets `--wait=watcher` automatically).
+If pods fail to become ready before `--timeout`, Helm rolls back to the last good revision instead of leaving a broken rollout behind.
+
+2. Keep CI job timeouts longer than Helm's timeout
+If your CI runner kills the job at 5 minutes and Helm's `--timeout` is also 5 minutes, the runner wins the race and kills Helm before it can roll back. Always give the CI job at least 2 to 3 minutes of buffer above Helm's timeout.
+
+3. Add `--cleanup-on-fail`
+Without it, new resources created during a failed upgrade can stay orphaned in the cluster.
+
+Recovering a release already stuck in pending-upgrade
+Never start by blindly deleting Helm Secrets.
+Run `helm history <release> -n <namespace>` to find the last `deployed` revision, then run `helm rollback <release> <revision> -n <namespace>`.
+That clears the lock safely and preserves audit history.
+
+The full 9-slide visual guide is attached as a PDF.
+
+In your CI pipelines, do you let Helm handle rollbacks with --atomic / --rollback-on-failure, or rely on GitOps like Argo CD to reconcile?
+
+Follow me for one DevOps fix every day.
+
+#Helm #Kubernetes #DevOps
