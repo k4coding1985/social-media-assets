@@ -1,0 +1,25 @@
+sensitive = true didn't hide it.
+
+You marked the database password variable as sensitive in Terraform.
+The plan output shows "(sensitive value)".
+Your CI logs stay clean.
+
+So the secret is safe, right?
+
+Not in your state file.
+
+Marking a variable or output sensitive = true only redacts it from CLI output and UI logs. Terraform still writes the raw plaintext password directly into state and plan files.
+
+Anyone with read access to that S3 bucket or local state file can open it and read every database password and API token in clear text.
+
+Three things actually protect it:
+
+1. Treat remote state like a secret store: encrypt at rest, enforce TLS in transit, and lock down bucket IAM to the minimum needed.
+2. Never commit state or plan files to Git.
+3. Better yet, stop storing secrets in state at all. Terraform 1.10+ supports ephemeral variables and blocks, and Terraform 1.11+ adds write-only arguments on supported resources so values stay in memory and never land in state.
+
+Are you already using Terraform ephemeral values, or still locking down state bucket IAM?
+
+Follow me for one DevOps fix every day.
+
+#Terraform #DevSecOps #DevOps

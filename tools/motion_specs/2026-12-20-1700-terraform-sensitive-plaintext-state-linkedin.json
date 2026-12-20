@@ -1,0 +1,490 @@
+{
+ "slug": "2026-12-20-1700-terraform-sensitive-plaintext-state-linkedin",
+ "watermark": "",
+ "voice": {
+  "name": "en-IN-NeerjaExpressiveNeural",
+  "rate": "+5%",
+  "pitch": "+0Hz"
+ },
+ "captions": {
+  "enabled": true,
+  "keywords": [
+   "sensitive",
+   "plaintext",
+   "state",
+   "password",
+   "redacts",
+   "bucket",
+   "ephemeral",
+   "write-only",
+   "encrypt",
+   "Terraform"
+  ],
+  "keyword_color": "yellow",
+  "max_chars": 30
+ },
+ "cover_at": "why@plaintext+0.3",
+ "tail": 1.8,
+ "chapters": [
+  {
+   "id": "hook",
+   "text": "SENSITIVE {{MYTH}}",
+   "color": "red"
+  },
+  {
+   "id": "bug",
+   "at": "bug:start",
+   "text": "IN {{PLAINTEXT}}",
+   "color": "red"
+  },
+  {
+   "id": "why",
+   "at": "why:start",
+   "text": "CLI ONLY {{MASK}}",
+   "color": "yellow"
+  },
+  {
+   "id": "fix",
+   "at": "fix:start",
+   "text": "USE {{EPHEMERAL}}",
+   "color": "purple"
+  },
+  {
+   "id": "bait",
+   "at": "bait:start",
+   "text": "EPHEMERAL OR {{IAM}}?",
+   "color": "yellow"
+  }
+ ],
+ "voiceover": [
+  {
+   "id": "hook",
+   "text": "Sensitive equals true did not hide your secret."
+  },
+  {
+   "id": "bug",
+   "text": "Your Terraform plan masks the database password, but anyone reading the state file sees it in clear text."
+  },
+  {
+   "id": "why",
+   "text": "Why? Sensitive only redacts CLI logs. Terraform still stores raw plaintext inside state and plan files."
+  },
+  {
+   "id": "fix",
+   "text": "The fix: encrypt remote state, lock down bucket IAM, and use Terraform ephemeral values with write-only arguments so secrets never hit state."
+  },
+  {
+   "id": "bait",
+   "text": "Are you using ephemeral values, or still locking down state bucket IAM?"
+  },
+  {
+   "id": "follow",
+   "text": "Follow me for one DevOps fix every day."
+  }
+ ],
+ "elements": [
+  {
+   "id": "sub",
+   "type": "text",
+   "x": 540,
+   "y": 430,
+   "text": "sensitive = true {{!= encrypted}}",
+   "font": "sans",
+   "size": 48,
+   "weight": "ExtraBold",
+   "color": "white",
+   "hl": "red",
+   "upper": true,
+   "start_visible": true
+  },
+  {
+   "id": "term",
+   "type": "code",
+   "x": 540,
+   "y": 860,
+   "w": 1020,
+   "size": 44,
+   "min_lines": 3,
+   "title": "variables",
+   "hl": "red",
+   "border": "red",
+   "lines": [
+    "variable \"db_pass\" {",
+    "  sensitive = {{true}}",
+    "}"
+   ],
+   "start_visible": true
+  },
+  {
+   "id": "xmark",
+   "type": "badge",
+   "kind": "x",
+   "x": 540,
+   "y": 540,
+   "r": 54,
+   "color": "red"
+  },
+  {
+   "id": "panic",
+   "type": "text",
+   "x": 540,
+   "y": 720,
+   "text": "state file has {{raw password}}",
+   "font": "sans",
+   "size": 48,
+   "weight": "ExtraBold",
+   "color": "white",
+   "hl": "red",
+   "upper": true
+  },
+  {
+   "id": "tmpl",
+   "type": "code",
+   "x": 540,
+   "y": 1060,
+   "w": 1020,
+   "size": 44,
+   "min_lines": 3,
+   "title": "terraform.tfstate",
+   "hl": "red",
+   "border": "red",
+   "lines": [
+    "\"attributes\": {",
+    "  \"password\": {{\"Prod$ecret99!\"}}",
+    "}"
+   ]
+  },
+  {
+   "id": "two",
+   "type": "window",
+   "x": 540,
+   "y": 560,
+   "w": 960,
+   "h": 190,
+   "title": "sensitive = true",
+   "status": "yellow",
+   "body": "{{HIDES CLI OUTPUT ONLY}}",
+   "body_size": 46,
+   "hl": "yellow",
+   "border": "yellow"
+  },
+  {
+   "id": "info",
+   "type": "code",
+   "x": 540,
+   "y": 900,
+   "w": 1020,
+   "size": 44,
+   "min_lines": 3,
+   "title": "what terraform writes",
+   "hl": "yellow",
+   "border": "yellow",
+   "lines": [
+    "CLI / CI logs  -> {{(sensitive)}}",
+    "plan & tfstate -> {{plaintext}}",
+    "S3 reader      -> {{sees secret}}"
+   ]
+  },
+  {
+   "id": "chk",
+   "type": "code",
+   "x": 540,
+   "y": 660,
+   "w": 1020,
+   "size": 44,
+   "min_lines": 2,
+   "title": "terraform 1.10+ variable",
+   "hl": "purple",
+   "border": "purple",
+   "lines": [
+    "variable \"db_pass\" {",
+    "  {{ephemeral}} = true"
+   ]
+  },
+  {
+   "id": "gen",
+   "type": "code",
+   "x": 540,
+   "y": 960,
+   "w": 1020,
+   "size": 44,
+   "min_lines": 2,
+   "title": "terraform 1.11+ resource",
+   "hl": "cyan",
+   "border": "cyan",
+   "lines": [
+    "password_wo = var.db_pass",
+    "# {{never written to state}}"
+   ]
+  },
+  {
+   "id": "ci",
+   "type": "code",
+   "x": 540,
+   "y": 1240,
+   "w": 1020,
+   "size": 44,
+   "min_lines": 2,
+   "title": "remote backend",
+   "hl": "cyan",
+   "border": "cyan",
+   "lines": [
+    "encrypt = {{true}}  # KMS + TLS",
+    "# strict IAM, never in Git"
+   ]
+  },
+  {
+   "id": "baitq",
+   "type": "text",
+   "x": 540,
+   "y": 560,
+   "text": "{{ephemeral}} or state iam?",
+   "font": "marker",
+   "size": 50,
+   "weight": "ExtraBold",
+   "color": "white",
+   "hl": "yellow",
+   "upper": true
+  },
+  {
+   "id": "yesbox",
+   "type": "window",
+   "x": 320,
+   "y": 880,
+   "w": 420,
+   "h": 200,
+   "title": "",
+   "body": "{{EPHEMERAL}}",
+   "body_size": 44,
+   "hl": "cyan",
+   "border": "cyan",
+   "status": "cyan"
+  },
+  {
+   "id": "nobox",
+   "type": "window",
+   "x": 760,
+   "y": 880,
+   "w": 420,
+   "h": 200,
+   "title": "",
+   "body": "{{BUCKET IAM}}",
+   "body_size": 44,
+   "hl": "yellow",
+   "border": "yellow",
+   "status": "yellow"
+  },
+  {
+   "id": "follow",
+   "type": "text",
+   "x": 540,
+   "y": 1110,
+   "text": "Follow me for {{one DevOps fix}} every day",
+   "font": "sans",
+   "size": 44,
+   "weight": "ExtraBold",
+   "color": "white",
+   "hl": "cyan",
+   "upper": false
+  },
+  {
+   "id": "tags",
+   "type": "text",
+   "x": 540,
+   "y": 1240,
+   "text": "#Terraform #DevSecOps #DevOps",
+   "font": "sans",
+   "size": 44,
+   "weight": "Bold",
+   "color": "white",
+   "hl": "purple",
+   "upper": false
+  }
+ ],
+ "timeline": [
+  {
+   "at": 0,
+   "do": "type",
+   "target": "term",
+   "dur": 0.01
+  },
+  {
+   "at": 0.15,
+   "do": "color",
+   "target": [
+    "term",
+    "term:hl"
+   ],
+   "color": "red",
+   "dur": 0.25,
+   "sfx": "alert"
+  },
+  {
+   "at": 0.3,
+   "do": "shake",
+   "target": "term",
+   "dur": 0.45
+  },
+  {
+   "at": "hook@sensitive",
+   "do": "pulse",
+   "target": "sub"
+  },
+  {
+   "at": "hook@secret",
+   "do": "shake",
+   "target": "term",
+   "dur": 0.4
+  },
+  {
+   "at": "bug:start",
+   "do": "hide",
+   "target": [
+    "sub",
+    "term"
+   ],
+   "dur": 0.2
+  },
+  {
+   "at": "bug:start",
+   "do": "show",
+   "target": [
+    "xmark",
+    "panic"
+   ],
+   "anim": "pop",
+   "dur": 0.4,
+   "sfx": "whoosh",
+   "stagger": 0.08
+  },
+  {
+   "at": "bug@password",
+   "do": "pulse",
+   "target": "panic"
+  },
+  {
+   "at": "bug@state",
+   "do": "show",
+   "target": "tmpl",
+   "anim": "slide_up",
+   "dur": 0.4
+  },
+  {
+   "at": "bug@clear",
+   "do": "shake",
+   "target": "tmpl",
+   "dur": 0.4,
+   "sfx": "alert"
+  },
+  {
+   "at": "why:start",
+   "do": "hide",
+   "target": [
+    "xmark",
+    "panic",
+    "tmpl"
+   ],
+   "dur": 0.25
+  },
+  {
+   "at": "why:start",
+   "do": "show",
+   "target": "two",
+   "anim": "pop",
+   "dur": 0.4
+  },
+  {
+   "at": "why@redacts",
+   "do": "pulse",
+   "target": "two"
+  },
+  {
+   "at": "why@stores",
+   "do": "show",
+   "target": "info",
+   "anim": "slide_up",
+   "dur": 0.4
+  },
+  {
+   "at": "why@plaintext",
+   "do": "shake",
+   "target": "info",
+   "dur": 0.4,
+   "sfx": "alert"
+  },
+  {
+   "at": "fix:start",
+   "do": "hide",
+   "target": [
+    "two",
+    "info"
+   ],
+   "dur": 0.25
+  },
+  {
+   "at": "fix:start",
+   "do": "show",
+   "target": "chk",
+   "anim": "slide_up",
+   "dur": 0.4
+  },
+  {
+   "at": "fix@ephemeral",
+   "do": "pulse",
+   "target": "chk"
+  },
+  {
+   "at": "fix@write",
+   "do": "show",
+   "target": "gen",
+   "anim": "slide_up",
+   "dur": 0.4
+  },
+  {
+   "at": "fix@secrets",
+   "do": "show",
+   "target": "ci",
+   "anim": "slide_up",
+   "dur": 0.4,
+   "sfx": "ding"
+  },
+  {
+   "at": "bait:start",
+   "do": "hide",
+   "target": [
+    "chk",
+    "gen",
+    "ci"
+   ],
+   "dur": 0.25
+  },
+  {
+   "at": "bait:start",
+   "do": "show",
+   "target": [
+    "baitq",
+    "yesbox",
+    "nobox"
+   ],
+   "anim": "pop",
+   "dur": 0.4,
+   "stagger": 0.08
+  },
+  {
+   "at": "bait@IAM",
+   "do": "pulse",
+   "target": "nobox"
+  },
+  {
+   "at": "follow:start",
+   "do": "show",
+   "target": [
+    "follow",
+    "tags"
+   ],
+   "anim": "slide_up",
+   "dur": 0.35,
+   "stagger": 0.08
+  }
+ ]
+}
