@@ -97,3 +97,4 @@
 2026-12-19 1800 Git Mistakes #21 git-detached-head-lost-commit-switch-c-rescue ISO
 2026-12-19 2100 SQL Bugs #18 sql-not-in-null-returns-zero-rows-not-exists ISO
 2026-12-20 1300 JS Gotchas #24 javascript-spread-shallow-copy-leaks-admin-structuredclone ISO
+2026-12-20 1800 Backend Basics #24 curl-no-fail-flag-exits-zero-on-500-error ISO

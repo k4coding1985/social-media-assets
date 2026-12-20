@@ -1,0 +1,25 @@
+=== INSTAGRAM ===
+Why did curl exit 0 on an HTTP 500 error and pass a broken deploy?
+
+By default, curl returns exit code 0 for any HTTP response — even 404 or 500 — so your script saves the error page as your config and keeps going.
+Add -f (curl -fsS URL -o cfg.json) so curl fails fast with exit code 22 on HTTP errors and stops the deploy.
+
+A: curl -f or B: check status code? Comment A or B.
+Send this to a dev who writes bash deploy scripts without curl -f.
+Save this for later.
+
+Backend Basics, part 24
+#BackendBasics #Curl #BashScripting #DevOps
+Follow @k4coding for part 25 of Backend Basics.
+
+=== FACEBOOK ===
+Your deploy script just shipped a 500 error page — and curl reported success.
+
+Without the fail flag, curl returns exit code 0 whenever the server answers, even on HTTP 404 or 500. Any && chain or CI job thinks the download worked.
+Use curl -fsS instead: -f makes curl exit with code 22 on HTTP errors without writing the broken error body to your file.
+
+Which do you use in scripts — A: curl -f or B: checking the HTTP status code? Comment A or B.
+
+Follow K4coding for part 25 of Backend Basics.
+
+#BackendBasics #Curl #DevOps
