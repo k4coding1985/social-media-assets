@@ -1,0 +1,29 @@
+=== INSTAGRAM ===
+Why did JavaScript object spread leak admin access to every new user?
+
+{ ...base } only makes a shallow copy, so nested objects like base.perm are still shared.
+Use built-in structuredClone(base) to deep clone nested objects safely in JavaScript and Node.js.
+
+A: structuredClone or B: JSON parse? Comment A or B.
+
+Send this to a dev who copies objects with spread.
+Save this for later.
+
+JS Gotchas, part 24
+Follow @k4coding for part 25 of JS Gotchas
+
+#JavaScript #NodeJS #WebDev #CodingTips
+
+=== FACEBOOK ===
+Copying an object with { ...base } in JavaScript can silently mutate your original permissions object.
+
+Spread only copies the top level—nested properties still point to the same reference. Switch to built-in structuredClone(base) for a real deep clone.
+
+Which do you reach for in production: A: structuredClone or B: JSON.parse(JSON.stringify())? Comment A or B.
+
+Share this with a JavaScript developer who still uses spread for nested state, and save it for later.
+
+JS Gotchas, part 24
+Follow K4coding for part 25
+
+#JavaScript #NodeJS #WebDev
