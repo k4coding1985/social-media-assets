@@ -1,0 +1,23 @@
+=== INSTAGRAM ===
+Why did this JavaScript regex filter let every second attack slip through?
+
+Adding the /g flag makes RegExp.prototype.test() advance lastIndex after a match, so the very next call starts after the match and returns false. Remove /g when you only need a yes/no match check.
+
+A: drop /g flag or B: reset lastIndex? Comment A or B.
+
+Send this to a dev who puts /g on every regex.
+Save this for later.
+
+JS Gotchas, part 25
+#javascript #regex #websecurity #nodejs
+Follow @k4coding for part 26 of JS Gotchas
+
+=== FACEBOOK ===
+Why does the same JavaScript regex block an attack once, then let the exact same input pass?
+
+With the global /g flag turned on, test() remembers lastIndex from the first match and starts searching past it on the next call. Drop /g on validation regexes so every check starts from zero.
+
+Which fix do you use — A: drop /g flag or B: reset lastIndex? Comment A or B.
+
+JS Gotchas, part 25 — Follow K4coding for part 26
+#javascript #regex #codingtips
