@@ -101,3 +101,4 @@
 2026-12-20 2100 Git Mistakes #22 git-clean-fd-deletes-untracked-files-dry-run-nd ISO
 2026-12-21 1300 Backend Basics #25 python-assert-optimized-out-admin-bypass ISO
 2026-12-21 1800 JS Gotchas #25 javascript-regex-global-flag-test-bypasses-filter ISO
+2026-12-21 2100 Git Mistakes #23 git-push-skips-tags-release-never-deploys ISO

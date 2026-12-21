@@ -1,0 +1,25 @@
+=== INSTAGRAM ===
+Why did git push skip your release tag and never trigger your deploy?
+
+By default, git push only pushes branches — local tags stay on your machine while Git prints "Everything up-to-date".
+Fix: push the release tag explicitly with git push origin v2.0 (or git push --tags to send every local tag).
+
+A: push one tag or B: push all tags? Comment A or B.
+Send this to a dev who waited on a deploy that never triggered.
+Save this for later.
+
+Git Mistakes, part 23
+#git #devops #programming #codingtips #softwareengineering
+Follow @k4coding for part 24 of Git Mistakes
+
+=== FACEBOOK ===
+Ever tagged a release, ran git push, and wondered why CI never deployed?
+
+Git push does not upload tags by default — it only transfers branches, so your release tag stays local while Git says "Everything up-to-date".
+Run git push origin v2.0 to push that exact release tag and kick off your deploy.
+
+A: push one tag or B: push all tags? Comment A or B.
+
+Git Mistakes, part 23 — Follow K4coding for part 24
+
+#git #devops #programming
