@@ -1,0 +1,33 @@
+One merge killed your live deploy.
+
+Someone copied a concurrency block from a PR check into the production deploy workflow.
+
+It had one line that belongs nowhere near prod:
+cancel-in-progress: true
+
+Here is what happens when two PRs merge back to back:
+GitHub Actions starts deploy #1, then immediately cancels it mid-run as soon as deploy #2 triggers.
+
+A Terraform apply gets cut off with a stuck state lock.
+A Helm upgrade stops halfway through a rollout.
+Your CI looks fine while production is half-updated.
+
+The fix depends on what the workflow does:
+
+For PR checks (lint, test, build):
+Keep cancel-in-progress: true so stale commits stop burning runner minutes.
+
+For deploys and IaC applies:
+Set cancel-in-progress: false.
+The active run finishes safely while the newest run waits as pending in the same concurrency group.
+
+If one workflow handles both branches and main, you can even set it dynamically:
+cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+That one boolean is the difference between saving minutes and interrupting production.
+
+Do you split PR checks and deploys into separate workflows, or gate cancel-in-progress with a branch expression?
+
+Follow me for one DevOps fix every day.
+
+#GitHubActions #CICD #DevOps
