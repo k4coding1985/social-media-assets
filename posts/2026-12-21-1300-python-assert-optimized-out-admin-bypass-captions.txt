@@ -1,0 +1,29 @@
+=== INSTAGRAM ===
+Why did your Python assert admin check vanish in production?
+
+Running Python with the -O optimize flag strips every assert statement straight out of bytecode, so a guest user can slip right past an assert auth check.
+Use an explicit if check with raise PermissionError("denied") instead — optimized mode never removes it.
+
+How do you guard admin routes? A: raise an error or B: middleware? Comment A or B.
+
+Send this to a dev who still uses assert for auth checks.
+Save this for later.
+
+Backend Basics, part 25
+
+#Python #BackendDevelopment #WebSecurity #PythonTips #CodingMistakes
+
+Follow @k4coding for part 26 of Backend Basics
+
+=== FACEBOOK ===
+Did Python's -O flag just skip your admin check in production?
+
+When a server runs Python in optimized mode (python3 -O or PYTHONOPTIMIZE=1), Python removes every assert statement from the compiled bytecode. Any permission or input check written with assert disappears silently.
+
+Fix it by replacing assert with an explicit if condition that raises PermissionError, which stays active in every mode.
+
+How do you protect admin endpoints — A: explicit raise or B: auth middleware? Comment A or B.
+
+Follow K4coding for part 26
+
+#Python #BackendBasics #CodingTips
