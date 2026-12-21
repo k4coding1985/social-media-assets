@@ -1,0 +1,29 @@
+Your heap was fine. Still OOMKilled.
+
+Every JVM, Go, or Node memory graph looks flat.
+Yet Kubernetes keeps killing the container with exit code 137.
+
+One sneaky culprit: an emptyDir volume set to medium: Memory.
+
+By default, emptyDir uses the node's disk.
+When you switch medium to Memory, Kubernetes mounts a tmpfs (RAM-backed filesystem) instead.
+
+It is fast, which is why teams use it for scratch files, caches, or temp uploads.
+Two details catch people off guard:
+
+1. Files you write to that volume count against the container's memory limit.
+Your app's runtime heap stays small, while cgroup memory climbs until the OOM killer fires.
+
+2. Data in emptyDir survives container crashes.
+When a container restarts inside the same Pod, the files written before the crash are still sitting in RAM. If the restarted process does not clean them up, the Pod can loop right back into OOMKilled.
+
+Three fixes to keep it safe:
+- Leave emptyDir on default disk unless you truly need RAM speed.
+- If you use medium: Memory, set a sizeLimit on the volume AND budget that size inside the container's memory limit.
+- Clear temp files on startup or cap cache size in the app.
+
+Do you back your Pod scratch space with node disk, or tmpfs in RAM?
+
+Follow me for one DevOps fix every day.
+
+#Kubernetes #DevOps #SRE
