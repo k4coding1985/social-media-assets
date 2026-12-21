@@ -1,0 +1,41 @@
+Three replicas. Still one outage.
+
+How Kubernetes Pod Topology Spread Constraints Prevent Single-Zone Outages
+
+Imagine running a Deployment with 3 replicas across a 3-zone cluster.
+You assume it is highly available.
+Then one node reboots—or one availability zone degrades—and your entire service drops.
+
+Why replicas: 3 is not high availability
+Kubernetes does not automatically guarantee your replicas land in separate failure domains.
+If one node or zone has the most available capacity when pods are scheduled, all 3 pods can stack in the same place.
+
+The fix: topologySpreadConstraints
+Instead of hoping the scheduler spreads your workload, declare your failure-domain rules directly in the Pod spec.
+
+1. Cap the imbalance with maxSkew: 1
+Set maxSkew to 1 with a zone topology key and a matching labelSelector.
+The scheduler compares the target zone's pod count against the global minimum across eligible zones.
+If Zone A has 2 pods, Zone B has 2, and Zone C has 1, the next pod goes to Zone C so the difference stays within 1.
+
+2. Pick DoNotSchedule vs ScheduleAnyway deliberately
+DoNotSchedule enforces a strict spread—if a zone is unavailable or full, the new pod stays Pending instead of piling onto an already-loaded zone.
+ScheduleAnyway prefers lower-skew domains but still schedules the pod if capacity is tight.
+A strong production pattern: combine a zone-level constraint with a node-level constraint so replicas stay separated across both zones and hosts.
+
+3. Protect rolling updates with matchLabelKeys
+During a rollout, old and new ReplicaSet pods share the same app label.
+Add matchLabelKeys with pod-template-hash so Kubernetes calculates skew per Deployment revision, spreading the new version evenly without old pods distorting placement.
+
+Three production gotchas from the Kubernetes docs
+- Scale-downs do not rebalance existing pods. If you want automatic rebalancing after evictions or scale-ins, pair this with Descheduler.
+- Always make sure your Pod labels match your labelSelector. Otherwise you create "ghost pods" that do not count themselves in spread math.
+- Default scheduling only sees domains that currently have nodes. If a zone's node group is scaled to zero, use a topology-aware autoscaler or set minDomains with DoNotSchedule.
+
+The full 9-slide visual guide is attached as a PDF.
+
+For production Deployments, do you enforce DoNotSchedule for strict zone spread, or use ScheduleAnyway so pods never stay Pending during capacity spikes?
+
+Follow me for one DevOps fix every day.
+
+#Kubernetes #SRE #DevOps
