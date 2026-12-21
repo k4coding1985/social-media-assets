@@ -1,0 +1,22 @@
+Your container still runs as root.
+
+Run whoami inside most production containers and the answer is root (UID 0).
+
+Nothing in Docker forces you to add a USER instruction. So the app starts as UID 0, binds ports, writes files, and works fine in staging.
+
+Here is why that matters in production:
+
+Without user namespace remapping, UID 0 inside a container maps to UID 0 on the Linux host kernel. If an attacker exploits an application bug alongside a misconfigured host volume mount or container breakout, they are not a limited service account. They are root on the node.
+
+Two changes close that gap fast:
+
+1. In your Dockerfile, create a non-root user and switch with a numeric ID like USER 10001 before CMD, then listen on an unprivileged port like 8080.
+2. In Kubernetes securityContext, set runAsNonRoot: true, allowPrivilegeEscalation: false (it defaults to true if omitted), and drop ALL Linux capabilities.
+
+Using a numeric UID lets kubelet verify non-root compliance even on minimal or distroless images.
+
+Do you enforce runAsNonRoot in your cluster admission policy, or rely on Dockerfile reviews in CI?
+
+Follow me for one DevOps fix every day.
+
+#Docker #Kubernetes #DevSecOps
