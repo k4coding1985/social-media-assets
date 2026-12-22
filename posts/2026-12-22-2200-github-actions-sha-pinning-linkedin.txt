@@ -1,0 +1,44 @@
+One moved tag compromises your CI.
+
+How Full Commit SHA Pinning Protects Your GitHub Actions Workflows
+
+Most teams write this in every workflow file:
+
+uses: actions/checkout@v4
+
+It looks pinned. It is not.
+
+Why Git tags are not a lock
+In Git, a tag like v4 is a mutable pointer, not an immutable snapshot.
+GitHub's own security reference warns that even if you trust an action's author, a tag can be moved or deleted if an attacker gains access to that repository.
+Imagine a third-party action in your deploy pipeline gets hijacked and its v4 tag is force-pushed to a malicious commit.
+Your workflow YAML never changed. No pull request was opened in your repo.
+On the next run, your CI silently executes the new code with access to your runner environment, secrets, and GITHUB_TOKEN.
+
+Step 1: Pin to a full 40-character commit SHA
+Replace floating tags with the full commit SHA from the upstream repository (verify it is not from a fork) and keep the version as an inline comment so reviewers can still read it:
+
+uses: actions/checkout@<40-char-commit-sha> # v4
+
+Why it works: Git hashes the commit object and tree. Slipping a backdoor under the same full SHA would require generating a SHA-1 collision for a valid Git object payload.
+
+Step 2: Keep updates automatic with Dependabot
+Teams avoid SHA pinning because they fear getting stuck on stale versions.
+Add a github-actions entry in .github/dependabot.yml on a weekly schedule. Dependabot opens pull requests to bump your pinned action references automatically.
+
+Step 3: Enforce it with GitHub's policy setting
+In repository or organization Actions settings, enable:
+"Require actions to be pinned to a full-length commit SHA."
+Once enabled, every action—including org-internal actions and GitHub-authored actions—must use a full SHA to run.
+
+Two gotchas to watch
+1. GitHub's SHA policy still allows reusable workflows to be referenced by tag, so pin those explicitly as well.
+2. Pinning your direct action does not automatically lock transitive actions called by tag inside a composite action. Audit third-party actions, keep GITHUB_TOKEN permissions minimal, and adopt workflow dependency lockfiles where supported.
+
+Swipe through the 9-slide guide below for the config snippets and 4-step checklist.
+
+Are your GitHub Actions workflows pinned to full commit SHAs, or still on floating @v tags?
+
+Follow me for one DevOps fix every day.
+
+#GitHubActions #DevSecOps #CICD
