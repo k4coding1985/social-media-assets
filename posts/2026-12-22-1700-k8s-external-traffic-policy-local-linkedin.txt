@@ -1,0 +1,27 @@
+Your logs show the wrong client IP.
+
+Open your access logs behind a Kubernetes LoadBalancer Service, and every request appears to come from a cluster node IP instead of the real visitor.
+
+Rate limiters throttle the wrong source. IP allowlists fail. Geo lookups break.
+
+The culprit is a default setting most teams never touch:
+
+externalTrafficPolicy: Cluster
+
+With Cluster, external traffic can land on Node A, get SNAT-rewritten to Node A's IP, and take a second network hop across the cluster to a pod running on Node B. The original client IP disappears in transit.
+
+Switch one line in your Service manifest:
+
+externalTrafficPolicy: Local
+
+Now kube-proxy only forwards external traffic to pods on the node that received it. You preserve the real client source IP and drop the extra cross-node hop.
+
+One trade-off to watch before flipping it:
+
+Cloud load balancers often weight nodes equally, not by pod count. If Node A runs one pod and Node B runs four, traffic spreads unevenly across pods. Pair externalTrafficPolicy: Local with even pod distribution (like topologySpreadConstraints) and let Kubernetes configure the healthCheckNodePort so empty nodes stop receiving traffic.
+
+Do you run externalTrafficPolicy: Local on your ingress Services, or rely on PROXY protocol and X-Forwarded-For headers instead?
+
+Follow me for one DevOps fix every day.
+
+#Kubernetes #DevOps #CloudNetworking
