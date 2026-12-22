@@ -103,3 +103,4 @@
 2026-12-21 1800 JS Gotchas #25 javascript-regex-global-flag-test-bypasses-filter ISO
 2026-12-21 2100 Git Mistakes #23 git-push-skips-tags-release-never-deploys ISO
 2026-12-22 1300 JS Gotchas #26 javascript-json-stringify-error-empty-logs ISO
+2026-12-22 1800 Backend Basics #26 python-eval-leaks-env-secret-use-ast-literal-eval ISO
