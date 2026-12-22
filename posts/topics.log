@@ -96,9 +96,10 @@
 2026-12-19 1300 Backend Basics #23 bash-pipe-hides-failed-backup-set-o-pipefail ISO | ig48h views=41 watch=2.67s comments=0 shares=0
 2026-12-19 1800 Git Mistakes #21 git-detached-head-lost-commit-switch-c-rescue ISO | ig48h views=117 watch=5.05s comments=0 shares=0
 2026-12-19 2100 SQL Bugs #18 sql-not-in-null-returns-zero-rows-not-exists ISO | ig48h views=82 watch=2.37s comments=0 shares=0
-2026-12-20 1300 JS Gotchas #24 javascript-spread-shallow-copy-leaks-admin-structuredclone ISO
-2026-12-20 1800 Backend Basics #24 curl-no-fail-flag-exits-zero-on-500-error ISO
-2026-12-20 2100 Git Mistakes #22 git-clean-fd-deletes-untracked-files-dry-run-nd ISO
+2026-12-20 1300 JS Gotchas #24 javascript-spread-shallow-copy-leaks-admin-structuredclone ISO | ig48h views=108 watch=3.16s comments=0 shares=0
+2026-12-20 1800 Backend Basics #24 curl-no-fail-flag-exits-zero-on-500-error ISO | ig48h views=127 watch=1.93s comments=0 shares=0
+2026-12-20 2100 Git Mistakes #22 git-clean-fd-deletes-untracked-files-dry-run-nd ISO | ig48h views=112 watch=0.99s comments=0 shares=0
 2026-12-21 1300 Backend Basics #25 python-assert-optimized-out-admin-bypass ISO
 2026-12-21 1800 JS Gotchas #25 javascript-regex-global-flag-test-bypasses-filter ISO
 2026-12-21 2100 Git Mistakes #23 git-push-skips-tags-release-never-deploys ISO
+2026-12-22 1300 JS Gotchas #26 javascript-json-stringify-error-empty-logs ISO

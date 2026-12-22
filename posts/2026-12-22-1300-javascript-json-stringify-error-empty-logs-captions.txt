@@ -1,0 +1,25 @@
+=== INSTAGRAM ===
+Why did JSON.stringify(err) save empty {} in your production crash logs?
+
+JavaScript Error properties like message and stack are non-enumerable, so JSON.stringify(err) skips them and writes {}.
+Pass a replacer array like JSON.stringify(err, ["name", "message"]) or log a plain object { name: err.name, message: err.message } so your logs keep the crash details.
+
+A: replacer array or B: custom object? Comment A or B.
+Send this to a dev who logs JSON.stringify(err).
+Save this for later.
+
+JS Gotchas, part 26
+#javascript #nodejs #webdev #debugging #codingtips
+Follow @k4coding for part 27 of JS Gotchas
+
+=== FACEBOOK ===
+Your app crashed in production and every error log is just {} — here is why!
+
+In JavaScript, Error properties like message and stack are non-enumerable, so JSON.stringify(err) ignores them completely.
+Fix it by passing a replacer array — JSON.stringify(err, ["name", "message"]) — or building a plain object with err.name and err.message.
+
+Which do you use in production: A: replacer array or B: custom object? Comment A or B.
+
+JS Gotchas, part 26
+Follow K4coding for part 27
+#javascript #nodejs #debugging
