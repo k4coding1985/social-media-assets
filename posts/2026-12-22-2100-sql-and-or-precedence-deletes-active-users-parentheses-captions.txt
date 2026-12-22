@@ -1,0 +1,28 @@
+=== INSTAGRAM ===
+Why did one SQL DELETE with AND and OR wipe your active paying users?
+
+In SQL, AND has higher precedence than OR, so WHERE active=0 AND role='free' OR role='pro' deletes every pro user even when active=1.
+Wrap the OR conditions in parentheses — WHERE active=0 AND (role='free' OR role='pro') — or use role IN ('free', 'pro').
+
+A: add ( ) or B: use an IN clause? Comment A or B.
+
+Send this to a dev who writes WHERE clauses without parentheses.
+Save this for later.
+
+SQL Bugs, part 19
+#sql #postgresql #sqlite #backenddeveloper
+
+Follow @k4coding for part 20 of SQL Bugs.
+
+=== FACEBOOK ===
+Ever run a cleanup DELETE in SQL and accidentally wipe active paying users?
+
+SQL evaluates AND before OR. Without parentheses, WHERE active=0 AND role='free' OR role='pro' matches every pro user regardless of active=0.
+
+Fix it by grouping with parentheses: WHERE active=0 AND (role='free' OR role='pro'), or using role IN ('free', 'pro').
+
+How do you write this filter? A: add ( ) or B: use an IN clause? Comment A or B.
+
+SQL Bugs, part 19 — Follow K4coding for part 20.
+
+#sql #databases #webdevelopment
