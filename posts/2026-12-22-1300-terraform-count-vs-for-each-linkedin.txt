@@ -1,0 +1,29 @@
+Removing one item rebuilt three.
+
+Imagine a list of three S3 buckets in Terraform: logs, media, and backups.
+
+You remove logs from the list and run terraform plan.
+Instead of destroying one bucket, Terraform wants to recreate media and backups too.
+
+Why? Because count tracks resources by numeric index:
+- index 0 -> logs
+- index 1 -> media
+- index 2 -> backups
+
+Delete index 0, and every item after it shifts left.
+Terraform now sees media at index 0 and backups at index 1, so it treats them as changed or replaced resources.
+
+Use for_each whenever each instance has its own identity:
+for_each = toset(var.buckets)
+
+Now Terraform addresses them by stable keys: ["logs"], ["media"], and ["backups"].
+Remove "logs" and only ["logs"] gets destroyed. The other two stay untouched.
+
+Reserve count for simple toggles (enabled ? 1 : 0) or truly identical pools.
+For named resources, default to for_each from day one.
+
+Do you ban count on lists during code review, or allow it for non-production stacks?
+
+Follow me for one DevOps fix every day.
+
+#Terraform #IaC #DevOps
