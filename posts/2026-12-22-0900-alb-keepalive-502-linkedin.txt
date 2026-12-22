@@ -1,0 +1,28 @@
+Random 502s. Zero app errors.
+
+Users hit HTTP 502 Bad Gateway behind an AWS Application Load Balancer.
+You check the container logs. Nothing crashed. CPU is flat. Health checks are green.
+
+That silence is the clue.
+
+The request never reached your handler because of a timeout race:
+
+1. An AWS ALB keeps idle backend connections open for 60 seconds by default.
+2. Many app servers close idle keep-alive sockets much earlier (a Node HTTP server defaults to 5 seconds).
+3. Right as your backend sends a TCP FIN to close an idle socket, the ALB reuses that same connection for a new request.
+4. The ALB sees the connection close mid-request and returns HTTP 502 to the caller.
+
+The rule is simple: your backend keep-alive timeout must be longer than your load balancer's idle timeout.
+
+With the default 60-second ALB idle timeout:
+- Set your backend keep-alive timeout to 65 seconds (in Node, keepAliveTimeout = 65000).
+- Set headersTimeout slightly above that (66000 ms) so header parsing does not cut off reused sockets early.
+- Check every hop if you also run Nginx or Envoy in front of the app — each layer needs a longer timeout than the layer before it.
+
+Let the load balancer close idle connections first, never the backend.
+
+Do you tune backend keep-alive timeouts above 60s, or lower the ALB idle timeout instead?
+
+Follow me for one DevOps fix every day.
+
+#AWS #SRE #DevOps
