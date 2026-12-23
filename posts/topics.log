@@ -99,9 +99,10 @@
 2026-12-20 1300 JS Gotchas #24 javascript-spread-shallow-copy-leaks-admin-structuredclone ISO | ig48h views=108 watch=3.16s comments=0 shares=0
 2026-12-20 1800 Backend Basics #24 curl-no-fail-flag-exits-zero-on-500-error ISO | ig48h views=127 watch=1.93s comments=0 shares=0
 2026-12-20 2100 Git Mistakes #22 git-clean-fd-deletes-untracked-files-dry-run-nd ISO | ig48h views=112 watch=0.99s comments=0 shares=0
-2026-12-21 1300 Backend Basics #25 python-assert-optimized-out-admin-bypass ISO
-2026-12-21 1800 JS Gotchas #25 javascript-regex-global-flag-test-bypasses-filter ISO
-2026-12-21 2100 Git Mistakes #23 git-push-skips-tags-release-never-deploys ISO
+2026-12-21 1300 Backend Basics #25 python-assert-optimized-out-admin-bypass ISO | ig48h views=109 watch=2.48s comments=0 shares=0
+2026-12-21 1800 JS Gotchas #25 javascript-regex-global-flag-test-bypasses-filter ISO | ig48h views=18 watch=1.32s comments=0 shares=0
+2026-12-21 2100 Git Mistakes #23 git-push-skips-tags-release-never-deploys ISO | ig48h views=37 watch=4.98s comments=0 shares=0
 2026-12-22 1300 JS Gotchas #26 javascript-json-stringify-error-empty-logs ISO
 2026-12-22 1800 Backend Basics #26 python-eval-leaks-env-secret-use-ast-literal-eval ISO
 2026-12-22 2100 SQL Bugs #19 sql-and-or-precedence-deletes-active-users-parentheses ISO
+2026-12-23 1300 Backend Basics #27 linux-find-xargs-space-deletes-wrong-file-print0 ISO

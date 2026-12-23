@@ -1,0 +1,24 @@
+=== INSTAGRAM ===
+Why did find | xargs rm delete your live report instead of the temp file?
+
+By default, xargs splits input on spaces — so './report old.tmp' becomes 'rm ./report' and 'old.tmp', wiping your real file.
+Fix: pass null-separated names with find . -name '*.tmp' -print0 | xargs -0 rm (or use find -delete).
+
+A: -print0 + xargs -0 or B: find -delete? Comment A or B.
+Send this to a dev who pipes find straight into xargs rm.
+Save this for later.
+
+Backend Basics, part 27
+#linux #bash #devops #backenddevelopment
+Follow @k4coding for part 28 of Backend Basics
+
+=== FACEBOOK ===
+One space in a filename can make find | xargs rm wipe the wrong file on your Linux server.
+
+xargs splits filenames on whitespace by default, turning './report old.tmp' into two arguments: './report' (deleted!) and 'old.tmp' (not found).
+Use null bytes instead: find . -name '*.tmp' -print0 | xargs -0 rm — or skip xargs with find . -name '*.tmp' -delete.
+
+Which one do you use in cleanup scripts — A: -print0 + xargs -0, or B: find -delete? Comment A or B.
+
+Follow K4coding for part 28
+#linux #bash #devops
