@@ -1,0 +1,36 @@
+262 KB broke your CRD deploy.
+
+You try to install a monitoring or service mesh stack.
+The YAML is valid. The cluster is healthy.
+Then kubectl apply rejects the CRD with:
+metadata annotations too long, must have at most 262144 bytes.
+
+Here is why it happens.
+
+Classic kubectl apply runs on the client side.
+Every time you apply a manifest, kubectl copies the entire object into one annotation called last-applied-configuration so it can compute future diffs.
+
+Kubernetes caps total annotations at 262,144 bytes.
+Large CRDs cross that ceiling fast, and client-side apply hits a wall.
+
+The fix is Server-Side Apply.
+
+Instead of stuffing your whole manifest into an annotation, the Kubernetes API server tracks field ownership in managedFields.
+
+Two ways to turn it on today:
+
+1. From the CLI:
+Run kubectl apply --server-side when applying large CRDs.
+If an object was previously managed by client-side apply, add --force-conflicts on the first switch so the API server transfers ownership cleanly.
+
+2. In Argo CD:
+Add ServerSideApply=true under syncOptions on your Application, or set the resource-level sync-options annotation on just the CRDs.
+Argo CD then applies with --server-side --force-conflicts under the hood.
+
+Bonus: Server-Side Apply also stops GitOps controllers and autoscalers from fighting over the same object, because each manager owns only the fields it sets.
+
+Are you already running ServerSideApply=true across your Argo CD apps, or only enabling it per CRD when an apply fails?
+
+Follow me for one DevOps fix every day.
+
+#Kubernetes #ArgoCD #DevOps
