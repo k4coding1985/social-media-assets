@@ -1,0 +1,26 @@
+=== INSTAGRAM ===
+Why did git stash leave your new file behind when you switched branches?
+
+Plain git stash only saves tracked files and skips untracked ones—so a brand-new file stays in your working tree and can leak straight into main. Run git stash -u (--include-untracked) to stash new files too and leave your working tree clean.
+
+How do you park new files before switching branches? A: git stash -u or B: draft commit? Comment A or B.
+
+Send this to a dev who runs git stash and wonders why their new file is still there.
+Save this for later.
+
+Git Mistakes, part 24
+
+#git #gitmistakes #developer #codingtips
+
+Follow @k4coding for part 25 of Git Mistakes.
+
+=== FACEBOOK ===
+Ever run git stash before switching to main, only to realize your brand-new file came along with you?
+
+By default, git stash only saves tracked files and ignores anything untracked. One extra flag fixes it: git stash -u (--include-untracked) safely tucks away new files too so you don't accidentally commit half-finished work to main.
+
+Which do you prefer when switching branches? A: git stash -u or B: a quick draft commit? Comment A or B.
+
+Follow K4coding for part 25.
+
+#git #programming #codingtips

@@ -106,3 +106,4 @@
 2026-12-22 1800 Backend Basics #26 python-eval-leaks-env-secret-use-ast-literal-eval ISO
 2026-12-22 2100 SQL Bugs #19 sql-and-or-precedence-deletes-active-users-parentheses ISO
 2026-12-23 1300 Backend Basics #27 linux-find-xargs-space-deletes-wrong-file-print0 ISO
+2026-12-23 1800 Git Mistakes #24 git-stash-skips-new-files-use-dash-u ISO
