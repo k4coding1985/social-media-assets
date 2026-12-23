@@ -1,0 +1,23 @@
+Empty S3 bucket. Still billed.
+
+Run aws s3 ls on an archive or CI artifact bucket and it looks almost empty. Yet your AWS bill keeps climbing every month.
+
+Here is where the hidden gigabytes live:
+
+Large uploads use S3 Multipart Upload under the hood. When a CI runner gets killed, a backup script times out, or a network drop interrupts the transfer, S3 keeps every part that already landed.
+
+Those orphaned parts never show up in a normal bucket listing. You still pay storage for them every single month until they are completed or aborted.
+
+Check any bucket right now:
+aws s3api list-multipart-uploads --bucket my-artifacts
+
+Then stop the leak permanently with one S3 Lifecycle rule:
+Set AbortIncompleteMultipartUpload with DaysAfterInitiation set to 7 (in Terraform: abort_incomplete_multipart_upload { days_after_initiation = 7 }).
+
+AWS cleans up both existing and future failed uploads automatically, never touches completed objects, and charges no early deletion fees for removing those parts.
+
+Do you bake this lifecycle rule into your Terraform S3 module by default, or audit buckets after a bill spike?
+
+Follow me for one DevOps fix every day.
+
+#AWS #FinOps #DevOps

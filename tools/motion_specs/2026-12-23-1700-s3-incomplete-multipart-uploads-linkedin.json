@@ -1,0 +1,529 @@
+{
+  "slug": "2026-12-23-1700-s3-incomplete-multipart-uploads-linkedin",
+  "watermark": "",
+  "voice": {
+    "name": "en-IN-NeerjaExpressiveNeural",
+    "rate": "+5%",
+    "pitch": "+0Hz"
+  },
+  "captions": {
+    "enabled": true,
+    "keywords": [
+      "empty",
+      "bill",
+      "crashes",
+      "hidden",
+      "Lifecycle",
+      "seven days",
+      "Terraform"
+    ],
+    "keyword_color": "yellow",
+    "max_chars": 30
+  },
+  "cover_at": "why@hidden+0.5",
+  "tail": 1.5,
+  "chapters": [
+    {
+      "id": "hook",
+      "text": "EMPTY {{S3}} BUCKET?",
+      "color": "red"
+    },
+    {
+      "id": "bug",
+      "at": "bug:start",
+      "text": "HIDDEN {{PARTS}}",
+      "color": "red"
+    },
+    {
+      "id": "why",
+      "at": "why:start",
+      "text": "STILL {{BILLED}}",
+      "color": "yellow"
+    },
+    {
+      "id": "fix",
+      "at": "fix:start",
+      "text": "ADD {{LIFECYCLE}}",
+      "color": "purple"
+    },
+    {
+      "id": "bait",
+      "at": "bait:start",
+      "text": "MODULE OR {{AUDIT}}?",
+      "color": "yellow"
+    }
+  ],
+  "voiceover": [
+    {
+      "id": "hook",
+      "text": "Your S3 bucket looks empty, yet your AWS bill keeps climbing."
+    },
+    {
+      "id": "bug",
+      "text": "When a large upload crashes, S3 keeps every uploaded part behind the scenes."
+    },
+    {
+      "id": "why",
+      "text": "Those incomplete uploads stay hidden from normal listings, while AWS bills you every month."
+    },
+    {
+      "id": "fix",
+      "text": "The fix: add an S3 Lifecycle rule to abort incomplete multipart uploads after seven days. Orphans wipe automatically."
+    },
+    {
+      "id": "bait",
+      "text": "Do you bake this into Terraform by default, or audit after a bill spike?"
+    },
+    {
+      "id": "follow",
+      "text": "Follow me for one DevOps fix every day."
+    }
+  ],
+  "elements": [
+    {
+      "id": "l1",
+      "type": "line",
+      "from": "ci.top-180",
+      "to": "s3.bottom-180",
+      "start_visible": true
+    },
+    {
+      "id": "l2",
+      "type": "line",
+      "from": "ci.top",
+      "to": "s3.bottom",
+      "start_visible": true
+    },
+    {
+      "id": "l3",
+      "type": "line",
+      "from": "ci.top+180",
+      "to": "s3.bottom+180",
+      "start_visible": true
+    },
+    {
+      "id": "s3",
+      "type": "window",
+      "x": 540,
+      "y": 540,
+      "w": 960,
+      "h": 270,
+      "title": "S3 BUCKET",
+      "icon": "database",
+      "tag": "AWS S3",
+      "status": "cyan",
+      "start_visible": true
+    },
+    {
+      "id": "cost",
+      "type": "bar",
+      "x": 540,
+      "y": 625,
+      "w": 880,
+      "h": 52,
+      "value": 0.14,
+      "threshold": 0.65,
+      "label": "Storage bill",
+      "start_visible": true
+    },
+    {
+      "id": "pcount",
+      "type": "counter",
+      "x": 980,
+      "y": 562,
+      "align": "right",
+      "font": "mono",
+      "weight": "Medium",
+      "upper": false,
+      "size": 44,
+      "value": 0,
+      "format": "{n} parts",
+      "format_one": "{n} part",
+      "color": "cyan",
+      "start_visible": true
+    },
+    {
+      "id": "ci",
+      "type": "window",
+      "x": 540,
+      "y": 940,
+      "w": 880,
+      "h": 190,
+      "title": "CI / BACKUP",
+      "icon": "server",
+      "tag": "UPLOAD",
+      "status": "cyan",
+      "body": "aws s3 ls -> {{0 objects}}",
+      "body_size": 44,
+      "hl": "cyan",
+      "start_visible": true
+    },
+    {
+      "id": "orphan",
+      "type": "badge",
+      "kind": "stamp",
+      "text": "ORPHANED",
+      "x": 540,
+      "y": 740,
+      "size": 44,
+      "color": "red"
+    },
+    {
+      "id": "ok",
+      "type": "badge",
+      "kind": "check",
+      "x": 540,
+      "y": 740,
+      "r": 44,
+      "color": "cyan"
+    },
+    {
+      "id": "cmd",
+      "type": "code",
+      "x": 540,
+      "y": 1220,
+      "w": 1020,
+      "size": 44,
+      "min_lines": 3,
+      "title": "terminal",
+      "hl": "yellow",
+      "border": "yellow",
+      "lines": [
+        "$ aws s3api {{list-multipart-uploads}}",
+        "  --bucket my-artifacts",
+        "# hidden parts still billed"
+      ]
+    },
+    {
+      "id": "fixcode",
+      "type": "code",
+      "x": 540,
+      "y": 1090,
+      "w": 1020,
+      "size": 44,
+      "min_lines": 4,
+      "title": "s3-lifecycle.tf",
+      "hl": "purple",
+      "border": "purple",
+      "lines": [
+        "abort_incomplete_multipart_upload {",
+        "  {{days_after_initiation = 7}}",
+        "}",
+        "# wipes old + new orphans"
+      ]
+    },
+    {
+      "id": "baitq",
+      "type": "text",
+      "x": 540,
+      "y": 560,
+      "text": "{{terraform module}} or bill audit?",
+      "font": "marker",
+      "size": 48,
+      "weight": "ExtraBold",
+      "color": "white",
+      "hl": "yellow",
+      "upper": true
+    },
+    {
+      "id": "yesbox",
+      "type": "window",
+      "x": 315,
+      "y": 860,
+      "w": 440,
+      "h": 200,
+      "title": "",
+      "body": "{{DEFAULT RULE}}",
+      "body_size": 44,
+      "hl": "cyan",
+      "border": "cyan",
+      "status": "cyan"
+    },
+    {
+      "id": "nobox",
+      "type": "window",
+      "x": 765,
+      "y": 860,
+      "w": 440,
+      "h": 200,
+      "title": "",
+      "body": "{{BILL AUDIT}}",
+      "body_size": 44,
+      "hl": "yellow",
+      "border": "yellow",
+      "status": "yellow"
+    },
+    {
+      "id": "follow",
+      "type": "text",
+      "x": 540,
+      "y": 1090,
+      "text": "Follow me for {{one DevOps fix}} every day",
+      "font": "sans",
+      "size": 44,
+      "weight": "ExtraBold",
+      "color": "white",
+      "hl": "cyan",
+      "upper": false
+    },
+    {
+      "id": "tags",
+      "type": "text",
+      "x": 540,
+      "y": 1210,
+      "text": "#AWS #FinOps #DevOps",
+      "font": "sans",
+      "size": 44,
+      "weight": "Bold",
+      "color": "white",
+      "upper": false
+    }
+  ],
+  "timeline": [
+    {
+      "at": 0.15,
+      "do": "send",
+      "path": [
+        "l1",
+        "l2",
+        "l3"
+      ],
+      "count": 5,
+      "interval": 0.18,
+      "dur": 0.7,
+      "color": "cyan"
+    },
+    {
+      "at": "hook@bill",
+      "do": "set",
+      "target": "cost",
+      "value": 0.62,
+      "dur": 1
+    },
+    {
+      "at": "hook@bill",
+      "do": "color",
+      "target": "s3:status",
+      "color": "yellow",
+      "dur": 0.3
+    },
+    {
+      "at": "bug@crashes",
+      "do": "shake",
+      "target": "ci",
+      "dur": 0.45
+    },
+    {
+      "at": "bug@crashes",
+      "do": "color",
+      "target": "ci",
+      "color": "red",
+      "dur": 0.25
+    },
+    {
+      "at": "bug@crashes",
+      "do": "color",
+      "target": "ci:status",
+      "color": "red",
+      "dur": 0.25
+    },
+    {
+      "at": "bug@crashes",
+      "do": "swap",
+      "target": "ci",
+      "text": "upload {{INTERRUPTED}}"
+    },
+    {
+      "at": "bug@crashes",
+      "do": "color",
+      "target": "ci:hl",
+      "color": "red",
+      "dur": 0.2
+    },
+    {
+      "at": "bug@keeps",
+      "do": "send",
+      "path": [
+        "l1",
+        "l2",
+        "l3"
+      ],
+      "count": 8,
+      "interval": 0.12,
+      "dur": 0.55,
+      "color": "red"
+    },
+    {
+      "at": "bug@keeps",
+      "do": "set",
+      "target": "pcount",
+      "value": 84,
+      "dur": 1.4
+    },
+    {
+      "at": "bug@keeps",
+      "do": "color",
+      "target": "pcount",
+      "color": "red",
+      "dur": 0.3
+    },
+    {
+      "at": "bug@keeps",
+      "do": "set",
+      "target": "cost",
+      "value": 0.92,
+      "dur": 1.4
+    },
+    {
+      "at": "bug@keeps",
+      "do": "color",
+      "target": "s3",
+      "color": "red",
+      "dur": 0.3,
+      "sfx": "alert"
+    },
+    {
+      "at": "bug@keeps",
+      "do": "color",
+      "target": "s3:status",
+      "color": "red",
+      "dur": 0.3
+    },
+    {
+      "at": "why@hidden",
+      "do": "show",
+      "target": "orphan",
+      "anim": "pop",
+      "dur": 0.3
+    },
+    {
+      "at": "why@hidden",
+      "do": "show",
+      "target": "cmd",
+      "anim": "slide_up",
+      "dur": 0.4,
+      "type_dur": 1.1
+    },
+    {
+      "at": "why@bills",
+      "do": "pulse",
+      "target": "s3"
+    },
+    {
+      "at": "why@bills",
+      "do": "shake",
+      "target": "cost",
+      "dur": 0.4
+    },
+    {
+      "at": "fix:start",
+      "do": "hide",
+      "target": [
+        "orphan",
+        "cmd",
+        "ci",
+        "l1",
+        "l2",
+        "l3"
+      ],
+      "anim": "fade",
+      "dur": 0.25
+    },
+    {
+      "at": "fix@Lifecycle",
+      "do": "show",
+      "target": "fixcode",
+      "anim": "slide_up",
+      "dur": 0.4,
+      "type_dur": 1.4
+    },
+    {
+      "at": "fix@seven",
+      "do": "set",
+      "target": "pcount",
+      "value": 0,
+      "dur": 1
+    },
+    {
+      "at": "fix@seven",
+      "do": "color",
+      "target": "pcount",
+      "color": "cyan",
+      "dur": 0.3
+    },
+    {
+      "at": "fix@seven",
+      "do": "set",
+      "target": "cost",
+      "value": 0.12,
+      "dur": 1
+    },
+    {
+      "at": "fix@seven",
+      "do": "color",
+      "target": "s3",
+      "color": "cyan",
+      "dur": 0.3
+    },
+    {
+      "at": "fix@seven",
+      "do": "color",
+      "target": "s3:status",
+      "color": "cyan",
+      "dur": 0.3
+    },
+    {
+      "at": "fix@wipe",
+      "do": "show",
+      "target": "ok",
+      "anim": "pop",
+      "dur": 0.3,
+      "sfx": "ding"
+    },
+    {
+      "at": "bait:start",
+      "do": "hide",
+      "target": [
+        "s3",
+        "cost",
+        "pcount",
+        "ok",
+        "fixcode"
+      ],
+      "anim": "fade",
+      "dur": 0.25
+    },
+    {
+      "at": "bait:start",
+      "do": "show",
+      "target": "baitq",
+      "anim": "pop",
+      "dur": 0.3
+    },
+    {
+      "at": "bait@Terraform",
+      "do": "show",
+      "target": "yesbox",
+      "anim": "slide_right",
+      "dur": 0.35
+    },
+    {
+      "at": "bait@audit",
+      "do": "show",
+      "target": "nobox",
+      "anim": "slide_left",
+      "dur": 0.35
+    },
+    {
+      "at": "follow:start",
+      "do": "show",
+      "target": [
+        "follow",
+        "tags"
+      ],
+      "anim": "slide_up",
+      "dur": 0.35,
+      "stagger": 0.15
+    }
+  ]
+}
