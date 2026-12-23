@@ -1,0 +1,52 @@
+HPA scaled your pods. Postgres broke.
+
+How PgBouncer Transaction Pooling Stops "Too Many Clients" Outages
+
+Imagine your API runs cleanly on 4 Kubernetes pods. Each pod keeps a local pool of 20 database connections.
+
+4 × 20 = 80 connections. Everything looks healthy.
+
+Then a traffic spike hits. Your Horizontal Pod Autoscaler scales the deployment from 4 pods to 15.
+
+15 × 20 = 300 connections.
+
+Suddenly your logs fill up with:
+FATAL: sorry, too many clients already
+
+Why this happens
+PostgreSQL defaults to max_connections = 100 (configured at server start).
+Every client connection maps to a backend process, and PostgreSQL sizes internal resources including shared memory based directly on max_connections.
+
+The tempting quick fix is bumping max_connections to 1,000.
+That usually trades one outage for another: idle app connections hold memory, and under burst load hundreds of active backends fight for CPU and I/O.
+
+The real fix: multiplex connections with PgBouncer
+Put a lightweight pooler like PgBouncer (or AWS RDS Proxy on managed RDS) between your pods and PostgreSQL.
+PgBouncer uses about 2 kB per client connection by default.
+
+Use transaction pooling, not session pooling:
+- Session pooling keeps a server connection tied to a client until it disconnects, so idle pods still eat slots.
+- Transaction pooling assigns a real PostgreSQL connection only for the duration of a transaction, then returns it to the pool immediately.
+
+With transaction pooling, 1,000 client connections from your pods can safely share 25 to 50 real PostgreSQL connections.
+
+4 gotchas to check before flipping pool_mode = transaction
+According to PgBouncer's feature map, session-scoped features do not work in transaction mode:
+1. Session-level SET / RESET commands
+2. LISTEN and session-level advisory locks
+3. WITH HOLD cursors and PRESERVE/DELETE ROWS temp tables
+4. SQL-level PREPARE / DEALLOCATE statements
+
+Two settings that save you later:
+- Protocol-level prepared statements work in transaction mode since PgBouncer 1.21.0, as long as you set max_prepared_statements to a non-zero value.
+- Set idle_in_transaction_session_timeout in PostgreSQL so a hung transaction cannot hold a pool slot hostage.
+
+Keep a separate direct or session-pooled endpoint for schema migrations and LISTEN workers.
+
+Swipe through the 9-slide guide below for the exact config and checklist.
+
+Are you running PgBouncer sidecars/deployments in Kubernetes, or relying on a managed proxy like RDS Proxy?
+
+Follow me for one DevOps fix every day.
+
+#DevOps #PostgreSQL #Kubernetes
