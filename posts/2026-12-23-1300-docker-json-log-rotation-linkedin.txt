@@ -1,0 +1,33 @@
+One container log filled the server.
+
+A single chatty service can crash every container on a Docker host without touching your app's own storage.
+
+Three defaults in Docker's json-file logging driver cause it:
+
+- max-size defaults to -1 (unlimited), so stdout and stderr grow forever
+- max-file defaults to 1, and does nothing unless max-size is also set
+- compress defaults to false, leaving old logs uncompressed even after rotation
+
+Fix it once at the daemon level in /etc/docker/daemon.json:
+
+{
+  "log-driver": "json-file",
+  "log-opts": {
+    "max-size": "10m",
+    "max-file": "3",
+    "compress": "true"
+  }
+}
+
+Two details trip teams up here:
+
+1. Every value inside log-opts must be a quoted string ("3" and "true", not raw numbers or booleans).
+2. Restarting Docker only applies this to newly created containers. Recreate existing ones so they pick up the limit.
+
+Need a different cap for one noisy worker? Override it per container with --log-opt max-size=10m --log-opt max-file=3 or in your Compose logging block.
+
+Do you enforce Docker log rotation globally in daemon.json, or per service in Compose?
+
+Follow me for one DevOps fix every day.
+
+#Docker #Linux #DevOps
