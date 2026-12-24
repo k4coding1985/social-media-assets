@@ -1,0 +1,28 @@
+=== INSTAGRAM ===
+Why did Python's lstrip() turn shop.com into op.com in production?
+
+str.lstrip("https://") does not strip a prefix — it strips any matching character (h, t, p, s, :, /), eating the "s" and "h" right off "shop.com" and sending users to the wrong domain.
+Use str.removeprefix("https://") (Python 3.9+) so only the exact prefix is removed.
+
+How do you strip URL prefixes in Python? A: removeprefix() or B: replace()? Comment A or B.
+
+Send this to a dev who still uses lstrip() on URLs or filenames.
+Save this for later.
+
+Backend Basics, part 28.
+
+#PythonTips #BackendDevelopment #PythonBugs #CodingMistakes
+
+Follow @k4coding for part 29 of Backend Basics.
+
+=== FACEBOOK ===
+Did Python's lstrip() silently corrupt your URL and send traffic to the wrong domain?
+
+lstrip("https://") treats its argument as a set of characters, not a prefix string — so "https://shop.com".lstrip("https://") strips the "s" and "h" too, returning "op.com".
+Fix it with "https://shop.com".removeprefix("https://") (built in since Python 3.9) to remove only the exact prefix.
+
+Which do you reach for? A: removeprefix() or B: replace()? Comment A or B.
+
+Follow K4coding for part 29.
+
+#Python #BackendBasics #CodingTips
