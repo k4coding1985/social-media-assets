@@ -1,0 +1,26 @@
+Old container images never leave ECR.
+
+Every CI run pushes a new container image.
+When a mutable tag like staging or latest moves to a new build, the previous image does not disappear. It becomes untagged and stays in your Amazon ECR repository, billed for storage month after month.
+
+With no lifecycle policy, repositories quietly fill with thousands of dead layers nobody will ever pull again.
+
+So teams add a quick rule: "Keep only the last 30 images."
+
+That single rule can break production.
+
+If a busy week of feature-branch builds pushes 35 images into the same repository, an imageCountMoreThan rule expires images by push time, oldest first. Your stable production tag—pushed two weeks ago—gets deleted right out of the registry. Everything looks fine until an autoscaler adds a node and Kubernetes hits ImagePullBackOff.
+
+A safer Amazon ECR lifecycle policy separates rules by priority (lower number runs first):
+
+1. Expire untagged images using sinceImagePushed after 7 to 14 days.
+2. Cap temporary or CI-prefixed tags (like pr- or dev-) with imageCountMoreThan.
+3. Keep release tags (like v or prod-) longer, or expire only with sinceImagePulled so actively pulled images stay protected.
+
+Before applying any policy, run ECR's lifecycle policy preview first. Once active, ECR evaluates and expires matching images within 24 hours and logs the deletions in CloudTrail.
+
+Do you clean up container registries by image count or by days since last pull?
+
+Follow me for one DevOps fix every day.
+
+#AWS #Docker #DevOps
