@@ -1,0 +1,25 @@
+You don't need DynamoDB for Terraform.
+
+For years, every AWS Terraform setup started with the same boilerplate:
+One S3 bucket for state.
+One DynamoDB table just for state locking.
+
+That DynamoDB table is now deprecated in Terraform's S3 backend.
+
+HashiCorp added native S3 state locking with a single backend line:
+use_lockfile = true
+
+Instead of managing a separate DynamoDB table and its IAM permissions, Terraform writes a lock file right next to your state object in the same S3 bucket.
+
+Two details catch teams during migration:
+
+1. Check your IAM policy first. Your CI role needs s3:GetObject, s3:PutObject, and s3:DeleteObject on the .tflock path (it still does not need s3:DeleteObject on the state file itself).
+2. You do not need a risky big-bang cutover. Terraform lets you configure use_lockfile = true alongside dynamodb_table while teams upgrade, then drop the table once everyone is on a supported version.
+
+Also keep S3 Bucket Versioning enabled so you can recover from accidental state changes.
+
+Are you already on use_lockfile = true, or still running DynamoDB lock tables?
+
+Follow me for one DevOps fix every day.
+
+#Terraform #AWS #DevOps

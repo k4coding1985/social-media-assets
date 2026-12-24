@@ -1,0 +1,492 @@
+{
+  "slug": "2026-12-24-1700-terraform-s3-native-locking-linkedin",
+  "watermark": "",
+  "voice": {
+    "name": "en-IN-NeerjaExpressiveNeural",
+    "rate": "+5%",
+    "pitch": "+0Hz"
+  },
+  "captions": {
+    "enabled": true,
+    "keywords": [
+      "DynamoDB",
+      "deprecated",
+      "use_lockfile",
+      "S3",
+      "tflock",
+      "IAM"
+    ],
+    "keyword_color": "yellow",
+    "max_chars": 30
+  },
+  "cover_at": "why@bucket+0.4",
+  "tail": 1.4,
+  "chapters": [
+    {
+      "id": "hook",
+      "text": "DROP {{DYNAMODB}}",
+      "color": "red"
+    },
+    {
+      "id": "bug",
+      "at": "bug:start",
+      "text": "{{DEPRECATED}} LOCK",
+      "color": "red"
+    },
+    {
+      "id": "why",
+      "at": "why:start",
+      "text": "NATIVE {{S3}} LOCK",
+      "color": "purple"
+    },
+    {
+      "id": "fix",
+      "at": "fix:start",
+      "text": "MIGRATION {{CHECK}}",
+      "color": "yellow"
+    },
+    {
+      "id": "bait",
+      "at": "bait:start",
+      "text": "WHICH {{ONE}}?",
+      "color": "yellow"
+    }
+  ],
+  "voiceover": [
+    {
+      "id": "hook",
+      "text": "You don't need DynamoDB for Terraform."
+    },
+    {
+      "id": "bug",
+      "text": "Every AWS backend used an S3 bucket plus a DynamoDB table just for state locking. That DynamoDB lock is now deprecated."
+    },
+    {
+      "id": "why",
+      "text": "Add use_lockfile equals true to your S3 backend. Terraform writes a lock file right next to your state in the same bucket."
+    },
+    {
+      "id": "fix",
+      "text": "Grant S3 Get, Put, and DeleteObject on the tflock path. You can run both locks together while your team upgrades."
+    },
+    {
+      "id": "bait",
+      "text": "Are you on native S3 locking, or still using DynamoDB?"
+    },
+    {
+      "id": "follow",
+      "text": "Follow me for one DevOps fix every day."
+    }
+  ],
+  "elements": [
+    {
+      "id": "sub",
+      "type": "text",
+      "x": 540,
+      "y": 430,
+      "text": "Terraform S3 {{backend}}",
+      "font": "sans",
+      "size": 50,
+      "weight": "ExtraBold",
+      "color": "white",
+      "hl": "red",
+      "upper": true,
+      "start_visible": true
+    },
+    {
+      "id": "oldcode",
+      "type": "code",
+      "x": 540,
+      "y": 860,
+      "w": 1020,
+      "size": 44,
+      "min_lines": 4,
+      "title": "backend.tf (old)",
+      "hl": "red",
+      "border": "red",
+      "lines": [
+        "backend \"s3\" {",
+        "  bucket         = \"tf-state\"",
+        "  {{dynamodb_table = \"locks\"}}",
+        "}"
+      ],
+      "start_visible": true
+    },
+    {
+      "id": "xmark",
+      "type": "badge",
+      "kind": "x",
+      "x": 540,
+      "y": 540,
+      "r": 54,
+      "color": "red"
+    },
+    {
+      "id": "dep_txt",
+      "type": "text",
+      "x": 540,
+      "y": 720,
+      "text": "dynamodb_table {{deprecated}}",
+      "font": "sans",
+      "size": 48,
+      "weight": "ExtraBold",
+      "color": "white",
+      "hl": "red",
+      "upper": true
+    },
+    {
+      "id": "dep_box",
+      "type": "code",
+      "x": 540,
+      "y": 1060,
+      "w": 1020,
+      "size": 44,
+      "min_lines": 3,
+      "title": "old setup",
+      "hl": "red",
+      "border": "red",
+      "lines": [
+        "S3 bucket   state file",
+        "DynamoDB    {{deprecated}}",
+        "extra IAM   {{more overhead}}"
+      ]
+    },
+    {
+      "id": "newcode",
+      "type": "code",
+      "x": 540,
+      "y": 760,
+      "w": 1020,
+      "size": 44,
+      "min_lines": 4,
+      "title": "backend.tf (new)",
+      "hl": "purple",
+      "border": "purple",
+      "lines": [
+        "backend \"s3\" {",
+        "  bucket       = \"tf-state\"",
+        "  {{use_lockfile = true}}",
+        "}"
+      ]
+    },
+    {
+      "id": "s3files",
+      "type": "window",
+      "x": 540,
+      "y": 1120,
+      "w": 980,
+      "h": 210,
+      "title": "same s3 bucket",
+      "status": "cyan",
+      "body": "state + {{key.tflock}}",
+      "body_size": 46,
+      "hl": "cyan",
+      "border": "cyan"
+    },
+    {
+      "id": "iam1",
+      "type": "code",
+      "x": 540,
+      "y": 740,
+      "w": 1020,
+      "size": 44,
+      "min_lines": 4,
+      "title": "1. IAM on *.tflock",
+      "hl": "yellow",
+      "border": "yellow",
+      "lines": [
+        "s3:GetObject",
+        "s3:PutObject",
+        "{{s3:DeleteObject}}",
+        "path: .../key.tflock"
+      ]
+    },
+    {
+      "id": "iam2",
+      "type": "code",
+      "x": 540,
+      "y": 1120,
+      "w": 1020,
+      "size": 44,
+      "min_lines": 3,
+      "title": "2. safe migration",
+      "hl": "cyan",
+      "border": "cyan",
+      "lines": [
+        "{{use_lockfile   = true}}",
+        "dynamodb_table = \"locks\"",
+        "# drop table later"
+      ]
+    },
+    {
+      "id": "baitq",
+      "type": "text",
+      "x": 540,
+      "y": 560,
+      "text": "Your Terraform {{state lock}}?",
+      "font": "marker",
+      "size": 52,
+      "weight": "ExtraBold",
+      "color": "white",
+      "hl": "yellow",
+      "upper": true
+    },
+    {
+      "id": "yesbox",
+      "type": "window",
+      "x": 320,
+      "y": 880,
+      "w": 420,
+      "h": 200,
+      "title": "",
+      "body": "{{S3 LOCKFILE}}",
+      "body_size": 44,
+      "hl": "cyan",
+      "border": "cyan",
+      "status": "cyan"
+    },
+    {
+      "id": "nobox",
+      "type": "window",
+      "x": 760,
+      "y": 880,
+      "w": 420,
+      "h": 200,
+      "title": "",
+      "body": "{{DYNAMODB}}",
+      "body_size": 44,
+      "hl": "yellow",
+      "border": "yellow",
+      "status": "yellow"
+    },
+    {
+      "id": "follow",
+      "type": "text",
+      "x": 540,
+      "y": 1110,
+      "text": "Follow me for {{one DevOps fix}} every day",
+      "font": "sans",
+      "size": 44,
+      "weight": "ExtraBold",
+      "color": "white",
+      "hl": "cyan",
+      "upper": false
+    },
+    {
+      "id": "tags",
+      "type": "text",
+      "x": 540,
+      "y": 1240,
+      "text": "#Terraform #AWS #DevOps",
+      "font": "sans",
+      "size": 44,
+      "weight": "Bold",
+      "color": "white",
+      "hl": "purple",
+      "upper": false
+    }
+  ],
+  "timeline": [
+    {
+      "at": 0,
+      "do": "type",
+      "target": "oldcode",
+      "dur": 0.01
+    },
+    {
+      "at": 0.15,
+      "do": "color",
+      "target": [
+        "oldcode",
+        "oldcode:hl"
+      ],
+      "color": "red",
+      "dur": 0.25,
+      "sfx": "alert"
+    },
+    {
+      "at": 0.3,
+      "do": "shake",
+      "target": "oldcode",
+      "dur": 0.45
+    },
+    {
+      "at": "hook@DynamoDB",
+      "do": "pulse",
+      "target": "sub"
+    },
+    {
+      "at": "hook@Terraform",
+      "do": "pulse",
+      "target": "oldcode"
+    },
+    {
+      "at": "bug:start",
+      "do": "hide",
+      "target": [
+        "sub",
+        "oldcode"
+      ],
+      "dur": 0.2
+    },
+    {
+      "at": "bug:start",
+      "do": "show",
+      "target": [
+        "xmark",
+        "dep_txt"
+      ],
+      "anim": "pop",
+      "dur": 0.4,
+      "sfx": "whoosh",
+      "stagger": 0.08
+    },
+    {
+      "at": "bug@bucket",
+      "do": "pulse",
+      "target": "dep_txt"
+    },
+    {
+      "at": "bug@DynamoDB",
+      "do": "show",
+      "target": "dep_box",
+      "anim": "slide_up",
+      "dur": 0.4
+    },
+    {
+      "at": "bug@locking",
+      "do": "pulse",
+      "target": "dep_box"
+    },
+    {
+      "at": "bug@deprecated",
+      "do": "shake",
+      "target": "dep_box",
+      "dur": 0.4,
+      "sfx": "alert"
+    },
+    {
+      "at": "why:start",
+      "do": "hide",
+      "target": [
+        "xmark",
+        "dep_txt",
+        "dep_box"
+      ],
+      "dur": 0.25
+    },
+    {
+      "at": "why:start",
+      "do": "show",
+      "target": "newcode",
+      "anim": "pop",
+      "dur": 0.4,
+      "sfx": "ding"
+    },
+    {
+      "at": "why@backend",
+      "do": "pulse",
+      "target": "newcode"
+    },
+    {
+      "at": "why@writes",
+      "do": "show",
+      "target": "s3files",
+      "anim": "slide_up",
+      "dur": 0.4
+    },
+    {
+      "at": "why@bucket",
+      "do": "pulse",
+      "target": "s3files"
+    },
+    {
+      "at": "fix:start",
+      "do": "hide",
+      "target": [
+        "newcode",
+        "s3files"
+      ],
+      "dur": 0.25
+    },
+    {
+      "at": "fix:start",
+      "do": "show",
+      "target": "iam1",
+      "anim": "slide_up",
+      "dur": 0.4
+    },
+    {
+      "at": "fix@DeleteObject",
+      "do": "pulse",
+      "target": "iam1"
+    },
+    {
+      "at": "fix@tflock",
+      "do": "pulse",
+      "target": "iam1"
+    },
+    {
+      "at": "fix@both",
+      "do": "show",
+      "target": "iam2",
+      "anim": "slide_up",
+      "dur": 0.4,
+      "sfx": "ding"
+    },
+    {
+      "at": "fix@upgrades",
+      "do": "pulse",
+      "target": "iam2"
+    },
+    {
+      "at": "bait:start",
+      "do": "hide",
+      "target": [
+        "iam1",
+        "iam2"
+      ],
+      "dur": 0.25
+    },
+    {
+      "at": "bait:start",
+      "do": "show",
+      "target": "baitq",
+      "anim": "pop",
+      "dur": 0.4
+    },
+    {
+      "at": "bait@native",
+      "do": "show",
+      "target": "yesbox",
+      "anim": "slide_up",
+      "dur": 0.4
+    },
+    {
+      "at": "bait@DynamoDB",
+      "do": "show",
+      "target": "nobox",
+      "anim": "slide_up",
+      "dur": 0.4
+    },
+    {
+      "at": "follow:start",
+      "do": "show",
+      "target": [
+        "follow",
+        "tags"
+      ],
+      "anim": "slide_up",
+      "dur": 0.4,
+      "stagger": 0.1
+    },
+    {
+      "at": "follow@DevOps",
+      "do": "pulse",
+      "target": [
+        "follow",
+        "tags"
+      ]
+    }
+  ]
+}
