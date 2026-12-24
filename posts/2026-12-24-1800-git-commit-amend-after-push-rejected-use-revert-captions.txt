@@ -1,0 +1,26 @@
+=== INSTAGRAM ===
+Why does git push get rejected after you amend a commit you already pushed?
+
+git commit --amend replaces the last commit with a new one that has a different hash. If that commit was already pushed, your branch no longer builds on the remote, so git rejects the push with non-fast-forward. Once a commit is pushed, don't amend it: run git revert HEAD --no-edit to add a new commit that undoes it, then git push.
+
+A: git revert or B: new fix commit? Comment A or B.
+
+Send this to a dev who amends pushed commits.
+Save this for later.
+
+Git Mistakes, part 25
+
+#git #gitmistakes #versioncontrol #codingtips
+
+Follow @k4coding for part 26 of Git Mistakes
+
+=== FACEBOOK ===
+Ever amended a commit after pushing it, only to see git push rejected with non-fast-forward?
+
+Amending rewrites the commit and gives it a new hash, so your local branch no longer follows the remote history. If the commit is already pushed, skip the amend: git revert HEAD --no-edit creates a safe new commit that undoes the change, and git push works without breaking anyone else's branch.
+
+A: git revert or B: new fix commit? Comment A or B.
+
+Follow K4coding for part 26.
+
+#git #gitmistakes #codingtips
