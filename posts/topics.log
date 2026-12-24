@@ -110,3 +110,4 @@
 2026-12-23 2100 JS Gotchas #27 javascript-try-catch-without-await-crashes-server ISO
 2026-12-24 1300 Backend Basics #28 python-lstrip-breaks-domain-use-removeprefix ISO
 2026-12-24 1800 Git Mistakes #25 git-commit-amend-after-push-rejected-use-revert ISO
+2026-12-24 2100 JS Gotchas #28 javascript-promise-all-fails-fast-use-allsettled ISO

@@ -1,0 +1,22 @@
+=== INSTAGRAM ===
+Why does Promise.all fail and blank your whole page when just one request fails?
+
+Promise.all rejects as soon as any one promise rejects, so the fulfilled results are thrown away too. Switch to Promise.allSettled: it waits for every promise and gives you a status for each, so the successful data still loads and only the failed one is skipped.
+
+A: fail fast or B: partial data? Comment A or B.
+Send this to a dev who loads a page with Promise.all.
+Save this for later.
+
+JS Gotchas, part 28
+#javascript #promiseall #nodejs #webdevelopment
+Follow @k4coding for part 29 of JS Gotchas
+
+=== FACEBOOK ===
+One API call failed, and your whole page lost its data? That's Promise.all failing fast.
+
+When any promise in Promise.all rejects, the whole thing rejects, even if the other requests succeeded. Use Promise.allSettled instead: it waits for all of them and reports each result, so users still see the data that loaded.
+
+A: fail fast or B: partial data? Comment A or B.
+
+JS Gotchas, part 28. Follow K4coding for part 29.
+#javascript #promiseall #coding
