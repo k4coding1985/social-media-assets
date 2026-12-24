@@ -1,0 +1,36 @@
+CPU 20%. Packets still dropped.
+
+How Linux nf_conntrack Silently Drops Production Traffic
+
+Imagine a traffic spike hits your cluster.
+CPU sits at 20%. Memory looks healthy. Application logs show zero errors.
+Yet clients report random connection timeouts and failed TLS handshakes.
+
+Before blaming your load balancer or app code, run one command on the node:
+dmesg -T | grep nf_conntrack
+
+If you see "nf_conntrack: table full, dropping packet", the Linux kernel is dropping packets before they ever reach your process.
+
+Why this happens
+Stateful firewalls, NAT, and Kubernetes kube-proxy all rely on Linux netfilter connection tracking (nf_conntrack).
+Every tracked flow occupies a slot in a fixed-size in-memory hash table.
+Once nf_conntrack_count hits nf_conntrack_max, the kernel rejects new connections.
+
+Three common triggers
+1. Short-lived HTTP or DNS connections without keep-alive or connection pooling.
+2. Long default timeouts: nf_conntrack_tcp_timeout_time_wait defaults to 120 seconds, and nf_conntrack_tcp_timeout_established defaults to 5 days in the Linux kernel (24 hours in kube-proxy).
+3. High pod churn or NAT-heavy nodes hitting kube-proxy defaults (conntrack-min is 131,072 entries; conntrack-max-per-core is 32,768).
+
+How to fix it properly
+1. Check live usage first: compare nf_conntrack_count against nf_conntrack_max and nf_conntrack_buckets.
+2. Raise max and buckets together: increasing nf_conntrack_max without scaling nf_conntrack_buckets creates longer hash chains and extra CPU lookup overhead. Linux kernel docs note each flow is inserted twice (original and reply direction).
+3. Reduce connection churn: turn on HTTP keep-alive between proxies and upstreams, pool database connections, and deploy local DNS caching (such as NodeLocal DNSCache) so UDP lookups do not flood the table.
+4. Alert before drops start: in Prometheus node_exporter, alert when node_nf_conntrack_entries exceeds 75% of node_nf_conntrack_entries_limit.
+
+Swipe through the 9-slide guide below for the exact commands, defaults, and checklist.
+
+Do you already alert on nf_conntrack utilization in Prometheus, or have you only discovered this limit during an outage?
+
+Follow me for one DevOps fix every day.
+
+#DevOps #Linux #Kubernetes
