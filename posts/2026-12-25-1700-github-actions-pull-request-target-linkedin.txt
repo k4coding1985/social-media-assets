@@ -1,0 +1,24 @@
+One fork PR stole your CI secrets.
+
+A workflow breaks on external pull requests because normal pull_request runs from forks get a read-only token and no repo secrets.
+
+So someone switches the trigger to pull_request_target so the bot can post a comment or status check.
+
+That single change elevates the job to base-repo trust:
+- Full access to repository and org secrets
+- A read/write GITHUB_TOKEN
+
+By itself, pull_request_target only checks out your default branch. The trap happens on the next line when the workflow checks out the PR head commit and runs tests, linters, or package installs.
+
+Imagine an attacker opening a fork PR that edits a test script or build config. The runner checks out their commit and executes it inside a privileged job with your secrets in scope.
+
+Two safe patterns instead:
+
+1. Build and test untrusted code on pull_request only.
+2. Keep pull_request_target strictly for metadata like labeling without checking out PR code, or split commenting into a second workflow_run job that reads data from an artifact without executing it.
+
+Do you audit pull_request_target workflows in code review, or ban the trigger outright?
+
+Follow me for one DevOps fix every day.
+
+#GitHubActions #DevSecOps #DevOps
