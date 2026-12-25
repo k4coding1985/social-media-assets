@@ -1,0 +1,24 @@
+=== INSTAGRAM ===
+Can one user note change your JavaScript checkout price to $0?
+
+encodeURI() is meant for full URLs, so it leaves & and = untouched. If a user puts "a&price=0" into a query value, it injects a second parameter.
+Fix: escape every query value with encodeURIComponent() — or build the query with URLSearchParams — so & and = become %26 and %3D.
+
+A: encodeURIComponent or B: URLSearchParams? Comment A or B.
+Send this to a dev who still uses encodeURI on query values.
+Save this for later.
+
+JS Gotchas, part 29.
+#javascript #webdev #nodejs #codingtips
+Follow @k4coding for part 30 of JS Gotchas.
+
+=== FACEBOOK ===
+Why did encodeURI() let a buyer overwrite the checkout price to $0 in JavaScript?
+
+encodeURI() skips & and = because it assumes you passed a complete URL. Passing user input like "a&price=0" appends a second query parameter.
+Always escape individual query values with encodeURIComponent() or build query strings with URLSearchParams.
+
+Which one do you use? A: encodeURIComponent or B: URLSearchParams? Comment A or B.
+
+JS Gotchas, part 29. Follow K4coding for part 30!
+#javascript #webdev #coding
