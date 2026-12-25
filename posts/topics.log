@@ -105,9 +105,10 @@
 2026-12-22 1300 JS Gotchas #26 javascript-json-stringify-error-empty-logs ISO | ig48h views=122 watch=2.07s comments=0 shares=0
 2026-12-22 1800 Backend Basics #26 python-eval-leaks-env-secret-use-ast-literal-eval ISO | ig48h views=18 watch=1.58s comments=0 shares=0
 2026-12-22 2100 SQL Bugs #19 sql-and-or-precedence-deletes-active-users-parentheses ISO | ig48h views=11 watch=2.86s comments=0 shares=0
-2026-12-23 1300 Backend Basics #27 linux-find-xargs-space-deletes-wrong-file-print0 ISO
-2026-12-23 1800 Git Mistakes #24 git-stash-skips-new-files-use-dash-u ISO
-2026-12-23 2100 JS Gotchas #27 javascript-try-catch-without-await-crashes-server ISO
+2026-12-23 1300 Backend Basics #27 linux-find-xargs-space-deletes-wrong-file-print0 ISO | ig48h views=41 watch=2.45s comments=0 shares=0
+2026-12-23 1800 Git Mistakes #24 git-stash-skips-new-files-use-dash-u ISO | ig48h views=12 watch=4.51s comments=0 shares=0
+2026-12-23 2100 JS Gotchas #27 javascript-try-catch-without-await-crashes-server ISO | ig48h views=10 watch=1.06s comments=0 shares=0
 2026-12-24 1300 Backend Basics #28 python-lstrip-breaks-domain-use-removeprefix ISO
 2026-12-24 1800 Git Mistakes #25 git-commit-amend-after-push-rejected-use-revert ISO
 2026-12-24 2100 JS Gotchas #28 javascript-promise-all-fails-fast-use-allsettled ISO
+2026-12-25 1300 Backend Basics #29 python-open-write-crash-wipes-file-os-replace ISO

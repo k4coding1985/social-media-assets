@@ -1,0 +1,28 @@
+=== INSTAGRAM ===
+Why did one Python crash wipe your config file to 0 bytes?
+
+Calling open('cfg.json', 'w') truncates the file immediately—before your code even serializes the data. If json.dumps() raises an error or the process crashes, your file is left empty. Write to a temp file first, then swap it atomically with os.replace('cfg.tmp', 'cfg.json').
+
+How do you save configs? A: temp file + os.replace, or B: copy a backup first? Comment A or B.
+
+Send this to a dev who writes configs straight with open('w').
+Save this for later.
+
+Backend Basics, part 29
+
+#Python #BackendDevelopment #CodingTips #SoftwareEngineering
+
+Follow @k4coding for part 30 of Backend Basics
+
+=== FACEBOOK ===
+Ever had a Python script crash mid-save and leave your config file completely empty?
+
+Opening a file with 'w' empties it right away, before a single byte is written. If serialization fails, your old data is already gone. Instead, write to a temporary file first and swap it in atomically with os.replace() so your original file stays untouched if anything fails.
+
+Which do you use in production—A: temp file + os.replace(), or B: backup copy first? Comment A or B!
+
+Backend Basics, part 29
+
+#Python #BackendDevelopment #CodingTips
+
+Follow K4coding for part 30
