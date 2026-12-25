@@ -1,0 +1,30 @@
+Your app handled SIGTERM. Still 502s.
+
+You added graceful shutdown to your server.
+Rollouts still drop a handful of requests.
+
+The bug isn't in your app code. It's a race condition in Kubernetes Pod termination.
+
+When a Pod is deleted during a rolling update, two things happen at the same time:
+
+1. Kubelet starts stopping the container and sends SIGTERM.
+2. The control plane updates EndpointSlices, and kube-proxy or your Ingress controller asynchronously stops routing traffic to that Pod IP.
+
+If your server closes its listening socket the moment SIGTERM arrives, traffic that was already on its way hits a closed port.
+
+The fix is a preStop lifecycle hook. Kubelet must finish preStop before it sends SIGTERM, giving network rules time to propagate while the container keeps serving.
+
+And on Kubernetes 1.30+, you don't even need a shell or a sleep binary inside distroless images. Kubelet runs the native sleep action for you:
+
+lifecycle:
+  preStop:
+    sleep:
+      seconds: 10
+
+One detail teams miss: terminationGracePeriodSeconds (default 30s) covers BOTH the preStop sleep and your app's own shutdown time. If preStop takes 10s and your app needs 25s to drain in-flight work, raise terminationGracePeriodSeconds or kubelet will send SIGKILL early.
+
+Do you use the native preStop sleep hook, or still run an exec sleep command in your manifests?
+
+Follow me for one DevOps fix every day.
+
+#Kubernetes #DevOps #SRE
