@@ -1,0 +1,38 @@
+irate() broke your Prometheus alert.
+
+Prometheus rate() vs irate(): Four PromQL Traps That Silence Alerts
+
+Most PromQL bugs do not throw a syntax error.
+They quietly draw blank panels or stop an alert from firing during an incident.
+
+Almost every one of them comes down to mixing up rate() and irate(), or pairing them with the wrong time window.
+
+1. irate() ignores almost your entire window
+Pass [5m] or [1h] to irate(), and Prometheus still computes the per-second rate from only the last two samples.
+The range only sets how far back Prometheus looks to find those two points.
+Every spike that happened earlier in the window disappears from the calculation.
+
+2. irate() breaks your alert FOR clause
+Suppose an alert has for: 5m.
+With irate(), one single scrape where the last two points dip below your threshold resets the FOR timer back to zero.
+Official Prometheus docs state it plainly: use rate() for alerting and slow-moving counters, and save irate() only for graphing volatile, fast-moving counters.
+
+3. Windows shorter than 4x scrape_interval create gaps
+Both rate() and irate() need at least two samples inside the range vector to return a value.
+If your scrape_interval is 30s and your query uses [30s], one slow scrape or slight jitter drops you to one sample and turns the graph blank.
+Size the range window to at least 4x scrape_interval (for example [2m] for a 30s scrape), or use Grafana's $__rate_interval so panels stay valid across zoom levels.
+
+4. Wrong order or wrong metric type corrupts the math
+Always take rate() before aggregating:
+sum(rate(http_requests_total[5m]))
+
+Evaluating rate() per series first lets Prometheus detect counter resets when a single pod restarts.
+And never run rate() or irate() on a gauge like memory usage or queue depth: any legitimate drop in a gauge looks like a counter reset.
+
+Swipe through the 9-slide guide below for the side-by-side breakdown, PromQL patterns, and cheat sheet.
+
+Do your Grafana dashboards standardize on $__rate_interval, or do teams still hardcode [1m] and [5m] windows?
+
+Follow me for one DevOps fix every day.
+
+#Prometheus #DevOps #SRE
