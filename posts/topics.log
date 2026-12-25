@@ -112,3 +112,4 @@
 2026-12-24 1800 Git Mistakes #25 git-commit-amend-after-push-rejected-use-revert ISO
 2026-12-24 2100 JS Gotchas #28 javascript-promise-all-fails-fast-use-allsettled ISO
 2026-12-25 1300 Backend Basics #29 python-open-write-crash-wipes-file-os-replace ISO
+2026-12-25 1800 Git Mistakes #26 git-diff-hides-staged-secret-use-staged ISO
