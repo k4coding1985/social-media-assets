@@ -1,0 +1,28 @@
+=== INSTAGRAM ===
+Did you know python -m http.server exposes your .env file to everyone on your Wi-Fi?
+
+By default, Python's http.server binds to 0.0.0.0 (every network interface), letting anyone on the same LAN browse your current folder. Pass -b 127.0.0.1 (or --bind 127.0.0.1) so it listens on localhost only.
+
+How do you lock dev servers down? A: bind localhost (127.0.0.1) or B: block with a firewall? Comment A or B.
+
+Send this to a dev who runs python -m http.server without --bind.
+Save this for later.
+
+Backend Basics, part 30
+
+#Python #BackendDevelopment #WebSecurity #DevTips
+
+Follow @k4coding for part 31 of Backend Basics.
+
+=== FACEBOOK ===
+Stop running python -m http.server without --bind!
+
+When you spin up a quick local server with python -m http.server 8000, Python binds to 0.0.0.0 by default — meaning anyone on your Wi-Fi or local network can browse your directory and read files like .env.
+
+The one-flag fix: python -m http.server -b 127.0.0.1 so only your own machine can connect.
+
+Which do you rely on for dev servers — A: bind 127.0.0.1 or B: firewall rules? Comment A or B!
+
+Backend Basics, part 30. Follow K4coding for part 31.
+
+#Python #BackendDevelopment #CodingTips

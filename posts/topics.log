@@ -108,9 +108,10 @@
 2026-12-23 1300 Backend Basics #27 linux-find-xargs-space-deletes-wrong-file-print0 ISO | ig48h views=41 watch=2.45s comments=0 shares=0
 2026-12-23 1800 Git Mistakes #24 git-stash-skips-new-files-use-dash-u ISO | ig48h views=12 watch=4.51s comments=0 shares=0
 2026-12-23 2100 JS Gotchas #27 javascript-try-catch-without-await-crashes-server ISO | ig48h views=10 watch=1.06s comments=0 shares=0
-2026-12-24 1300 Backend Basics #28 python-lstrip-breaks-domain-use-removeprefix ISO
-2026-12-24 1800 Git Mistakes #25 git-commit-amend-after-push-rejected-use-revert ISO
-2026-12-24 2100 JS Gotchas #28 javascript-promise-all-fails-fast-use-allsettled ISO
+2026-12-24 1300 Backend Basics #28 python-lstrip-breaks-domain-use-removeprefix ISO | ig48h views=110 watch=1.39s comments=0 shares=0
+2026-12-24 1800 Git Mistakes #25 git-commit-amend-after-push-rejected-use-revert ISO | ig48h views=93 watch=5.75s comments=0 shares=0
+2026-12-24 2100 JS Gotchas #28 javascript-promise-all-fails-fast-use-allsettled ISO | ig48h views=33 watch=2.62s comments=0 shares=0
 2026-12-25 1300 Backend Basics #29 python-open-write-crash-wipes-file-os-replace ISO
 2026-12-25 1800 Git Mistakes #26 git-diff-hides-staged-secret-use-staged ISO
 2026-12-25 2100 JS Gotchas #29 javascript-encodeuri-injects-price-zero-encodeuricomponent ISO
+2026-12-26 1300 Backend Basics #30 python-http-server-binds-all-interfaces-use-bind-localhost ISO
