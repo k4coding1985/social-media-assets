@@ -115,3 +115,4 @@
 2026-12-25 1800 Git Mistakes #26 git-diff-hides-staged-secret-use-staged ISO
 2026-12-25 2100 JS Gotchas #29 javascript-encodeuri-injects-price-zero-encodeuricomponent ISO
 2026-12-26 1300 Backend Basics #30 python-http-server-binds-all-interfaces-use-bind-localhost ISO
+2026-12-26 1800 Git Mistakes #27 git-clone-empty-submodule-recurse-submodules ISO

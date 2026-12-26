@@ -1,0 +1,23 @@
+=== INSTAGRAM ===
+Why did git clone leave your submodule folder empty and break the build?
+
+Plain git clone skips submodules listed in .gitmodules. Clone with git clone --recurse-submodules, or run git submodule update --init inside an existing clone to pull the missing files.
+
+A: --recurse-submodules or B: submodule update? Comment A or B.
+Send this to a dev who always forgets submodule flags after cloning.
+Save this for later.
+
+Git Mistakes, part 27
+#git #gitsubmodules #devops #codingtips
+Follow @k4coding for part 28 of Git Mistakes
+
+=== FACEBOOK ===
+Ever cloned a Git repo and watched the build crash because a folder was completely empty?
+
+By default, git clone skips linked submodules. Use git clone --recurse-submodules from the start, or run git submodule update --init on an existing repo to fetch the missing code.
+
+Which do you reach for first: A (--recurse-submodules) or B (git submodule update --init)? Comment A or B.
+
+Follow K4coding for part 28
+
+#git #gitsubmodules #developers
