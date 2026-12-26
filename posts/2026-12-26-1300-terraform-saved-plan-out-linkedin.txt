@@ -1,0 +1,30 @@
+Your Terraform apply skipped review.
+
+You reviewed a clean plan on the pull request.
+You approved the merge.
+Then CI ran terraform apply -auto-approve.
+
+Here is the catch: without a saved plan file, terraform apply does not apply what you reviewed. It builds a brand-new execution plan from scratch and executes it immediately.
+
+If another PR merged first, someone edited a resource manually, or a data source resolved to a newer image, your pipeline just applied changes nobody approved.
+
+HashiCorp built a two-step workflow specifically for automation:
+
+1. Generate and save the plan:
+terraform plan -out=tfplan
+
+2. Inspect it before approval:
+terraform show tfplan
+
+3. Apply that exact file:
+terraform apply tfplan
+
+When you pass a saved plan file, Terraform runs those exact planned actions without needing -auto-approve and without recomputing a fresh plan.
+
+One security rule to keep in mind: a saved plan file stores full config, input variables, and sensitive values in cleartext, even values masked in terminal logs. Treat tfplan as a sensitive CI artifact with tight access controls and short retention, and never commit it to Git.
+
+Does your Terraform pipeline pass a saved plan artifact to apply, or still run terraform apply -auto-approve on merge?
+
+Follow me for one DevOps fix every day.
+
+#Terraform #DevOps #IaC
