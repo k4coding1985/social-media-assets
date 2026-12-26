@@ -1,0 +1,25 @@
+Rollout stuck on Multi-Attach error.
+
+You push a routine Deployment update.
+The new Pod stays in ContainerCreating.
+The old Pod never terminates.
+
+Here is why that deadlock happens in Kubernetes:
+
+1. Deployments default to RollingUpdate, which starts the new Pod before stopping the old one.
+2. Block storage PVCs usually use ReadWriteOnce (RWO), meaning only one node can mount that volume read-write at a time.
+3. If the scheduler places the new Pod on another node, the volume stays attached to the old node. The new Pod never becomes Ready, so the old Pod is never replaced.
+
+You have three clean ways out, depending on your workload:
+
+- Brief downtime is fine: set the Deployment strategy type to Recreate. On upgrades, Kubernetes terminates the existing Pod and waits for removal before starting the new one.
+- Stateful workload needing its own disk per replica or strict at-most-one guarantees: move it from a Deployment to a StatefulSet with volumeClaimTemplates.
+- Multiple nodes truly need shared read-write files: use ReadWriteMany (RWX) storage backed by a shared filesystem like NFS or EFS.
+
+(And if you need only one Pod cluster-wide to mount a CSI volume, even on the same node, Kubernetes supports ReadWriteOncePod.)
+
+For single-replica apps with an RWO volume, do you switch the Deployment to Recreate or move straight to a StatefulSet?
+
+Follow me for one DevOps fix every day.
+
+#Kubernetes #DevOps #PlatformEngineering
