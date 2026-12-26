@@ -1,0 +1,34 @@
+Stop storing AWS keys in GitHub.
+
+GitHub Actions OIDC to AWS: Four Trust Policy Mistakes That Leave Production Exposed
+
+Long-lived AWS access keys sitting in repository secrets are still one of the fastest ways a CI pipeline turns into an account takeover.
+They rarely get rotated, they work from anywhere if leaked, and every workflow using them shares the same blast radius.
+
+OpenID Connect (OIDC) fixes the architecture: GitHub issues a short-lived signed JWT for each job, and AWS STS exchanges it for temporary role credentials that expire automatically.
+
+Yet teams still misconfigure OIDC in four predictable ways:
+
+1. Wildcarding the subject claim across an entire org
+Adding a broad StringLike pattern on the subject claim (such as matching every repository or branch in your org) lets any feature branch or test repo assume your production IAM role.
+Lock production roles with StringEquals to a single protected branch or a GitHub Environment with required reviewers.
+
+2. Missing the 2026 immutable subject claim format
+For repositories created after July 15, 2026 (or repos that opted in), GitHub includes immutable owner and repository IDs inside the subject claim.
+If your IAM trust policy only expects the old name-only format, new repositories fail authentication silently—and opting existing repos in protects against repository-rename hijacking.
+
+3. Skipping the audience check or Dependabot filtering
+Always enforce StringEquals on the audience claim so tokens meant for another service cannot assume your AWS role.
+Remember that Dependabot update jobs also carry a dynamic event claim; restrict trust policies to the workflow events and environments you actually intend to deploy from.
+
+4. Granting id-token: write at the wrong scope
+Request id-token: write and contents: read only on the specific deployment job that talks to AWS, never at the top-level workflow alongside unrelated build or PR steps.
+Once OIDC is verified in CloudTrail, delete the legacy IAM user keys immediately instead of leaving them as a fallback.
+
+Swipe through the 9-slide guide below for the architecture flow, exact trust policy JSON, workflow YAML, and migration checklist.
+
+Are your GitHub Actions deployments already on OIDC with environment locks, or do static IAM keys still live in your repo secrets?
+
+Follow me for one DevOps fix every day.
+
+#AWS #GitHubActions #DevSecOps
