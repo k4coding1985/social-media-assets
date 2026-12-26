@@ -1,0 +1,23 @@
+=== INSTAGRAM ===
+Why did a fake user named "toString" just pass your JavaScript admin check?
+
+Plain JS objects inherit prototype keys like toString and constructor, so admins[user] returns a truthy function. Check ownership with Object.hasOwn(admins, user) or store allowed names in a Set instead.
+
+A: use a Set or B: Object.hasOwn? Comment A or B.
+Send this to a dev who still uses plain objects as allowlists.
+Save this for later.
+
+JS Gotchas, part 30
+#javascript #webdev #appsec #codingtips
+Follow @k4coding for part 31 of JS Gotchas
+
+=== FACEBOOK ===
+Ever seen a fake username like "toString" slip straight past a JavaScript admin check?
+
+Because plain objects inherit keys from Object.prototype, checking admins[user] treats built-in methods as truthy. Switch to Object.hasOwn(admins, user) or keep your allowlist in a Set so inherited keys stay blocked.
+
+Which fix do you prefer in production: A (use a Set) or B (Object.hasOwn)? Comment A or B.
+
+Follow K4coding for part 31
+
+#javascript #webdev #developers
