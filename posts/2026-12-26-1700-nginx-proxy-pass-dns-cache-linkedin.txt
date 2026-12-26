@@ -1,0 +1,24 @@
+Nginx cached the dead backend IP.
+
+Imagine your backend container restarts — or your cloud load balancer rotates IPs.
+The new backend is healthy.
+DNS already points to the new IP.
+
+Yet Nginx keeps returning 502 Bad Gateway until someone runs nginx -s reload.
+
+Why?
+When proxy_pass points directly to a static hostname, Nginx resolves that name once when loading the config.
+It does not re-resolve DNS when the TTL expires.
+
+The fix takes two lines:
+1. Add a resolver directive pointing to your Docker, VPC, or cluster DNS (for example: resolver 127.0.0.11 valid=30s;).
+2. Store the upstream in a variable with set $upstream, then pass $upstream to proxy_pass.
+
+Using a variable tells Nginx to look up the hostname dynamically through the resolver instead of freezing the boot-time IP.
+(One gotcha: when proxy_pass uses a variable, double-check how your location path is forwarded so URIs stay intact.)
+
+Have you been bitten by stale Nginx DNS before — do you fix it with a resolver variable, or reload Nginx?
+
+Follow me for one DevOps fix every day.
+
+#Nginx #DevOps #SRE
