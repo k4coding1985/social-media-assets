@@ -2,3 +2,4 @@
 2026-12-06 | #2 | GitHub Actions reusable workflows, stop copy-pasting your pipeline | github-actions-reusable-workflows | Buffer 6b14dc916f7991d6c50d4adc
 2026-12-13 | #3 | Terraform workspaces vs separate state files | terraform-workspaces-vs-separate-state | Buffer 6b1e15744e5641fbcc9c39ce
 2026-12-20 | #4 | Pod Security Admission, stop risky pods at the namespace level | kubernetes-pod-security-admission | Buffer 6b275076425e7504c47b9f81
+2026-12-27 | #5 | kubectl debug, troubleshoot pods that have no shell | kubectl-debug-ephemeral-containers | Buffer 6b308bdfeecc05c0d3cc85e1
