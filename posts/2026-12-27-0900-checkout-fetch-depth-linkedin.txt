@@ -1,0 +1,42 @@
+Tagged v2.4.0. CI built 0.0.0.
+
+Imagine this release:
+You push the tag. The pipeline goes green.
+The artifact is stamped 0.0.0-unknown.
+
+Nothing was wrong with the tag.
+The runner never saw it.
+
+Why:
+actions/checkout fetches a single commit by default.
+No history. No tags.
+
+So anything that reads Git history quietly breaks:
+→ git describe fails with "No names found"
+→ GitVersion or setuptools-scm can't find your last tag
+→ changelog generators see exactly one commit
+→ "what changed since main" checks compare against nothing
+
+The fix depends on what the job needs:
+
+1. Full history and all tags
+fetch-depth: 0
+
+2. Just enough history for a diff
+fetch-depth: 50 (or whatever covers your PRs)
+
+3. Tags while staying shallow
+fetch-tags: true with a fetch-depth above 0 (it defaults to false)
+
+My rule:
+Keep the shallow default for build and test jobs. It's fast.
+Use fetch-depth: 0 only in the release or versioning job.
+
+And fail the build loudly if the version comes out as 0.0.0 or "unknown".
+A silent fallback is how a wrong version reaches production.
+
+Do you version from Git tags, or from a version file in the repo?
+
+Follow me for one DevOps fix every day.
+
+#GitHubActions #CICD #DevOps
