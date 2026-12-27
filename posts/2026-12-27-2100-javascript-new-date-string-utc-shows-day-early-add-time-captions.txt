@@ -1,0 +1,23 @@
+=== INSTAGRAM ===
+Why does JavaScript show your due date one day early?
+
+new Date("2026-12-31") treats a date-only string as UTC midnight, so users west of UTC (like New York) see Dec 30. Add a time, new Date("2026-12-31T00:00:00"), to parse it as local time, or build it from parts with new Date(2026, 11, 31).
+
+A: add a time or B: build from parts? Comment A or B.
+Send this to a dev who parses dates with new Date("YYYY-MM-DD").
+Save this for later.
+
+JS Gotchas, part 31
+#javascript #webdev #timezones #codingtips
+Follow @k4coding for part 32 of JS Gotchas
+
+=== FACEBOOK ===
+Has your JavaScript app ever shown a deadline one day early?
+
+A date-only string like "2026-12-31" is parsed as UTC midnight, so in New York new Date() lands on Dec 30. Adding a time ("2026-12-31T00:00:00") makes it parse as local time, or you can build the date from parts.
+
+Which fix do you use: A (add a time) or B (build from parts)? Comment A or B.
+
+Follow K4coding for part 32
+
+#javascript #webdev #developers
