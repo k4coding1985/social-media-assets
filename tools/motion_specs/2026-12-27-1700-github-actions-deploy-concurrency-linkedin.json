@@ -1,0 +1,531 @@
+{
+  "slug": "2026-12-27-1700-github-actions-deploy-concurrency-linkedin",
+  "watermark": "",
+  "voice": {
+    "name": "en-IN-NeerjaExpressiveNeural",
+    "rate": "+5%",
+    "pitch": "+0Hz"
+  },
+  "captions": {
+    "enabled": true,
+    "keywords": [
+      "deploys",
+      "older",
+      "concurrency",
+      "pending",
+      "production",
+      "queue"
+    ],
+    "keyword_color": "yellow",
+    "max_chars": 30
+  },
+  "cover_at": "why@older+0.2",
+  "tail": 1.4,
+  "chapters": [
+    {
+      "id": "hook",
+      "text": "{{DEPLOY}} RACE",
+      "color": "red"
+    },
+    {
+      "id": "bug",
+      "at": "bug:start",
+      "text": "RUNS {{OVERLAP}}",
+      "color": "red"
+    },
+    {
+      "id": "why",
+      "at": "why:start",
+      "text": "OLD CODE {{WINS}}",
+      "color": "red"
+    },
+    {
+      "id": "fix",
+      "at": "fix:start",
+      "text": "ADD {{CONCURRENCY}}",
+      "color": "cyan"
+    },
+    {
+      "id": "bait",
+      "at": "bait:start",
+      "text": "QUEUE OR {{HOPE}}?",
+      "color": "yellow"
+    }
+  ],
+  "voiceover": [
+    {
+      "id": "hook",
+      "text": "Two deploys raced. Old code won."
+    },
+    {
+      "id": "bug",
+      "text": "You merge two pull requests a few minutes apart. Both start the deploy workflow, and the runs overlap."
+    },
+    {
+      "id": "why",
+      "text": "The newer run finishes first. The older, slower run finishes last, so production ends up on the older commit."
+    },
+    {
+      "id": "fix",
+      "text": "Add a concurrency group to the deploy workflow. Only one run is in progress at a time, and the newest pending run takes the place of older ones."
+    },
+    {
+      "id": "bait",
+      "text": "Do you queue deploys with concurrency, or rely on please don't merge messages?"
+    },
+    {
+      "id": "follow",
+      "text": "Follow me for one DevOps fix every day."
+    }
+  ],
+  "elements": [
+    {
+      "id": "sub",
+      "type": "text",
+      "x": 540,
+      "y": 430,
+      "text": "GitHub Actions {{deploy race}}",
+      "font": "sans",
+      "size": 48,
+      "weight": "ExtraBold",
+      "color": "white",
+      "hl": "red",
+      "upper": true,
+      "start_visible": true
+    },
+    {
+      "id": "pipe",
+      "type": "code",
+      "x": 540,
+      "y": 860,
+      "w": 1020,
+      "size": 44,
+      "min_lines": 4,
+      "title": "deploy.yml (no concurrency)",
+      "hl": "red",
+      "border": "red",
+      "lines": [
+        "on:",
+        "  push:",
+        "    branches: [main]",
+        "# every push = {{new parallel run}}"
+      ],
+      "start_visible": true
+    },
+    {
+      "id": "xmark",
+      "type": "badge",
+      "kind": "x",
+      "x": 540,
+      "y": 510,
+      "r": 54,
+      "color": "red"
+    },
+    {
+      "id": "bug_txt",
+      "type": "text",
+      "x": 540,
+      "y": 670,
+      "text": "Two merges = {{two live runs}}",
+      "font": "sans",
+      "size": 48,
+      "weight": "ExtraBold",
+      "color": "white",
+      "hl": "red",
+      "upper": true
+    },
+    {
+      "id": "bug_box",
+      "type": "code",
+      "x": 540,
+      "y": 1030,
+      "w": 1020,
+      "size": 44,
+      "min_lines": 3,
+      "title": "actions runs",
+      "hl": "red",
+      "border": "red",
+      "lines": [
+        "run 41  sha a1f  {{in progress}}",
+        "run 42  sha b7c  {{in progress}}",
+        "both deploying to: prod"
+      ]
+    },
+    {
+      "id": "why_code",
+      "type": "code",
+      "x": 540,
+      "y": 740,
+      "w": 1020,
+      "size": 44,
+      "min_lines": 4,
+      "title": "finish order",
+      "hl": "red",
+      "border": "red",
+      "lines": [
+        "run 42 (new)  done 10:04",
+        "run 41 (old)  done {{10:06}}",
+        "prod now runs: {{sha a1f}}",
+        "all checks: green"
+      ]
+    },
+    {
+      "id": "why_win",
+      "type": "window",
+      "x": 540,
+      "y": 1130,
+      "w": 980,
+      "h": 200,
+      "title": "production",
+      "status": "red",
+      "body": "{{OLDER}} COMMIT LIVE",
+      "body_size": 44,
+      "hl": "red",
+      "border": "red"
+    },
+    {
+      "id": "fix1",
+      "type": "code",
+      "x": 540,
+      "y": 720,
+      "w": 1020,
+      "size": 44,
+      "min_lines": 3,
+      "title": "deploy.yml",
+      "hl": "cyan",
+      "border": "cyan",
+      "lines": [
+        "{{concurrency:}}",
+        "  group: {{deploy-production}}",
+        "  cancel-in-progress: false"
+      ]
+    },
+    {
+      "id": "fix2",
+      "type": "window",
+      "x": 540,
+      "y": 1150,
+      "w": 980,
+      "h": 190,
+      "title": "one at a time",
+      "status": "cyan",
+      "body": "{{NEWEST}} PENDING WINS",
+      "body_size": 44,
+      "hl": "cyan",
+      "border": "cyan"
+    },
+    {
+      "id": "baitq",
+      "type": "text",
+      "x": 540,
+      "y": 560,
+      "text": "HOW DO YOU {{DEPLOY}}?",
+      "font": "marker",
+      "size": 46,
+      "weight": "ExtraBold",
+      "color": "white",
+      "hl": "yellow",
+      "upper": true
+    },
+    {
+      "id": "yesbox",
+      "type": "window",
+      "x": 320,
+      "y": 880,
+      "w": 420,
+      "h": 200,
+      "title": "",
+      "status": "cyan",
+      "body": "{{CONCURRENCY}}",
+      "body_size": 44,
+      "hl": "cyan",
+      "border": "cyan"
+    },
+    {
+      "id": "nobox",
+      "type": "window",
+      "x": 760,
+      "y": 880,
+      "w": 420,
+      "h": 200,
+      "title": "",
+      "status": "yellow",
+      "body": "{{DON'T MERGE}}",
+      "body_size": 44,
+      "hl": "yellow",
+      "border": "yellow"
+    },
+    {
+      "id": "follow",
+      "type": "text",
+      "x": 540,
+      "y": 1110,
+      "text": "Follow me for {{one DevOps fix}} every day",
+      "font": "sans",
+      "size": 44,
+      "weight": "ExtraBold",
+      "color": "white",
+      "hl": "cyan",
+      "upper": false
+    },
+    {
+      "id": "tags",
+      "type": "text",
+      "x": 540,
+      "y": 1240,
+      "text": "#GitHubActions #CICD #DevOps",
+      "font": "sans",
+      "size": 44,
+      "weight": "Bold",
+      "color": "white",
+      "hl": "purple",
+      "upper": false
+    }
+  ],
+  "timeline": [
+    {
+      "at": 0,
+      "do": "type",
+      "target": "pipe",
+      "dur": 0.01
+    },
+    {
+      "at": 0.15,
+      "do": "color",
+      "target": [
+        "pipe",
+        "pipe:hl"
+      ],
+      "color": "red",
+      "dur": 0.25,
+      "sfx": "alert"
+    },
+    {
+      "at": 0.3,
+      "do": "shake",
+      "target": "pipe",
+      "dur": 0.45
+    },
+    {
+      "at": "hook@raced",
+      "do": "pulse",
+      "target": "sub"
+    },
+    {
+      "at": "hook@Old",
+      "do": "pulse",
+      "target": "pipe"
+    },
+    {
+      "at": "bug:start",
+      "do": "hide",
+      "target": [
+        "sub",
+        "pipe"
+      ],
+      "dur": 0.2
+    },
+    {
+      "at": "bug:start",
+      "do": "show",
+      "target": [
+        "xmark",
+        "bug_txt"
+      ],
+      "anim": "pop",
+      "dur": 0.4,
+      "sfx": "whoosh",
+      "stagger": 0.08
+    },
+    {
+      "at": "bug@Both",
+      "do": "show",
+      "target": "bug_box",
+      "anim": "slide_up",
+      "dur": 0.4
+    },
+    {
+      "at": "bug@overlap",
+      "do": "shake",
+      "target": "bug_box",
+      "dur": 0.4,
+      "sfx": "alert"
+    },
+    {
+      "at": "why:start",
+      "do": "hide",
+      "target": [
+        "xmark",
+        "bug_txt",
+        "bug_box"
+      ],
+      "dur": 0.25
+    },
+    {
+      "at": "why:start",
+      "do": "show",
+      "target": "why_code",
+      "anim": "pop",
+      "dur": 0.4,
+      "sfx": "whoosh"
+    },
+    {
+      "at": "why@slower",
+      "do": "pulse",
+      "target": "why_code"
+    },
+    {
+      "at": "why@production",
+      "do": "show",
+      "target": "why_win",
+      "anim": "slide_up",
+      "dur": 0.4,
+      "sfx": "alert"
+    },
+    {
+      "at": "why@older",
+      "do": "shake",
+      "target": "why_win",
+      "dur": 0.4
+    },
+    {
+      "at": "fix:start",
+      "do": "hide",
+      "target": [
+        "why_code",
+        "why_win"
+      ],
+      "dur": 0.25
+    },
+    {
+      "at": "fix:start",
+      "do": "show",
+      "target": "fix1",
+      "anim": "slide_up",
+      "dur": 0.4,
+      "sfx": "ding"
+    },
+    {
+      "at": "fix@Only",
+      "do": "pulse",
+      "target": "fix1"
+    },
+    {
+      "at": "fix@newest",
+      "do": "show",
+      "target": "fix2",
+      "anim": "slide_up",
+      "dur": 0.4,
+      "sfx": "ding"
+    },
+    {
+      "at": "bait:start",
+      "do": "hide",
+      "target": [
+        "fix1",
+        "fix2"
+      ],
+      "dur": 0.25
+    },
+    {
+      "at": "bait:start",
+      "do": "show",
+      "target": "baitq",
+      "anim": "pop",
+      "dur": 0.4
+    },
+    {
+      "at": "bait@concurrency",
+      "do": "show",
+      "target": "yesbox",
+      "anim": "slide_up",
+      "dur": 0.4
+    },
+    {
+      "at": "bait@merge",
+      "do": "show",
+      "target": "nobox",
+      "anim": "slide_up",
+      "dur": 0.4
+    },
+    {
+      "at": "follow:start",
+      "do": "show",
+      "target": [
+        "follow",
+        "tags"
+      ],
+      "anim": "slide_up",
+      "dur": 0.4,
+      "stagger": 0.1
+    },
+    {
+      "at": "follow@DevOps",
+      "do": "pulse",
+      "target": [
+        "follow",
+        "tags"
+      ]
+    },
+    {
+      "at": "bug@pull",
+      "do": "pulse",
+      "target": "bug_txt"
+    },
+    {
+      "at": "bug@deploy",
+      "do": "pulse",
+      "target": "bug_txt"
+    },
+    {
+      "at": "bug@runs",
+      "do": "pulse",
+      "target": "bug_box"
+    },
+    {
+      "at": "why@first",
+      "do": "pulse",
+      "target": "why_code"
+    },
+    {
+      "at": "why@finishes",
+      "do": "pulse",
+      "target": "why_code"
+    },
+    {
+      "at": "why@commit",
+      "do": "pulse",
+      "target": "why_win"
+    },
+    {
+      "at": "fix@group",
+      "do": "pulse",
+      "target": "fix1"
+    },
+    {
+      "at": "fix@progress",
+      "do": "pulse",
+      "target": "fix1"
+    },
+    {
+      "at": "fix@pending",
+      "do": "pulse",
+      "target": "fix2"
+    },
+    {
+      "at": "fix@older",
+      "do": "pulse",
+      "target": "fix2"
+    },
+    {
+      "at": "bait@queue",
+      "do": "pulse",
+      "target": "baitq"
+    },
+    {
+      "at": "bait@rely",
+      "do": "pulse",
+      "target": "baitq"
+    }
+  ]
+}

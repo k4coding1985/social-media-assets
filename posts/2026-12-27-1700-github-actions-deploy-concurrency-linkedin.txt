@@ -1,0 +1,29 @@
+Two deploys raced. Old code won.
+
+Imagine this: you merge PR 41, then PR 42 two minutes later.
+Both trigger your deploy workflow.
+Run 42 finishes first. Run 41 is slower and finishes last.
+Production now runs the older commit, and every check is green.
+
+GitHub Actions does not queue runs for you by default. Each push starts its own run, and they can overlap.
+
+The fix is one block in the deploy workflow:
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+What it does, per the GitHub docs:
+• At most one run in the group is in progress at a time.
+• A new run waits as pending while another is running.
+• By default, an older pending run is canceled and the newest one takes its place.
+
+For deploys, I keep cancel-in-progress set to false so a half-finished rollout is never killed midway. For PR test builds, true is fine and saves runner minutes.
+
+Name the group per environment (deploy-staging, deploy-production) so staging never blocks production.
+
+Do you queue deploys with concurrency, or rely on "please don't merge right now" messages?
+
+Follow me for one DevOps fix every day.
+
+#GitHubActions #CICD #DevOps
