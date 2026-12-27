@@ -1,0 +1,23 @@
+=== INSTAGRAM ===
+Why does time.sleep() slow down your Python asyncio server?
+
+time.sleep() blocks the event loop, so every other request has to wait. Use await asyncio.sleep() for delays, or asyncio.to_thread() to run blocking I/O in a separate thread.
+
+A: async sleep or B: use a thread? Comment A or B.
+Send this to a dev who calls time.sleep() inside an async function.
+Save this for later.
+
+Backend Basics, part 31
+#Python #Asyncio #BackendDevelopment #PythonTips
+Follow @k4coding for part 32 of Backend Basics
+
+=== FACEBOOK ===
+Three one-second waits took three seconds in this async Python demo, because time.sleep() blocked the event loop.
+
+Replacing it with await asyncio.sleep() lets other tasks run while one task waits. In the fixed demo, all three checkouts finished in about one second. If you must call blocking I/O, asyncio.to_thread() can run it in a separate thread.
+
+How would you handle waiting in your async code? A: async sleep or B: use a thread? Comment A or B.
+
+Backend Basics, part 31. Follow K4coding for part 32.
+
+#Python #Asyncio #BackendDevelopment
