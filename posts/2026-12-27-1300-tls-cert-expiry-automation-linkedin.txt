@@ -1,0 +1,27 @@
+Uptime 100%. Users saw cert errors.
+
+Imagine it: the server is up, the port is open, the health check passes.
+
+Browsers still refuse to connect.
+
+A basic uptime check confirms that something answers. It often says nothing about the certificate behind it running out.
+
+And manual renewal is about to get much harder.
+
+CA/Browser Forum ballot SC-081v3 cuts the maximum lifetime of public TLS certificates from 398 days to 47 days, in steps from March 2026 to March 2029.
+
+A yearly calendar reminder won't keep up with that.
+
+What I'd set up instead:
+
+→ Automate issuance and renewal with ACME (in Kubernetes, cert-manager does this)
+→ Know when renewal runs: by default cert-manager renews 2/3 of the way through a certificate's lifetime
+→ Alert on the certificate itself: Prometheus blackbox_exporter exposes probe_ssl_earliest_cert_expiry, so warn at 21 days left and page at 7
+→ Alert when a renewal fails, not only when expiry is close
+→ Cover every endpoint: load balancers, ingress, internal services, API gateways
+
+Which do you rely on today: automated renewal or a calendar reminder?
+
+Follow me for one DevOps fix every day.
+
+#DevOps #SRE #Kubernetes
