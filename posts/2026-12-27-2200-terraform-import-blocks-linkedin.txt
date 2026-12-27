@@ -1,0 +1,37 @@
+Someone built it in the console.
+
+Adopting Existing Cloud Resources with Terraform Import Blocks
+
+Imagine this: during an incident, someone creates a security group by hand. It works. Months later it is still there, and Terraform has no idea it exists. Nobody reviews changes to it, and nobody can rebuild it.
+
+The old fix was the terraform import command. It writes straight into state, one resource at a time, with no plan to review first.
+
+There is a cleaner way.
+
+1. Write an import block
+Add an import block with two fields: "to" (the resource address in your code) and "id" (the ID the provider uses, such as the security group ID).
+
+2. Let Terraform draft the code
+Run terraform plan with the -generate-config-out flag. Terraform writes the matching resource block into a new file for you. HashiCorp marks configuration generation as experimental (since v1.5), so treat the output as a starting point.
+
+3. Clean it up
+Replace hard-coded values with variables and references. Remove noisy arguments you don't want to manage.
+
+4. Review the plan in a pull request
+The import now shows up in the plan like any other change. Your team sees exactly what is being adopted before anything touches state.
+
+5. Apply
+terraform apply imports the resource. Run plan again: you want "No changes."
+
+Mistakes to avoid:
+- Applying generated code without reading it
+- Importing into a shared state file nobody else expects to change
+- Leaving the console permission that created the drift in place
+
+Import blocks turn "someone clicked it" into reviewed code.
+
+Which do you still use: the terraform import command or import blocks?
+
+Follow me for one DevOps fix every day.
+
+#Terraform #InfrastructureAsCode #DevOps
