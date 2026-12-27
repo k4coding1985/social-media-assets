@@ -118,3 +118,4 @@
 2026-12-26 1800 Git Mistakes #27 git-clone-empty-submodule-recurse-submodules ISO
 2026-12-26 2100 JS Gotchas #30 javascript-object-allowlist-tostring-admin-bypass-hasown ISO
 2026-12-27 1300 Backend Basics #31 python-asyncio-time-sleep-blocks-event-loop-use-asyncio-sleep ISO
+2026-12-27 1800 Git Mistakes #28 git-add-conflict-markers-edit-before-commit ISO

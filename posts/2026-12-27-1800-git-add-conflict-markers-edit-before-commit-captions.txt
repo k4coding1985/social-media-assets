@@ -1,0 +1,24 @@
+=== INSTAGRAM ===
+Did a Git merge conflict crash your app because of leftover conflict markers?
+
+git add marks a conflicted file as resolved, but it doesn't remove the conflict markers. Edit the file to remove those markers and keep the working code, then run git add again and commit.
+Before staging, git diff --check can help you find leftover markers.
+
+A: edit by hand or B: merge tool? Comment A or B.
+Send this to a dev who runs git add before fixing a merge conflict.
+Save this for later.
+
+Git Mistakes, part 28
+#Git #GitMerge #MergeConflicts #ProgrammingTips
+Follow @k4coding for part 29 of Git Mistakes
+
+=== FACEBOOK ===
+Running git add on a file during a Git merge doesn't fix the conflict for you. If the conflict markers are still there, Git stages them too, and the app can fail with a syntax error.
+
+Edit the conflicted file first, remove every marker, and keep the code you want. Use git diff --check to look for leftover markers before staging. Then run git add and commit to finish the merge.
+
+How do you resolve merge conflicts? A: edit by hand or B: merge tool? Comment A or B.
+
+Follow K4coding for part 29
+
+#Git #GitHub #WebDevelopment
