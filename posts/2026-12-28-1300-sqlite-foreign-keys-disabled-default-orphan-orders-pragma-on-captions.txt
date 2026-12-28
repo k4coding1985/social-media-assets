@@ -1,0 +1,23 @@
+=== INSTAGRAM ===
+Why did SQLite save an order for a customer who doesn't exist?
+
+SQLite disables foreign key enforcement by default, even if you declare a foreign key. Run PRAGMA foreign_keys = ON on every new connection, before starting a transaction. Enabling it doesn't remove existing orphan rows, so check those with PRAGMA foreign_key_check.
+
+A: enable foreign keys or B: check in code? Comment A or B.
+Send this to a dev who uses SQLite in Python.
+Save this for later.
+
+Backend Basics, part 32
+#Python #SQLite #BackendDevelopment #PythonTips
+Follow @k4coding for part 33 of Backend Basics
+
+=== FACEBOOK ===
+In this Python demo, SQLite saved an order for a customer who didn't exist, without raising an error.
+
+Declaring a foreign key isn't enough: SQLite disables enforcement by default. Enable PRAGMA foreign_keys = ON for each new connection, outside a transaction. In the fixed demo, SQLite rejected the same order.
+
+How would you protect your data? A: enable foreign keys or B: check in code? Comment A or B.
+
+Backend Basics, part 32. Follow K4coding for part 33.
+
+#Python #SQLite #BackendDevelopment

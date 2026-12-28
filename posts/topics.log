@@ -114,9 +114,10 @@
 2026-12-25 1300 Backend Basics #29 python-open-write-crash-wipes-file-os-replace ISO | ig48h views=22 watch=1.71s comments=0 shares=0
 2026-12-25 1800 Git Mistakes #26 git-diff-hides-staged-secret-use-staged ISO | ig48h views=64 watch=5.54s comments=0 shares=0
 2026-12-25 2100 JS Gotchas #29 javascript-encodeuri-injects-price-zero-encodeuricomponent ISO | ig48h views=107 watch=2.05s comments=0 shares=0
-2026-12-26 1300 Backend Basics #30 python-http-server-binds-all-interfaces-use-bind-localhost ISO
-2026-12-26 1800 Git Mistakes #27 git-clone-empty-submodule-recurse-submodules ISO
-2026-12-26 2100 JS Gotchas #30 javascript-object-allowlist-tostring-admin-bypass-hasown ISO
+2026-12-26 1300 Backend Basics #30 python-http-server-binds-all-interfaces-use-bind-localhost ISO | ig48h views=19 watch=1.75s comments=0 shares=0
+2026-12-26 1800 Git Mistakes #27 git-clone-empty-submodule-recurse-submodules ISO | ig48h views=19 watch=2.41s comments=0 shares=0
+2026-12-26 2100 JS Gotchas #30 javascript-object-allowlist-tostring-admin-bypass-hasown ISO | ig48h views=61 watch=1.21s comments=0 shares=0
 2026-12-27 1300 Backend Basics #31 python-asyncio-time-sleep-blocks-event-loop-use-asyncio-sleep ISO
 2026-12-27 1800 Git Mistakes #28 git-add-conflict-markers-edit-before-commit ISO
 2026-12-27 2100 JS Gotchas #31 javascript-new-date-string-utc-shows-day-early-add-time ISO
+2026-12-28 1300 Backend Basics #32 sqlite-foreign-keys-disabled-default-orphan-orders-pragma-on ISO
