@@ -1,0 +1,36 @@
+Docs-only PR. Merge blocked forever.
+
+A common GitHub Actions setup:
+on: pull_request with paths: ['src/**']
+plus that workflow's job marked as a required status check.
+
+Then someone fixes a typo in the README.
+
+The workflow never starts.
+The required check never reports.
+
+GitHub's docs say it plainly: if a workflow is skipped because of path, branch or commit-message filtering, its checks stay "Pending", and a pull request that requires them is blocked from merging.
+
+The fix: move the filter from the trigger to the job.
+
+1. Let the workflow run on every PR.
+2. Add a small first job that checks which files changed and sets an output.
+3. Give the heavy jobs an if: on that output.
+
+Why it works: a job skipped by an if: condition reports its status as "Success", so it doesn't block the merge.
+
+One trap on the way:
+The same rule applies to a final "all green" gate job. If it uses needs: and a build fails, the gate is skipped, reports Success, and the broken PR can merge.
+
+So give the gate if: always(), and make it fail when contains(needs.*.result, 'failure') or contains(needs.*.result, 'cancelled') is true. Then make that gate your only required check.
+
+Quick audit for today:
+→ List your required checks
+→ Find the workflows behind them with paths, paths-ignore or branches filters
+→ Open a docs-only PR and watch what happens
+
+Do you filter CI with paths on the trigger, or with job-level if conditions?
+
+Follow me for one DevOps fix every day.
+
+#GitHubActions #CICD #DevOps
