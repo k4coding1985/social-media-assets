@@ -1,0 +1,25 @@
+Every PR rebuilt the cache.
+
+Imagine this: you add actions/cache to CI. Builds still take 6 minutes. The log says "Cache not found" on almost every pull request.
+
+The cache works. The scope is the problem.
+
+A cache saved by a pull_request run belongs to that PR's merge ref. Only re-runs of the same PR can restore it. The next PR can't see it.
+
+A new PR run can restore caches from its own branch, its base branch, and the default branch. So if main never saves a cache, every new PR starts cold.
+
+What fixes it:
+
+→ Run the workflow on push to main, so main saves the cache
+→ Key on the lockfile: hashFiles('package-lock.json')
+→ Add restore-keys as a fallback for partial matches
+→ Or let setup-node, setup-python or setup-go do the caching for you
+→ Never put tokens or credentials in a cached path: anyone with read access can open a PR and read the cache
+
+Know the limits too: entries not used for 7 days are removed, and the default is 10 GB per repo.
+
+Which slows your pipeline more today: cold PR caches or stale ones?
+
+Follow me for one DevOps fix every day.
+
+#GitHubActions #CICD #DevOps
