@@ -1,0 +1,37 @@
+Your pod is slow at 30% CPU?
+
+Why CPU Limits Throttle Kubernetes Pods
+
+Imagine this: p99 latency doubles during peak traffic. The CPU graph says the container uses 30% of its limit. No OOMKills, no restarts. Everything looks healthy, except the users.
+
+A common cause is CPU throttling.
+
+How a CPU limit really works
+Kubernetes enforces a CPU limit with the Linux CFS quota. The quota is counted per scheduling period, 100 ms by default. A limit of 500m means 50 ms of CPU time in every 100 ms period.
+
+The trap: threads
+If 4 threads are busy at once, they burn those 50 ms in about 12.5 ms of wall time. The container then waits for the next period. Your 5-minute average looks low, but requests stall again and again.
+
+How to measure it
+With cAdvisor metrics in Prometheus, divide the rate of container_cpu_cfs_throttled_periods_total by the rate of container_cpu_cfs_periods_total. That gives the share of periods in which the container was throttled.
+Inside the pod (cgroup v2), read the cpu.stat file under /sys/fs/cgroup and watch nr_throttled and throttled_usec grow.
+
+What to change
+1. Set CPU requests from real usage, so the scheduler places pods well.
+2. Raise the limit, or test the service without a CPU limit, keeping requests in place.
+3. Size thread pools and worker counts to the CPU you actually give the container.
+4. Check the throttled ratio again after each change.
+
+Mistakes to avoid
+- Watching only average CPU
+- Copying one limit to every service
+- Dropping limits when no requests are set
+- Ignoring threads the runtime starts for you
+
+Measure throttling, not just usage.
+
+Do you run your services with CPU limits, or requests only?
+
+Follow me for one DevOps fix every day.
+
+#Kubernetes #SRE #DevOps
