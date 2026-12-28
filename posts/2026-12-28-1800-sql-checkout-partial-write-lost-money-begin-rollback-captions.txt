@@ -1,0 +1,26 @@
+=== INSTAGRAM ===
+Why did your SQL checkout take the customer's money without saving an order?
+
+Without an explicit transaction, each SQL statement commits on its own, so a failed order insert doesn't undo the earlier wallet debit. Start with BEGIN, use COMMIT when every step succeeds, and run ROLLBACK if any step fails.
+In this SQLite demo, the failed checkout left the balance at 800 without a transaction and back at 1000 with a rollback.
+
+A: use transactions or B: refund manually? Comment A or B.
+Send this to a dev who runs multi-step SQL writes without a transaction.
+Save this for later.
+
+SQL Bugs, part 20
+#SQL #SQLTransactions #DatabaseTips #BackendDevelopment
+Follow @k4coding for part 21 of SQL Bugs
+
+=== FACEBOOK ===
+The order failed, but the customer's wallet was still charged. That's what happened in this SQLite checkout demo.
+
+The wallet debit was saved as soon as its statement finished. When the next insert failed, nothing reversed that debit.
+Grouping both writes with BEGIN and COMMIT makes them one unit. If either write fails, ROLLBACK undoes the changes, restoring the original balance.
+
+How does your app handle a failed checkout? A: use transactions or B: refund manually? Comment A or B.
+Save this for your next database project.
+
+SQL Bugs, part 20. Follow K4coding for part 21.
+
+#SQL #SQLTransactions #DatabaseTips

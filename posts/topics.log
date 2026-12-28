@@ -121,3 +121,4 @@
 2026-12-27 1800 Git Mistakes #28 git-add-conflict-markers-edit-before-commit ISO
 2026-12-27 2100 JS Gotchas #31 javascript-new-date-string-utc-shows-day-early-add-time ISO
 2026-12-28 1300 Backend Basics #32 sqlite-foreign-keys-disabled-default-orphan-orders-pragma-on ISO
+2026-12-28 1800 SQL Bugs #20 sql-checkout-partial-write-lost-money-begin-rollback ISO
