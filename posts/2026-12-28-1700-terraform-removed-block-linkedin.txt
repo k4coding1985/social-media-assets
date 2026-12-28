@@ -1,0 +1,31 @@
+Deleted the block. Plan said destroy.
+
+Imagine this: a shared S3 bucket moves to another team's Terraform repo.
+You delete its resource block from your code.
+The next plan says: 1 to destroy.
+
+Deleting a resource block tells Terraform the infrastructure should go away.
+If you only want Terraform to stop managing it, say that explicitly.
+
+Since Terraform 1.7, replace the resource block with a removed block:
+
+removed {
+  from = aws_s3_bucket.shared
+  lifecycle {
+    destroy = false
+  }
+}
+
+Then run terraform apply. The resource leaves your state, and the bucket itself stays untouched.
+
+Why not terraform state rm? It works, but the HashiCorp docs recommend the removed block because you preview the result in a plan and review it in a PR like any other change.
+
+Two things to remember:
+• Delete every reference to the resource first (terraform validate finds them).
+• To manage it again later, you have to import it back.
+
+Do you remove resources from state with a removed block, or still with terraform state rm?
+
+Follow me for one DevOps fix every day.
+
+#Terraform #InfrastructureAsCode #DevOps
