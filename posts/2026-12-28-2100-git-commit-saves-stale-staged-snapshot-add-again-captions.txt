@@ -1,0 +1,24 @@
+=== INSTAGRAM ===
+Did Git commit the wrong price after you fixed your code?
+
+Git only commits the snapshot saved by git add. If you edit a file after staging it, run git add again before you commit.
+A: check git status or B: review staged diff? Comment A or B.
+Send this to a dev who edits files after running git add.
+Save this for later.
+
+Git Mistakes, part 29
+#Git #GitAdd #GitCommit #ProgrammingTips
+Follow @k4coding for part 30 of Git Mistakes
+
+=== FACEBOOK ===
+Fix: Git commit ignores your latest edits
+
+Your working file can show the corrected price while Git saves an older one. That's because git add records the file as it was when you ran that command.
+After your final edit, run git add on the file again. Check git diff --staged, then commit.
+
+Before committing, which do you use? A: check git status or B: review staged diff? Comment A or B.
+Share this with someone who's learning Git.
+
+Follow K4coding for part 30
+
+#Git #GitTips #CodingForBeginners
