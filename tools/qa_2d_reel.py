@@ -39,7 +39,7 @@ def main():
     v = [s for s in pr['streams'] if s['codec_type'] == 'video'][0]; au = [s for s in pr['streams'] if s['codec_type'] == 'audio']
     dur = float(pr['format']['duration'])
     res['video'] = f"{v['width']}x{v['height']} {v['codec_name']} {dur:.1f}s"; res['audio_stream'] = bool(au)
-    ok &= v['width'] == W and v['height'] == H and bool(au); res['duration_ok_25_40'] = 25 <= dur <= 40
+    res['duration_ok_14_22'] = 14 <= dur <= 22; ok &= v['width'] == W and v['height'] == H and bool(au) and res['duration_ok_14_22']
     vd = run('ffmpeg', '-hide_banner', '-i', a.mp4, '-af', 'volumedetect', '-vn', '-f', 'null', '-').stderr
     mv = float(re.search(r'mean_volume: (-?[\d.]+)', vd).group(1)); res['mean_volume_db'] = mv; ok &= mv > -35
     # voice-only check: gaps between voice lines must be (near) digital silence -> no music/SFX bed
