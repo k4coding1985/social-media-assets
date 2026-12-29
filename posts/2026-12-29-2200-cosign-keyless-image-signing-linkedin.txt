@@ -1,0 +1,36 @@
+Your cluster runs any image it's given.
+
+Sign Container Images in CI Without Storing a Key
+
+Imagine this: someone with registry push access overwrites the v1.4 tag. Your next rollout pulls it. Nothing in the pipeline or the cluster notices, because a tag is only a pointer.
+
+Image scanning won't catch this. Scans tell you what is inside an image, not who built it.
+
+Keyless signing, in plain words
+Sigstore's cosign can sign with your CI identity instead of a private key. Fulcio issues a short-lived certificate tied to the OIDC identity of your workflow, and the signing event is recorded in Rekor, a public transparency log. There is no long-lived signing key to leak or rotate.
+
+Step 1: Give only the signing job an OIDC token
+In GitHub Actions, add id-token: write to the permissions of that one job, not the whole workflow.
+
+Step 2: Sign the digest, not the tag
+Run cosign sign --yes on IMAGE@sha256:<digest>, taking the digest from your build step output. A tag can move. A digest can't.
+
+Step 3: Verify the signer, not just the signature
+cosign verify needs --certificate-identity (the exact workflow that may sign) and --certificate-oidc-issuer (the GitHub Actions token issuer). "A signature exists" is not the check. "Our release workflow signed it" is.
+
+Step 4: Enforce it where images run
+Checking in CI is not enough. Use an admission policy such as Kyverno verifyImages or the Sigstore policy-controller so unsigned images, or images signed by the wrong workflow, are rejected by the cluster itself.
+
+Mistakes to avoid
+- Signing a tag instead of a digest
+- Verifying with a wildcard identity
+- Granting id-token: write to every job
+- Verifying in CI but never at admission
+
+Sign in CI. Verify in the cluster.
+
+Which do you enforce today: image signatures, or only vulnerability scans?
+
+Follow me for one DevOps fix every day.
+
+#DevSecOps #Kubernetes #SupplyChainSecurity
