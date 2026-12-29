@@ -1,0 +1,26 @@
+Your alert fired on one blip.
+
+Imagine this: CPU spikes to 95% for one scrape during a deploy.
+Your rule has no for: clause.
+The pager goes off. By the time you open the dashboard, everything is green again.
+
+Without for:, a Prometheus alerting rule becomes active on its first evaluation. One bad sample is enough.
+
+Add a duration:
+
+- alert: HighCPU
+  expr: avg by (instance) (rate(node_cpu_seconds_total{mode!="idle"}[5m])) > 0.9
+  for: 10m
+
+Now the alert sits in the pending state first.
+Prometheus checks that it stays active on every evaluation for 10 minutes before it fires. If it clears earlier, nobody gets paged.
+
+Two tips:
+• Keep for: shorter than the damage window. 10 minutes on a disk-full alert can be too late.
+• For alerts that flicker off and on, keep_firing_for keeps them firing for a set time after the condition was last met.
+
+Does your team page on the first spike, or only after a for: window?
+
+Follow me for one DevOps fix every day.
+
+#Prometheus #SRE #Observability

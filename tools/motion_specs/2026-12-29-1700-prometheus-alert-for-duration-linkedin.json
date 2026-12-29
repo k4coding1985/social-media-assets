@@ -1,0 +1,469 @@
+{
+  "slug": "2026-12-29-1700-prometheus-alert-for-duration-linkedin",
+  "watermark": "",
+  "voice": {
+    "name": "en-IN-NeerjaExpressiveNeural",
+    "rate": "+5%",
+    "pitch": "+0Hz"
+  },
+  "captions": {
+    "enabled": true,
+    "keywords": [
+      "for",
+      "pending",
+      "fires",
+      "blip",
+      "Prometheus"
+    ],
+    "keyword_color": "yellow",
+    "max_chars": 30
+  },
+  "cover_at": "why@result+0.2",
+  "tail": 1.4,
+  "chapters": [
+    {
+      "id": "hook",
+      "text": "ALERT ON A {{BLIP}}",
+      "color": "red"
+    },
+    {
+      "id": "bug",
+      "at": "bug:start",
+      "text": "NO {{FOR:}} CLAUSE",
+      "color": "red"
+    },
+    {
+      "id": "why",
+      "at": "why:start",
+      "text": "FIRES {{INSTANTLY}}",
+      "color": "red"
+    },
+    {
+      "id": "fix",
+      "at": "fix:start",
+      "text": "ADD {{FOR: 10M}}",
+      "color": "cyan"
+    },
+    {
+      "id": "bait",
+      "at": "bait:start",
+      "text": "SPIKE OR {{WINDOW}}?",
+      "color": "yellow"
+    }
+  ],
+  "voiceover": [
+    {
+      "id": "hook",
+      "text": "Your alert fired on one blip."
+    },
+    {
+      "id": "bug",
+      "text": "CPU spikes for one scrape during a deploy. The rule has no for clause, so the pager goes off, and the dashboard is already green."
+    },
+    {
+      "id": "why",
+      "text": "Without for, Prometheus fires the first time the expression returns a result."
+    },
+    {
+      "id": "fix",
+      "text": "Add for ten minutes. The alert goes pending first, and fires only if the condition stays true for the whole window."
+    },
+    {
+      "id": "bait",
+      "text": "Do you page on the first spike, or only after a for window?"
+    },
+    {
+      "id": "follow",
+      "text": "Follow me for one DevOps fix every day."
+    }
+  ],
+  "elements": [
+    {
+      "id": "sub",
+      "type": "text",
+      "x": 540,
+      "y": 430,
+      "text": "Prometheus {{alert flapping}}",
+      "font": "sans",
+      "size": 48,
+      "weight": "ExtraBold",
+      "color": "white",
+      "hl": "red",
+      "upper": true,
+      "start_visible": true
+    },
+    {
+      "id": "pager",
+      "type": "code",
+      "x": 540,
+      "y": 860,
+      "w": 1020,
+      "size": 44,
+      "min_lines": 4,
+      "title": "alertmanager",
+      "hl": "red",
+      "border": "red",
+      "lines": [
+        "[FIRING:1] HighCPU",
+        "  instance=web-1",
+        "  value=0.95",
+        "  {{duration: 15s}}"
+      ],
+      "start_visible": true
+    },
+    {
+      "id": "xmark",
+      "type": "badge",
+      "kind": "x",
+      "x": 540,
+      "y": 510,
+      "r": 54,
+      "color": "red"
+    },
+    {
+      "id": "bug_txt",
+      "type": "text",
+      "x": 540,
+      "y": 670,
+      "text": "One scrape {{woke on-call}}",
+      "font": "sans",
+      "size": 48,
+      "weight": "ExtraBold",
+      "color": "white",
+      "hl": "red",
+      "upper": true
+    },
+    {
+      "id": "bug_box",
+      "type": "code",
+      "x": 540,
+      "y": 1030,
+      "w": 1020,
+      "size": 44,
+      "min_lines": 3,
+      "title": "rules.yml",
+      "hl": "red",
+      "border": "red",
+      "lines": [
+        "- alert: HighCPU",
+        "  expr: cpu > 0.9",
+        "  {{# no for:}}"
+      ]
+    },
+    {
+      "id": "why_code",
+      "type": "code",
+      "x": 540,
+      "y": 740,
+      "w": 1020,
+      "size": 44,
+      "min_lines": 3,
+      "title": "rule evaluation",
+      "hl": "red",
+      "border": "red",
+      "lines": [
+        "expr returns result",
+        "for: {{not set}}",
+        "=> {{FIRING now}}"
+      ]
+    },
+    {
+      "id": "why_win",
+      "type": "window",
+      "x": 540,
+      "y": 1130,
+      "w": 980,
+      "h": 200,
+      "title": "dashboard",
+      "status": "red",
+      "body": "{{ALREADY GREEN}}",
+      "body_size": 44,
+      "hl": "red",
+      "border": "red"
+    },
+    {
+      "id": "fix1",
+      "type": "code",
+      "x": 540,
+      "y": 760,
+      "w": 1020,
+      "size": 44,
+      "min_lines": 4,
+      "title": "rules.yml",
+      "hl": "cyan",
+      "border": "cyan",
+      "lines": [
+        "- alert: HighCPU",
+        "  expr: cpu > 0.9",
+        "  {{for: 10m}}",
+        ""
+      ]
+    },
+    {
+      "id": "fix2",
+      "type": "window",
+      "x": 540,
+      "y": 1250,
+      "w": 980,
+      "h": 190,
+      "title": "alert state",
+      "status": "cyan",
+      "body": "{{PENDING}} -> FIRING",
+      "body_size": 44,
+      "hl": "cyan",
+      "border": "cyan"
+    },
+    {
+      "id": "baitq",
+      "type": "text",
+      "x": 540,
+      "y": 560,
+      "text": "WHEN DO YOU {{PAGE}}?",
+      "font": "marker",
+      "size": 46,
+      "weight": "ExtraBold",
+      "color": "white",
+      "hl": "yellow",
+      "upper": true
+    },
+    {
+      "id": "yesbox",
+      "type": "window",
+      "x": 320,
+      "y": 880,
+      "w": 420,
+      "h": 200,
+      "title": "",
+      "status": "red",
+      "body": "{{1ST SPIKE}}",
+      "body_size": 44,
+      "hl": "red",
+      "border": "red"
+    },
+    {
+      "id": "nobox",
+      "type": "window",
+      "x": 760,
+      "y": 880,
+      "w": 420,
+      "h": 200,
+      "title": "",
+      "status": "cyan",
+      "body": "{{FOR: WINDOW}}",
+      "body_size": 44,
+      "hl": "cyan",
+      "border": "cyan"
+    },
+    {
+      "id": "follow",
+      "type": "text",
+      "x": 540,
+      "y": 1110,
+      "text": "Follow me for {{one DevOps fix}} every day",
+      "font": "sans",
+      "size": 44,
+      "weight": "ExtraBold",
+      "color": "white",
+      "hl": "cyan",
+      "upper": false
+    },
+    {
+      "id": "tags",
+      "type": "text",
+      "x": 540,
+      "y": 1240,
+      "text": "#Prometheus #SRE #Observability",
+      "font": "sans",
+      "size": 44,
+      "weight": "Bold",
+      "color": "white",
+      "hl": "purple",
+      "upper": false
+    }
+  ],
+  "timeline": [
+    {
+      "at": 0,
+      "do": "type",
+      "target": "pager",
+      "dur": 0.01
+    },
+    {
+      "at": 0.15,
+      "do": "color",
+      "target": [
+        "pager",
+        "pager:hl"
+      ],
+      "color": "red",
+      "dur": 0.25,
+      "sfx": "alert"
+    },
+    {
+      "at": 0.3,
+      "do": "shake",
+      "target": "pager",
+      "dur": 0.45
+    },
+    {
+      "at": "hook@blip",
+      "do": "pulse",
+      "target": "pager"
+    },
+    {
+      "at": "bug:start",
+      "do": "hide",
+      "target": [
+        "sub",
+        "pager"
+      ],
+      "dur": 0.2
+    },
+    {
+      "at": "bug:start",
+      "do": "show",
+      "target": [
+        "xmark",
+        "bug_txt"
+      ],
+      "anim": "pop",
+      "dur": 0.4,
+      "sfx": "whoosh",
+      "stagger": 0.08
+    },
+    {
+      "at": "bug@scrape",
+      "do": "pulse",
+      "target": "bug_txt"
+    },
+    {
+      "at": "bug@rule",
+      "do": "show",
+      "target": "bug_box",
+      "anim": "slide_up",
+      "dur": 0.4
+    },
+    {
+      "at": "bug@pager",
+      "do": "shake",
+      "target": "bug_box",
+      "dur": 0.4,
+      "sfx": "alert"
+    },
+    {
+      "at": "why:start",
+      "do": "hide",
+      "target": [
+        "xmark",
+        "bug_txt",
+        "bug_box"
+      ],
+      "dur": 0.25
+    },
+    {
+      "at": "why:start",
+      "do": "show",
+      "target": "why_code",
+      "anim": "pop",
+      "dur": 0.4,
+      "sfx": "whoosh"
+    },
+    {
+      "at": "why@first",
+      "do": "pulse",
+      "target": "why_code"
+    },
+    {
+      "at": "why@result",
+      "do": "show",
+      "target": "why_win",
+      "anim": "slide_up",
+      "dur": 0.4,
+      "sfx": "alert"
+    },
+    {
+      "at": "fix:start",
+      "do": "hide",
+      "target": [
+        "why_code",
+        "why_win"
+      ],
+      "dur": 0.25
+    },
+    {
+      "at": "fix:start",
+      "do": "show",
+      "target": "fix1",
+      "anim": "slide_up",
+      "dur": 0.4,
+      "sfx": "ding"
+    },
+    {
+      "at": "fix@minutes",
+      "do": "pulse",
+      "target": "fix1"
+    },
+    {
+      "at": "fix@pending",
+      "do": "show",
+      "target": "fix2",
+      "anim": "slide_up",
+      "dur": 0.4,
+      "sfx": "ding"
+    },
+    {
+      "at": "fix@window",
+      "do": "pulse",
+      "target": "fix2"
+    },
+    {
+      "at": "bait:start",
+      "do": "hide",
+      "target": [
+        "fix1",
+        "fix2"
+      ],
+      "dur": 0.25
+    },
+    {
+      "at": "bait:start",
+      "do": "show",
+      "target": "baitq",
+      "anim": "pop",
+      "dur": 0.4
+    },
+    {
+      "at": "bait@spike",
+      "do": "show",
+      "target": "yesbox",
+      "anim": "slide_up",
+      "dur": 0.4
+    },
+    {
+      "at": "bait@after",
+      "do": "show",
+      "target": "nobox",
+      "anim": "slide_up",
+      "dur": 0.4
+    },
+    {
+      "at": "follow:start",
+      "do": "show",
+      "target": [
+        "follow",
+        "tags"
+      ],
+      "anim": "slide_up",
+      "dur": 0.4,
+      "stagger": 0.1
+    },
+    {
+      "at": "follow@DevOps",
+      "do": "pulse",
+      "target": [
+        "follow",
+        "tags"
+      ]
+    }
+  ]
+}
