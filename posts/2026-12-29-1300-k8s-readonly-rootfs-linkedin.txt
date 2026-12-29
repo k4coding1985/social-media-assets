@@ -1,0 +1,28 @@
+Your container's filesystem is writable.
+
+By default, any process inside a container can write wherever its user has permission: drop a script into /tmp, overwrite a config file, download a binary.
+
+Imagine a compromised dependency inside your API pod. With a writable root filesystem, it has a place to stage its tools right next to your app.
+
+One field in the Kubernetes securityContext takes that away:
+
+readOnlyRootFilesystem: true
+
+What usually breaks, and the fix:
+→ App writes temp files → mount an emptyDir at /tmp
+→ Nginx needs cache and pid paths → one emptyDir per path
+→ App writes log files → log to stdout/stderr instead
+
+How I roll it out:
+1. Turn it on in staging first
+2. Watch the logs for "Read-only file system" errors
+3. Add an emptyDir only for the paths the app genuinely needs
+4. Pair it with runAsNonRoot: true and allowPrivilegeEscalation: false
+
+It won't stop every attack. It does remove the easiest place an attacker can write.
+
+Is readOnlyRootFilesystem on in your clusters today, or still sitting in the backlog?
+
+Follow me for one DevOps fix every day.
+
+#Kubernetes #DevSecOps #ContainerSecurity
