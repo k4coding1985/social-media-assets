@@ -1,0 +1,23 @@
+=== INSTAGRAM ===
+Why does JavaScript filter() keep every item when you use an async callback?
+
+filter() doesn't wait for promises, and every Promise object is truthy, so every item stays. Wait for the results with await Promise.all(users.map(allow)), then filter using those boolean results.
+
+A: check together or B: loop? Comment A or B.
+Send this to a dev who uses async callbacks inside filter().
+Save this for later.
+
+JS Gotchas, part 32
+#JavaScript #JavaScriptTips #NodeJS #WebDevelopment #AsyncJavaScript
+Follow @k4coding for part 33 of JS Gotchas
+
+=== FACEBOOK ===
+In this Node.js demo, an access check allowed only Ann, but an async filter() returned both Ann and Bob.
+
+The filter checks the returned promises themselves instead of waiting for their results. Resolve the checks first with Promise.all, then use the resolved values to decide who stays. After the fix, only Ann remained.
+
+How would you handle asynchronous filtering? A: check together or B: loop? Comment A or B.
+
+JS Gotchas, part 32. Follow K4coding for part 33.
+
+#JavaScript #NodeJS #WebDevelopment
