@@ -1,0 +1,46 @@
+Your image doubled. One chown did it.
+
+A very common Dockerfile pattern:
+
+COPY . /app
+RUN chown -R appuser:appuser /app
+
+Looks harmless. It isn't.
+
+Every RUN instruction creates a new image layer.
+Changing ownership changes file metadata, so every file under /app gets written again into that new layer.
+
+The COPY layer still holds the original files.
+Now your image carries two copies of your app.
+
+Bigger pushes. Slower pulls. Slower pod starts on fresh nodes.
+
+The fix is one flag:
+
+COPY --chown=appuser:appuser . /app
+
+Ownership is set while copying.
+One layer. One copy.
+
+Need permissions too? Combine them:
+
+COPY --chown=10001:10001 --chmod=755 ./bin /app/bin
+
+Four details worth knowing:
+
+→ Without --chown, copied files are owned by UID and GID 0 (root).
+→ Usernames are resolved from /etc/passwd and /etc/group inside the image. Missing user = failed build. Numeric IDs skip that lookup.
+→ With COPY --link, files land in an empty filesystem, so use numeric IDs only.
+→ --chown is not supported for Windows containers.
+
+Quick audit for your own images:
+
+docker history <image>
+
+Look for a RUN chown layer that is as big as your COPY layer. That is wasted space on every pull.
+
+Which one is in your Dockerfiles today: RUN chown -R or COPY --chown?
+
+Follow me for one DevOps fix every day.
+
+#Docker #DevOps #Containers
