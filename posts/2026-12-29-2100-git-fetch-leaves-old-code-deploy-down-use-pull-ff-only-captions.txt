@@ -1,0 +1,25 @@
+=== INSTAGRAM ===
+Did git fetch leave your deployment running old, broken code?
+
+git fetch downloads new commits but doesn't update your local files. Run git pull --ff-only to update a branch that hasn't diverged, then deploy again.
+A: fetch + merge or B: git pull? Comment A or B.
+Send this to a dev who runs only git fetch before deploying.
+Save this for later.
+
+Git Mistakes, part 30
+#GitFetch #GitPull #GitForBeginners #DeploymentTips
+Follow @k4coding for part 31 of Git Mistakes
+
+=== FACEBOOK ===
+Why git fetch doesn't update your local files
+
+Your team can push a fix while your own checkout still has the broken version. Fetch saves the remote changes without applying them to your current branch.
+To bring those changes into your files, use git pull --ff-only. If your branches have diverged, this command stops instead of creating a merge, so you can review the difference first.
+
+How do you update your project? A: fetch + merge or B: git pull? Comment A or B.
+Send this to someone learning how to deploy with Git.
+Save this for your next deployment.
+
+Follow K4coding for part 31
+
+#Git #GitTips #WebDevelopment
