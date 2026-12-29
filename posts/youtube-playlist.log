@@ -34,3 +34,4 @@
 2026-12-26 | 0VrDtd2XxNg | The $460M Bug That Built Modern CI/CD | FB 6b2f47f23b7750b7ead6be23 | LinkedIn 6b2f47f36a8dfd2bf71189dd
 2026-12-27 | m_M5bZ0LYRs | Why "Works on My Machine" Fails Without This GitOps Flow | FB 6b3099de08ffecf39ec5de3d | LinkedIn 6b3099e0c0bef71c690ef94f
 2026-12-28 | uhNt5Jfk10A | Never Run kubectl apply by Hand (Configuration Drift Explained) | FB 6b31ec02ff2c8162dab50aa4 | LinkedIn 6b31ec0331208f43e1d9cb53
+2026-12-29 | EDJpYRbhY1g | Stop Losing Database Data in Kubernetes Pods | FB 6b333da44d86a6890eb99abd | LinkedIn 6b333da6f01cea63a0d4b68c
