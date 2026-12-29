@@ -1,0 +1,22 @@
+=== INSTAGRAM ===
+Why does an HTTP 301 redirect lose your POST request data?
+
+When curl follows a 301 in response to a POST, it switches to GET and drops the request body. Return 308 Permanent Redirect from your server to preserve both the method and the body.
+A: safe redirect or B: update app? Comment A or B.
+Send this to a dev who redirects API requests with 301.
+Save this for later.
+
+Backend Basics, part 33
+#BackendDevelopment #HTTP #APIDevelopment #WebDevelopment #Curl
+Follow @k4coding for part 34 of Backend Basics
+
+=== FACEBOOK ===
+In this local curl demo, the payment data disappeared when the old API address returned a 301 redirect. The new endpoint received a GET and saved nothing.
+
+Changing that server redirect to 308 kept the original POST and its data, so the payment was saved. Check your redirect codes whenever you move an API endpoint.
+
+If your API moves, which would you choose? A: safe redirect or B: update app? Comment A or B.
+
+Backend Basics, part 33. Follow K4coding for part 34.
+
+#BackendDevelopment #HTTP #APIDevelopment

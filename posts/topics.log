@@ -124,3 +124,4 @@
 2026-12-28 1800 SQL Bugs #20 sql-checkout-partial-write-lost-money-begin-rollback ISO
 2026-12-28 2100 Git Mistakes #29 git-commit-saves-stale-staged-snapshot-add-again ISO
 2026-12-29 1300 JS Gotchas #32 javascript-async-filter-keeps-every-item-await-promise-all ISO
+2026-12-29 1800 Backend Basics #33 http-301-redirect-post-to-get-lost-payment-use-308 ISO
