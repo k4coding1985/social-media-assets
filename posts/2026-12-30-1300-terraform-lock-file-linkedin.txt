@@ -1,0 +1,23 @@
+Nothing changed. Terraform plan broke.
+
+Imagine it: same commit, same pipeline. Yesterday's plan was clean. Today's CI run fails on a fresh runner.
+
+One common cause: .terraform.lock.hcl was never committed.
+
+That file records the exact provider versions and checksums terraform init selected. With it, Terraform keeps re-selecting those versions. Without it, every fresh runner picks the newest provider version your constraint allows, so a "~> 5.0" constraint can quietly pull a new minor release.
+
+The fix:
+→ Commit .terraform.lock.hcl next to your Terraform code
+→ Upgrade on purpose: terraform init -upgrade, then review the lock file diff in a PR
+→ Team on Mac, CI on Linux? Record hashes for both:
+terraform providers lock -platform=linux_amd64 -platform=darwin_arm64
+
+One gap to know: the lock file covers providers only. Remote modules are not locked, so pin module versions exactly in each module block.
+
+Small file. Fewer surprise plans.
+
+Is your lock file committed today, or sitting in .gitignore?
+
+Follow me for one DevOps fix every day.
+
+#Terraform #InfrastructureAsCode #CICD
