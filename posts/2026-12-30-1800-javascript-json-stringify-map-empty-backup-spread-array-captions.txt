@@ -1,0 +1,25 @@
+=== INSTAGRAM ===
+Why does JSON.stringify() return an empty object when you save a JavaScript Map?
+
+JSON.stringify() only serializes enumerable own properties, so a Map becomes "{}". Convert it to an array with JSON.stringify([...pay]), then restore it with new Map(JSON.parse(saved)).
+A: save an array or B: plain object? Comment A or B.
+Send this to a dev who saves JavaScript Maps as JSON.
+Save this for later.
+
+JS Gotchas, part 33
+#JavaScript #JavaScriptTips #NodeJS #WebDevelopment #CodingForBeginners
+Follow @k4coding for part 34 of JS Gotchas
+
+=== FACEBOOK ===
+Could your saved JavaScript Map disappear without showing an error?
+
+In this Node.js demo, a Map held a payment for Ann, but JSON.stringify() turned it into {}. Map entries aren't enumerable own properties, so they aren't included in the output.
+Save the entries as an array instead: saved = JSON.stringify([...pay]). To get the Map back, use new Map(JSON.parse(saved)).
+
+How would you save a Map? A: save an array or B: plain object? Comment A or B.
+Send this to someone who stores app data as JSON.
+Save this for your next JavaScript project.
+
+JS Gotchas, part 33. Follow K4coding for part 34.
+
+#JavaScript #NodeJS #WebDevelopment

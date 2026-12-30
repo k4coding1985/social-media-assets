@@ -127,3 +127,4 @@
 2026-12-29 1800 Backend Basics #33 http-301-redirect-post-to-get-lost-payment-use-308 ISO
 2026-12-29 2100 Git Mistakes #30 git-fetch-leaves-old-code-deploy-down-use-pull-ff-only ISO
 2026-12-30 1300 Backend Basics #34 python-zip-silently-drops-items-use-strict-true ISO
+2026-12-30 1800 JS Gotchas #33 javascript-json-stringify-map-empty-backup-spread-array ISO
