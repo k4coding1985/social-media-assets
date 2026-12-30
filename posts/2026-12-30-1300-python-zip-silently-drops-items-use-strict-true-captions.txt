@@ -1,0 +1,21 @@
+=== INSTAGRAM ===
+Why does Python zip() silently drop items when two lists have different lengths?
+
+zip() stops when the shortest list runs out. In Python 3.10+, use zip(names, amounts, strict=True) to raise a ValueError if the lengths differ.
+A: stop the job or B: check lists? Comment A or B.
+Send this to a dev who pairs two lists with zip().
+Save this for later.
+
+Backend Basics, part 34
+#Python #PythonTips #BackendDevelopment #PythonProgramming #CodingForBeginners
+Follow @k4coding for part 35 of Backend Basics
+
+=== FACEBOOK ===
+In this Python demo, three workers were paired with only two payment amounts. zip() produced payments for two workers and finished without showing an error.
+
+If your lists should be the same length, pass strict=True to zip(). This option is available in Python 3.10 and later and raises ValueError on a mismatch. In the fixed demo, the script built the full list before printing any payments, so it stopped before reporting a partial payroll.
+Which do you prefer? A: stop the job or B: check lists? Comment A or B.
+
+Backend Basics, part 34. Follow K4coding for part 35.
+
+#Python #PythonTips #BackendDevelopment

@@ -120,9 +120,10 @@
 2026-12-27 1300 Backend Basics #31 python-asyncio-time-sleep-blocks-event-loop-use-asyncio-sleep ISO | ig48h views=18 watch=4.36s comments=0 shares=0
 2026-12-27 1800 Git Mistakes #28 git-add-conflict-markers-edit-before-commit ISO | ig48h views=16 watch=4.91s comments=0 shares=0
 2026-12-27 2100 JS Gotchas #31 javascript-new-date-string-utc-shows-day-early-add-time ISO | ig48h views=20 watch=1.39s comments=0 shares=0
-2026-12-28 1300 Backend Basics #32 sqlite-foreign-keys-disabled-default-orphan-orders-pragma-on ISO
-2026-12-28 1800 SQL Bugs #20 sql-checkout-partial-write-lost-money-begin-rollback ISO
-2026-12-28 2100 Git Mistakes #29 git-commit-saves-stale-staged-snapshot-add-again ISO
+2026-12-28 1300 Backend Basics #32 sqlite-foreign-keys-disabled-default-orphan-orders-pragma-on ISO | ig48h views=12 watch=2.74s comments=0 shares=0
+2026-12-28 1800 SQL Bugs #20 sql-checkout-partial-write-lost-money-begin-rollback ISO | ig48h views=15 watch=1.03s comments=0 shares=0
+2026-12-28 2100 Git Mistakes #29 git-commit-saves-stale-staged-snapshot-add-again ISO | ig48h views=13 watch=1.53s comments=0 shares=0
 2026-12-29 1300 JS Gotchas #32 javascript-async-filter-keeps-every-item-await-promise-all ISO
 2026-12-29 1800 Backend Basics #33 http-301-redirect-post-to-get-lost-payment-use-308 ISO
 2026-12-29 2100 Git Mistakes #30 git-fetch-leaves-old-code-deploy-down-use-pull-ff-only ISO
+2026-12-30 1300 Backend Basics #34 python-zip-silently-drops-items-use-strict-true ISO
