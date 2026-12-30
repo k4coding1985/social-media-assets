@@ -1,0 +1,25 @@
+=== INSTAGRAM ===
+Did you delete a Git branch with unmerged commits still on it?
+
+git branch -D pay force-deletes the branch, even if it isn't merged. Recreate it right away with git branch pay <commit>, using the commit Git printed when it deleted the branch. Next time, use git branch -d pay: it refuses to delete a branch that isn't fully merged into its upstream branch, or into HEAD if no upstream is set.
+A: merge into main or B: keep old branches? Comment A or B.
+Send this to a dev who deletes Git branches with -D.
+Save this for later.
+
+Git Mistakes, part 31
+#Git #GitTips #GitBranch #GitForBeginners #WebDevelopment
+Follow @k4coding for part 32 of Git Mistakes
+
+=== FACEBOOK ===
+Your unfinished payment fix disappeared after deleting a Git branch. Here's how to get it back.
+
+Use the lowercase -d option when cleaning up Git branches. Git blocks that deletion if the branch hasn't been fully merged. The uppercase -D option forces the deletion and prints the last commit of the branch. If you still have that commit, create the branch again from it, for example git branch pay f9c93ad.
+
+How do you handle finished feature branches? A: merge into main or B: keep old branches? Comment A or B.
+Send this to someone cleaning up old Git branches.
+Save this for later.
+
+Git Mistakes, part 31
+Follow K4coding for part 32
+
+#Git #GitTips #CodingForBeginners
