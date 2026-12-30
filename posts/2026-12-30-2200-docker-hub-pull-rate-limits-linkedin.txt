@@ -1,0 +1,38 @@
+Your deploy failed at docker pull.
+
+Docker Hub Pull Limits: Why CI and Kubernetes Break Without Warning
+
+Imagine this: a busy Monday. Twenty CI jobs start and the cluster autoscaler adds nodes at the same time. Builds go red with HTTP 429: "You have reached your pull rate limit." Nothing in your code changed.
+
+The limits, from Docker's own docs
+- Unauthenticated: 100 pulls per 6 hours, per IPv4 address or IPv6 /64 subnet
+- Personal account, logged in: 200 pulls per 6 hours
+- Pro, Team and Business: unlimited, subject to fair use
+
+Why you hit it sooner than you expect
+Anonymous pulls are counted per IP. Shared CI runners and NAT gateways put many jobs behind one address. A multi-arch image counts one pull per architecture pulled. Version checks are free; downloads are not.
+
+Fix 1: Authenticate every pull
+docker login on build hosts, the Docker login action in GitHub Actions, imagePullSecrets in Kubernetes. Use an access token, not your password.
+
+Fix 2: Stop pulling what you already have
+If you omit imagePullPolicy, Kubernetes defaults to Always when the tag is :latest or missing. Pin a version tag or digest and IfNotPresent lets the node reuse its cache.
+
+Fix 3: Mirror your base images
+Put a pull-through cache between your fleet and Docker Hub: an ECR pull-through cache rule, a Harbor proxy cache project or an Artifactory remote repository. One upstream pull serves many nodes.
+
+Fix 4: Measure before it bites
+A HEAD request to an image manifest returns ratelimit-limit and ratelimit-remaining headers. HEAD does not count as a pull. GET does.
+
+Mistakes to avoid
+- Assuming a public image means unlimited pulls
+- Retrying failed pulls in a tight loop
+- One shared personal token for the whole company
+
+Pull less. Pull authenticated. Pull from your own mirror.
+
+Where do your production images come from today: Docker Hub directly, or your own mirror?
+
+Follow me for one DevOps fix every day.
+
+#Docker #Kubernetes #CICD
