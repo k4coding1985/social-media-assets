@@ -1,0 +1,24 @@
+ConfigMap updated. Pods didn't notice.
+
+Imagine this: you change LOG_LEVEL from info to debug in a ConfigMap and apply it.
+kubectl says "configured".
+The running pods keep logging at info.
+
+Nothing is broken. That's how env vars work.
+
+Values injected with env or envFrom are read once, when the container starts. The Kubernetes docs say it plainly: ConfigMaps consumed as environment variables are not updated automatically and require a pod restart.
+
+Two more traps:
+• Mounted as a volume, the files do update, but only after the kubelet sync and cache delay. Your app still has to re-read them.
+• Mounted with subPath, the file never receives updates at all.
+
+Ways to roll the change out:
+1. Quick fix: kubectl rollout restart deployment/api
+2. Helm: add a checksum/config annotation on the pod template (a sha256 of the ConfigMap). Any config change changes the hash and triggers a normal rolling update.
+3. Immutable, versioned ConfigMaps (api-config-v2) referenced from the Deployment, so every change is a reviewed rollout.
+
+How does your team ship config changes: manual restart, or automatic rollout on every change?
+
+Follow me for one DevOps fix every day.
+
+#Kubernetes #DevOps #Helm
