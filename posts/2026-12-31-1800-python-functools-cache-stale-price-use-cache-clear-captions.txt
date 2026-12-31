@@ -1,0 +1,24 @@
+=== INSTAGRAM ===
+Why does a Python cache return the old price after the data changes?
+
+functools.cache keeps the result of earlier calls. When the underlying data changes, call get_price.cache_clear() so the next call reads the new value.
+A: Clear cache or B: No cache? Comment A or B.
+Send this to a dev who caches changing prices in Python.
+Save this for later.
+
+Backend Basics, part 35
+#Python #PythonTips #BackendDevelopment #Caching #PythonProgramming
+Follow @k4coding for part 36 of Backend Basics
+
+=== FACEBOOK ===
+The price in our Python demo went from 100 to 200, but checkout still returned 100. Nothing crashed: functools.cache simply reused the result it had saved.
+
+If the data your cached function reads can change, clear that function's cache right after updating the data with cache_clear(). In our fixed run, the next call returned 200.
+
+For prices that change often, which would you choose? A: Clear cache or B: No cache? Comment A or B.
+Share this with a developer who uses caching in their backend.
+Save this for later.
+
+Backend Basics, part 35
+#Python #BackendDevelopment #Caching
+Follow K4coding for part 36
