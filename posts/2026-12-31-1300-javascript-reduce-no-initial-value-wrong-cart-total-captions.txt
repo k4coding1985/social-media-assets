@@ -1,0 +1,23 @@
+=== INSTAGRAM ===
+Why does JavaScript reduce() return the wrong total for an array of objects?
+
+Without an initial value, reduce() starts with the first array element. To add up prices stored in objects, pass 0 as the initial value: cart.reduce((s, i) => s + i.p, 0).
+A: reduce or B: a loop? Comment A or B.
+Send this to a dev who calculates cart totals with reduce().
+Save this for later.
+
+JS Gotchas, part 34
+#JavaScript #JavaScriptTips #ArrayReduce #WebDevelopment #CodingForBeginners
+Follow @k4coding for part 35 of JS Gotchas
+
+=== FACEBOOK ===
+Two items, priced 300 and 200, should add up to 500. In our Node.js checkout demo, JavaScript returned '[object Object]200' instead.
+
+The culprit was reduce() without an initial value: its accumulator began as the first object. Adding 0 as the second argument gave the correct total of 500, and an empty cart now returns 0 instead of throwing an error.
+
+How do you add up a shopping cart? A: reduce or B: a loop? Comment A or B.
+Share this with a developer who builds checkout pages.
+
+JS Gotchas, part 34. Follow K4coding for part 35.
+
+#JavaScript #NodeJS #WebDevelopment

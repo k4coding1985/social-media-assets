@@ -123,9 +123,10 @@
 2026-12-28 1300 Backend Basics #32 sqlite-foreign-keys-disabled-default-orphan-orders-pragma-on ISO | ig48h views=12 watch=2.74s comments=0 shares=0
 2026-12-28 1800 SQL Bugs #20 sql-checkout-partial-write-lost-money-begin-rollback ISO | ig48h views=15 watch=1.03s comments=0 shares=0
 2026-12-28 2100 Git Mistakes #29 git-commit-saves-stale-staged-snapshot-add-again ISO | ig48h views=13 watch=1.53s comments=0 shares=0
-2026-12-29 1300 JS Gotchas #32 javascript-async-filter-keeps-every-item-await-promise-all ISO
-2026-12-29 1800 Backend Basics #33 http-301-redirect-post-to-get-lost-payment-use-308 ISO
-2026-12-29 2100 Git Mistakes #30 git-fetch-leaves-old-code-deploy-down-use-pull-ff-only ISO
+2026-12-29 1300 JS Gotchas #32 javascript-async-filter-keeps-every-item-await-promise-all ISO | ig48h views=7 watch=1.02s comments=0 shares=0
+2026-12-29 1800 Backend Basics #33 http-301-redirect-post-to-get-lost-payment-use-308 ISO | ig48h views=6 watch=1.81s comments=0 shares=0
+2026-12-29 2100 Git Mistakes #30 git-fetch-leaves-old-code-deploy-down-use-pull-ff-only ISO | ig48h views=25 watch=4.04s comments=0 shares=0
 2026-12-30 1300 Backend Basics #34 python-zip-silently-drops-items-use-strict-true ISO
 2026-12-30 1800 JS Gotchas #33 javascript-json-stringify-map-empty-backup-spread-array ISO
 2026-12-30 2100 Git Mistakes #31 git-branch-force-delete-unmerged-work-use-safe-delete ISO
+2026-12-31 1300 JS Gotchas #34 javascript-reduce-no-initial-value-wrong-cart-total ISO
