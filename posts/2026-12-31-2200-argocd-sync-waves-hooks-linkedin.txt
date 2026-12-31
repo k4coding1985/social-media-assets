@@ -1,0 +1,35 @@
+Your app started before its database.
+
+Argo CD Sync Waves and Hooks: Deploy in the Right Order
+
+Imagine this: one commit adds a Postgres StatefulSet, a schema migration Job and the API Deployment. Argo CD applies them together. The API boots, the tables don't exist yet, and pods crash-loop until the migration catches up.
+
+GitOps gives you the "what". Sync phases and waves give you the "when".
+
+1. Phases: the coarse order
+Argo CD syncs in phases: PreSync, Sync, PostSync. If a PreSync hook fails, the whole sync stops. PostSync hooks run only after the resources are applied and Healthy. A SyncFail hook runs when the sync fails, a good place for cleanup or an alert.
+
+2. Waves: the fine order
+Add the sync-wave annotation with an integer. Everything is wave 0 by default. Lower numbers go first, and negative values are allowed. Argo CD applies one wave, waits until it is in sync and healthy, then moves on. There is a short pause between waves (2 seconds by default, set by ARGOCD_SYNC_WAVE_DELAY).
+
+3. A practical layout
+- Wave 0: database StatefulSet and Service
+- Wave 1: migration Job as a Sync hook
+- Wave 2: API Deployment
+- PostSync hook: smoke test Job
+
+4. Clean up your hooks
+Use hook-delete-policy: HookSucceeded, HookFailed or BeforeHookCreation. With no policy set, Argo CD assumes BeforeHookCreation. Avoid ttlSecondsAfterFinished on hook Jobs: Argo CD needs to read the Job to know how the phase went.
+
+Mistakes to avoid
+- One unhealthy resource in an early wave blocks every later wave
+- Expecting hooks to run in a selective sync (they don't)
+- Forgetting pruning runs in reverse: higher waves are pruned first
+
+Order is a design decision, not luck.
+
+Where do your database migrations run today: an Argo CD hook or a CI pipeline step?
+
+Follow me for one DevOps fix every day.
+
+#ArgoCD #GitOps #Kubernetes
