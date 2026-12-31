@@ -131,3 +131,4 @@
 2026-12-30 2100 Git Mistakes #31 git-branch-force-delete-unmerged-work-use-safe-delete ISO
 2026-12-31 1300 JS Gotchas #34 javascript-reduce-no-initial-value-wrong-cart-total ISO
 2026-12-31 1800 Backend Basics #35 python-functools-cache-stale-price-use-cache-clear ISO
+2026-12-31 2100 SQL Bugs #21 sql-join-duplicate-rows-sum-inflated-sales-use-exists ISO

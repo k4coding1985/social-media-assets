@@ -1,0 +1,26 @@
+=== INSTAGRAM ===
+Why does a SQL JOIN make SUM return a bigger sales total?
+
+A JOIN creates one row for every matching item, so adding up the order total counts some orders more than once. To total only orders that have items, use SELECT SUM(o.total) FROM orders o WHERE EXISTS (SELECT 1 FROM items i WHERE i.order_id = o.id);
+A: Use EXISTS or B: No JOIN? Comment A or B.
+Send this to a dev who adds up order totals after joining order items.
+Save this for later.
+
+SQL Bugs, part 21
+#SQL #SQLJoin #SQLSum #DatabaseTips #LearnSQL
+Follow @k4coding for part 22 of SQL Bugs
+
+=== FACEBOOK ===
+Why does a SQL JOIN make SUM too large?
+
+In our SQLite demo, two orders worth 500 and 300 produced a report of 1300. The first order had two items, and the join repeated its total for each item.
+
+If you only need orders that have matching items, remove that join and filter with WHERE EXISTS (SELECT 1 FROM items i WHERE i.order_id = o.id). Each order is then counted once, and the corrected report returned 800.
+
+Which would you write when you only need sales totals? A: Use EXISTS or B: No JOIN? Comment A or B.
+Send this to a developer who builds sales reports with SQL joins.
+Save this for later.
+
+SQL Bugs, part 21
+#SQL #SQLJoin #LearnSQL
+Follow K4coding for part 22
