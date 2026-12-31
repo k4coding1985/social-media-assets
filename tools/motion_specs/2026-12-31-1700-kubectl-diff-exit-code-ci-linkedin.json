@@ -1,0 +1,511 @@
+{
+  "slug": "2026-12-31-1700-kubectl-diff-exit-code-ci-linkedin",
+  "watermark": "",
+  "voice": {
+    "name": "en-IN-NeerjaExpressiveNeural",
+    "rate": "+5%",
+    "pitch": "+0Hz"
+  },
+  "captions": {
+    "enabled": true,
+    "keywords": [
+      "kubectl",
+      "diff",
+      "exit",
+      "PR",
+      "changes"
+    ],
+    "keyword_color": "yellow",
+    "max_chars": 30
+  },
+  "cover_at": "why@finds+0.2",
+  "tail": 1.4,
+  "chapters": [
+    {
+      "id": "hook",
+      "text": "DIFF {{FAILED CI}}",
+      "color": "red"
+    },
+    {
+      "id": "bug",
+      "at": "bug:start",
+      "text": "NOTHING {{BROKE}}",
+      "color": "red"
+    },
+    {
+      "id": "why",
+      "at": "why:start",
+      "text": "EXIT {{1 = CHANGES}}",
+      "color": "red"
+    },
+    {
+      "id": "fix",
+      "at": "fix:start",
+      "text": "{{ALLOW}} EXIT 1",
+      "color": "cyan"
+    },
+    {
+      "id": "bait",
+      "at": "bait:start",
+      "text": "PREVIEW OR {{WATCH}}?",
+      "color": "yellow"
+    }
+  ],
+  "voiceover": [
+    {
+      "id": "hook",
+      "text": "Your kubectl diff step found changes, and the pipeline went red."
+    },
+    {
+      "id": "bug",
+      "text": "The diff printed fine. Nothing was broken, but the job still failed."
+    },
+    {
+      "id": "why",
+      "text": "kubectl diff exits zero for no changes, one when it finds differences, and higher for real errors. Under set minus e, changes look like failure."
+    },
+    {
+      "id": "fix",
+      "text": "Allow exit code one, and keep failing on anything higher. Now every PR shows exactly what will change in the cluster."
+    },
+    {
+      "id": "bait",
+      "text": "Do you preview cluster changes on every PR, or apply and watch?"
+    },
+    {
+      "id": "follow",
+      "text": "Follow me for one DevOps fix every day."
+    }
+  ],
+  "elements": [
+    {
+      "id": "sub",
+      "type": "text",
+      "x": 540,
+      "y": 430,
+      "text": "kubectl {{diff}} in CI",
+      "font": "sans",
+      "size": 48,
+      "weight": "ExtraBold",
+      "color": "white",
+      "hl": "red",
+      "upper": true,
+      "start_visible": true
+    },
+    {
+      "id": "pager",
+      "type": "code",
+      "x": 540,
+      "y": 860,
+      "w": 1020,
+      "size": 44,
+      "min_lines": 4,
+      "title": "ci / k8s-preview",
+      "hl": "red",
+      "border": "red",
+      "lines": [
+        "$ kubectl diff -f k8s/",
+        "+  replicas: 4",
+        "{{exit code 1}}",
+        "job: FAILED"
+      ],
+      "start_visible": true
+    },
+    {
+      "id": "xmark",
+      "type": "badge",
+      "kind": "x",
+      "x": 540,
+      "y": 510,
+      "r": 54,
+      "color": "red"
+    },
+    {
+      "id": "bug_txt",
+      "type": "text",
+      "x": 540,
+      "y": 670,
+      "text": "Diff worked. {{Job failed}}",
+      "font": "sans",
+      "size": 48,
+      "weight": "ExtraBold",
+      "color": "white",
+      "hl": "red",
+      "upper": true
+    },
+    {
+      "id": "bug_box",
+      "type": "code",
+      "x": 540,
+      "y": 1030,
+      "w": 1020,
+      "size": 44,
+      "min_lines": 3,
+      "title": "terminal",
+      "hl": "red",
+      "border": "red",
+      "lines": [
+        "-  image: api:1.4",
+        "+  image: api:1.5",
+        "{{exited with code 1}}"
+      ]
+    },
+    {
+      "id": "why_code",
+      "type": "code",
+      "x": 540,
+      "y": 740,
+      "w": 1020,
+      "size": 44,
+      "min_lines": 3,
+      "title": "kubectl diff exit codes",
+      "hl": "red",
+      "border": "red",
+      "lines": [
+        "0  = no differences",
+        "{{1  = differences}}",
+        ">1 = real error"
+      ]
+    },
+    {
+      "id": "why_win",
+      "type": "window",
+      "x": 540,
+      "y": 1130,
+      "w": 980,
+      "h": 200,
+      "title": "set -e",
+      "status": "red",
+      "body": "{{CHANGES = FAILURE}}",
+      "body_size": 44,
+      "hl": "red",
+      "border": "red"
+    },
+    {
+      "id": "fix1",
+      "type": "code",
+      "x": 540,
+      "y": 760,
+      "w": 1020,
+      "size": 44,
+      "min_lines": 4,
+      "title": "ci step",
+      "hl": "cyan",
+      "border": "cyan",
+      "lines": [
+        "$ kubectl diff -f k8s/ \\",
+        "    || [ $? -eq 1 ]",
+        "{{changes: OK}}",
+        "errors: still fail"
+      ]
+    },
+    {
+      "id": "fix2",
+      "type": "window",
+      "x": 540,
+      "y": 1250,
+      "w": 980,
+      "h": 190,
+      "title": "on every PR",
+      "status": "cyan",
+      "body": "{{diff}} shown before apply",
+      "body_size": 44,
+      "hl": "cyan",
+      "border": "cyan"
+    },
+    {
+      "id": "baitq",
+      "type": "text",
+      "x": 540,
+      "y": 560,
+      "text": "HOW DO YOU {{SHIP}}?",
+      "font": "marker",
+      "size": 46,
+      "weight": "ExtraBold",
+      "color": "white",
+      "hl": "yellow",
+      "upper": true
+    },
+    {
+      "id": "yesbox",
+      "type": "window",
+      "x": 320,
+      "y": 880,
+      "w": 420,
+      "h": 200,
+      "title": "",
+      "status": "cyan",
+      "body": "{{EVERY PR}}",
+      "body_size": 44,
+      "hl": "cyan",
+      "border": "cyan"
+    },
+    {
+      "id": "nobox",
+      "type": "window",
+      "x": 760,
+      "y": 880,
+      "w": 420,
+      "h": 200,
+      "title": "",
+      "status": "red",
+      "body": "{{APPLY & WATCH}}",
+      "body_size": 44,
+      "hl": "red",
+      "border": "red"
+    },
+    {
+      "id": "follow",
+      "type": "text",
+      "x": 540,
+      "y": 1110,
+      "text": "Follow me for {{one DevOps fix}} every day",
+      "font": "sans",
+      "size": 44,
+      "weight": "ExtraBold",
+      "color": "white",
+      "hl": "cyan",
+      "upper": false
+    },
+    {
+      "id": "tags",
+      "type": "text",
+      "x": 540,
+      "y": 1240,
+      "text": "#Kubernetes #DevOps #CICD",
+      "font": "sans",
+      "size": 44,
+      "weight": "Bold",
+      "color": "white",
+      "hl": "purple",
+      "upper": false
+    }
+  ],
+  "timeline": [
+    {
+      "at": 0,
+      "do": "type",
+      "target": "pager",
+      "dur": 0.01
+    },
+    {
+      "at": 0.15,
+      "do": "color",
+      "target": [
+        "pager",
+        "pager:hl"
+      ],
+      "color": "red",
+      "dur": 0.25,
+      "sfx": "alert"
+    },
+    {
+      "at": 0.3,
+      "do": "shake",
+      "target": "pager",
+      "dur": 0.45
+    },
+    {
+      "at": "hook@found",
+      "do": "pulse",
+      "target": "sub"
+    },
+    {
+      "at": "hook@pipeline",
+      "do": "shake",
+      "target": "pager",
+      "dur": 0.4
+    },
+    {
+      "at": "bug:start",
+      "do": "hide",
+      "target": [
+        "sub",
+        "pager"
+      ],
+      "dur": 0.2
+    },
+    {
+      "at": "bug:start",
+      "do": "show",
+      "target": [
+        "xmark",
+        "bug_txt"
+      ],
+      "anim": "pop",
+      "dur": 0.4,
+      "sfx": "whoosh",
+      "stagger": 0.08
+    },
+    {
+      "at": "bug@printed",
+      "do": "show",
+      "target": "bug_box",
+      "anim": "slide_up",
+      "dur": 0.4
+    },
+    {
+      "at": "bug@Nothing",
+      "do": "pulse",
+      "target": "bug_txt"
+    },
+    {
+      "at": "bug@job",
+      "do": "shake",
+      "target": "bug_box",
+      "dur": 0.4,
+      "sfx": "alert"
+    },
+    {
+      "at": "why:start",
+      "do": "hide",
+      "target": [
+        "xmark",
+        "bug_txt",
+        "bug_box"
+      ],
+      "dur": 0.25
+    },
+    {
+      "at": "why:start",
+      "do": "show",
+      "target": "why_code",
+      "anim": "pop",
+      "dur": 0.4,
+      "sfx": "whoosh"
+    },
+    {
+      "at": "why@finds",
+      "do": "pulse",
+      "target": "why_code"
+    },
+    {
+      "at": "why@higher",
+      "do": "pulse",
+      "target": "why_code"
+    },
+    {
+      "at": "why@Under",
+      "do": "show",
+      "target": "why_win",
+      "anim": "slide_up",
+      "dur": 0.4,
+      "sfx": "alert"
+    },
+    {
+      "at": "why@look",
+      "do": "shake",
+      "target": "why_win",
+      "dur": 0.4
+    },
+    {
+      "at": "fix:start",
+      "do": "hide",
+      "target": [
+        "why_code",
+        "why_win"
+      ],
+      "dur": 0.25
+    },
+    {
+      "at": "fix:start",
+      "do": "show",
+      "target": "fix1",
+      "anim": "slide_up",
+      "dur": 0.4,
+      "sfx": "ding"
+    },
+    {
+      "at": "fix@keep",
+      "do": "pulse",
+      "target": "fix1"
+    },
+    {
+      "at": "fix@every",
+      "do": "show",
+      "target": "fix2",
+      "anim": "slide_up",
+      "dur": 0.4,
+      "sfx": "ding"
+    },
+    {
+      "at": "fix@cluster",
+      "do": "pulse",
+      "target": "fix2"
+    },
+    {
+      "at": "bait:start",
+      "do": "hide",
+      "target": [
+        "fix1",
+        "fix2"
+      ],
+      "dur": 0.25
+    },
+    {
+      "at": "bait:start",
+      "do": "show",
+      "target": "baitq",
+      "anim": "pop",
+      "dur": 0.4
+    },
+    {
+      "at": "bait@every",
+      "do": "show",
+      "target": "yesbox",
+      "anim": "slide_up",
+      "dur": 0.4
+    },
+    {
+      "at": "bait@apply",
+      "do": "show",
+      "target": "nobox",
+      "anim": "slide_up",
+      "dur": 0.4
+    },
+    {
+      "at": "follow:start",
+      "do": "show",
+      "target": [
+        "follow",
+        "tags"
+      ],
+      "anim": "slide_up",
+      "dur": 0.4,
+      "stagger": 0.1
+    },
+    {
+      "at": "follow@DevOps",
+      "do": "pulse",
+      "target": [
+        "follow",
+        "tags"
+      ]
+    },
+    {
+      "at": "why@zero",
+      "do": "pulse",
+      "target": "why_code"
+    },
+    {
+      "at": "why@differences,",
+      "do": "pulse",
+      "target": "why_code"
+    },
+    {
+      "at": "fix@higher.",
+      "do": "pulse",
+      "target": "fix1"
+    },
+    {
+      "at": "fix@shows",
+      "do": "pulse",
+      "target": "fix2"
+    },
+    {
+      "at": "fix@exactly",
+      "do": "pulse",
+      "target": "fix2"
+    }
+  ]
+}

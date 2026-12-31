@@ -1,0 +1,29 @@
+Diff found changes. CI said failed.
+
+Imagine a PR pipeline with one safe step: preview what will change in the cluster before anyone runs kubectl apply.
+
+kubectl diff -f k8s/
+
+The diff prints fine. Then the job goes red.
+
+Nothing is broken. That's the documented exit code:
+0 = no differences
+1 = differences found
+>1 = kubectl or diff failed
+
+So under set -e, "changes found" looks exactly like an error.
+
+The fix: treat 1 as success and keep failing on real errors.
+
+kubectl diff -f k8s/ || [ $? -eq 1 ]
+
+Why keep the step at all?
+→ It compares your manifests with the live objects, so a manual hotfix on a field you manage shows up before it gets overwritten.
+→ The output is a unified diff of YAML, easy to read in the PR log.
+→ It works with Kustomize too: kubectl diff -k overlays/prod
+
+Do you preview cluster changes on every PR, or apply and watch?
+
+Follow me for one DevOps fix every day.
+
+#Kubernetes #DevOps #CICD
