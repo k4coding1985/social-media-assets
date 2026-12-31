@@ -1,0 +1,24 @@
+avg() of p95 is not p95.
+
+Imagine a latency dashboard: 6 replicas, each exposing its own p95 from a Prometheus Summary. The panel shows avg() over quantile="0.95". It looks calm.
+
+But averages flatten outliers. One slow replica can sit far above the line while the panel barely moves.
+
+The Prometheus docs say it plainly: quantiles from a Summary can't be aggregated, and averaging them gives statistically nonsensical values.
+
+The fix:
+→ Expose a Histogram, not a Summary, when you need a service-wide percentile
+→ Sum the buckets first, then compute the quantile:
+histogram_quantile(0.95, sum by (le) (rate(http_request_duration_seconds_bucket[5m])))
+→ Keep "le" in the sum by. Drop it and the query returns nothing
+→ Put bucket boundaries near your SLO target, because accuracy depends on bucket width
+
+Bonus: with buckets you can switch to p99 or a 10m window later by changing the query, not the app.
+
+Percentiles describe users. Averages describe spreadsheets.
+
+Which do your latency alerts use today: Histograms or Summaries?
+
+Follow me for one DevOps fix every day.
+
+#Prometheus #Observability #SRE
