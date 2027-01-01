@@ -1,0 +1,23 @@
+=== INSTAGRAM ===
+Why did JavaScript change the last digit of a big order ID after JSON.parse?
+
+JavaScript numbers are exact only up to Number.MAX_SAFE_INTEGER (9007199254740991). JSON.parse turned 9007199254740993 into 9007199254740992. Send big IDs as strings in the JSON so they stay exact.
+A: string IDs or B: BigInt? Comment A or B.
+Send this to a dev who stores order IDs as numbers.
+Save this for later.
+
+JS Gotchas, part 35
+#JavaScript #JSON #WebDevelopment #CodingForBeginners
+Follow @k4coding for part 36 of JS Gotchas
+
+=== FACEBOOK ===
+In our Node demo, an order ID of 9007199254740993 came back from JSON.parse as 9007199254740992. The last digit changed and no error was thrown.
+
+The reason: JavaScript numbers can only represent integers exactly up to 9007199254740991 (Number.MAX_SAFE_INTEGER). Sending the ID as a string in the JSON kept it exact: '9007199254740993'.
+
+How would you handle it? A: string IDs or B: BigInt? Comment A or B.
+Share this with a developer who works with big database IDs.
+
+JS Gotchas, part 35. Follow K4coding for part 36.
+
+#JavaScript #WebDevelopment #Programming
