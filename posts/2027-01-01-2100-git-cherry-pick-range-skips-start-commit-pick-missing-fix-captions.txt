@@ -1,0 +1,23 @@
+=== INSTAGRAM ===
+Did your Git cherry-pick range skip a security fix commit?
+
+Git's two-dot range excludes the starting commit. In this demo, fix and ui are tags: git cherry-pick fix..ui copied only ui, leaving login=open. Running git cherry-pick fix applied the missing commit and changed it to login=required.
+A: single commits or B: ranges? Comment A or B.
+Send this to a dev who assumes a Git cherry-pick range includes every commit from start to end.
+Save this for later.
+
+Git Mistakes, part 32
+#Git #GitCherryPick #VersionControl #DevOps #CodingForBeginners
+Follow @k4coding for part 33 of Git Mistakes
+
+=== FACEBOOK ===
+No Git error appeared, yet the login protection was still missing. A cherry-pick range, fix..ui, left out the commit tagged fix and copied only the one tagged ui.
+
+To repair that branch, we ran git cherry-pick fix. The separate command applied the missing security change, switching auth.txt from login=open to login=required.
+
+How do you prefer to move commits? A: single commits or B: ranges? Comment A or B.
+Share this with a teammate who backports fixes with Git.
+
+Git Mistakes, part 32. Follow K4coding for part 33.
+
+#Git #VersionControl #DevOps
