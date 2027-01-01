@@ -1,0 +1,23 @@
+=== INSTAGRAM ===
+Why does a Python function keep items from the last call in its default list?
+
+Python evaluates a default argument only once, when the function is defined, so cart=[] is one list shared by every call that leaves it out. Use cart=None and create a new list inside: if cart is None: cart = [].
+A: default to None or B: require the cart? Comment A or B.
+Send this to a dev who writes def add(item, cart=[]).
+Save this for later.
+
+Backend Basics, part 36
+#Python #PythonTips #PythonProgramming #BackendDevelopment #CodingForBeginners
+Follow @k4coding for part 37 of Backend Basics
+
+=== FACEBOOK ===
+In our Python checkout demo, the first shopper added shoes and the second added a phone, yet the second cart came back as ['shoes', 'phone'].
+
+The cause: a default value like cart=[] is evaluated once, when the function is defined, so every call that leaves out cart shares the same list. Switching to cart=None and creating a fresh list inside the function gave each call its own cart: ['shoes'], then ['phone'].
+
+How do you handle it? A: default to None or B: require the cart? Comment A or B.
+Share this with a developer who writes Python backends.
+
+Backend Basics, part 36. Follow K4coding for part 37.
+
+#Python #BackendDevelopment #Programming

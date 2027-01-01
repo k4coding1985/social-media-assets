@@ -126,9 +126,10 @@
 2026-12-29 1300 JS Gotchas #32 javascript-async-filter-keeps-every-item-await-promise-all ISO | ig48h views=7 watch=1.02s comments=0 shares=0
 2026-12-29 1800 Backend Basics #33 http-301-redirect-post-to-get-lost-payment-use-308 ISO | ig48h views=6 watch=1.81s comments=0 shares=0
 2026-12-29 2100 Git Mistakes #30 git-fetch-leaves-old-code-deploy-down-use-pull-ff-only ISO | ig48h views=25 watch=4.04s comments=0 shares=0
-2026-12-30 1300 Backend Basics #34 python-zip-silently-drops-items-use-strict-true ISO
-2026-12-30 1800 JS Gotchas #33 javascript-json-stringify-map-empty-backup-spread-array ISO
-2026-12-30 2100 Git Mistakes #31 git-branch-force-delete-unmerged-work-use-safe-delete ISO
+2026-12-30 1300 Backend Basics #34 python-zip-silently-drops-items-use-strict-true ISO | ig48h views=8 watch=1.59s comments=0 shares=0
+2026-12-30 1800 JS Gotchas #33 javascript-json-stringify-map-empty-backup-spread-array ISO | ig48h views=4 watch=2.55s comments=0 shares=0
+2026-12-30 2100 Git Mistakes #31 git-branch-force-delete-unmerged-work-use-safe-delete ISO | ig48h views=10 watch=1.36s comments=0 shares=0
 2026-12-31 1300 JS Gotchas #34 javascript-reduce-no-initial-value-wrong-cart-total ISO
 2026-12-31 1800 Backend Basics #35 python-functools-cache-stale-price-use-cache-clear ISO
 2026-12-31 2100 SQL Bugs #21 sql-join-duplicate-rows-sum-inflated-sales-use-exists ISO
+2027-01-01 1300 Backend Basics #36 python-mutable-default-list-leaks-cart-use-none ISO
