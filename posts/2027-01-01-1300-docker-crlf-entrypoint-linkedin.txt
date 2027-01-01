@@ -1,0 +1,28 @@
+Script exists. Docker says it doesn't.
+
+The container exits instantly:
+"no such file or directory"
+...pointing at your entrypoint script.
+
+You open the image. The file is right there.
+
+The usual cause is invisible: Windows CRLF line endings.
+
+The shebang becomes #!/bin/sh plus a hidden \r. The kernel looks for an interpreter called "sh\r", can't find it, and reports the file as missing.
+
+How it sneaks in: someone edits the script on Windows, or Git checks it out with core.autocrlf turning LF into CRLF.
+
+The fix that sticks:
+→ In .gitattributes add: *.sh text eol=lf
+→ Run git add --renormalize . and commit once
+→ Check a script with the file command. It says "with CRLF line terminators"
+→ Safety net in the Dockerfile: sed -i 's/\r$//' on the script before it runs
+
+Why an attribute instead of a team memo about autocrlf?
+It lives in the repo. Every clone gets LF for shell scripts, whatever each laptop is set to. Git's docs say eol=lf prevents conversion to CRLF on checkout.
+
+Which bites your team more often: CRLF endings or a missing executable bit?
+
+Follow me for one DevOps fix every day.
+
+#Docker #Git #DevOps
