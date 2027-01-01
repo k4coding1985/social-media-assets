@@ -1,0 +1,38 @@
+Plan passed. The module was wrong.
+
+Terraform test: Catch Module Bugs Before Apply
+
+Imagine this: someone edits a shared module and flips a default. terraform validate passes. The plan looks fine. Three teams pull the new version, and one of them ships a bucket name that breaks their naming rules.
+
+Syntax checks don't test behavior. Terraform has a built-in test framework for that (Terraform v1.6.0 and later).
+
+1. Where tests live
+Files ending in .tftest.hcl (or .tftest.json). Terraform loads them from the root module directory and from a tests folder by default. Run them with: terraform test
+
+2. run blocks and asserts
+Each test file has one or more run blocks. A run block can set variables and hold assert blocks, each with a condition and an error_message.
+
+3. plan vs apply
+By default a run block uses command = apply. That creates real, short-lived infrastructure and destroys it at the end of the test file. It can cost money. For fast unit-style checks, set command = plan.
+
+4. Mock the provider (v1.7.0 and later)
+mock_provider "aws" {} lets you test module logic without credentials or real resources. Mocked resources get generated values for their computed attributes.
+
+5. Test the failure path too
+expect_failures passes only when the named variable, output, resource or check block fails its custom condition. Use it to prove your validation rules really reject bad input.
+
+6. Wire it into CI
+terraform test -junit-xml=results.xml gives your pipeline a test report. -filter limits the run to specific test files.
+
+Mistakes to avoid
+- Leaving command = apply on every run in PR checks
+- Testing only the happy path
+- Asserting in a plan run on values that are only known after apply
+
+Test the module, not just the syntax.
+
+Does your team test Terraform modules with terraform test today, or with a separate tool like Terratest?
+
+Follow me for one DevOps fix every day.
+
+#Terraform #InfrastructureAsCode #DevOps
