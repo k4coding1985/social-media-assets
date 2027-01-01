@@ -1,0 +1,481 @@
+{
+  "slug": "2027-01-01-1700-hpa-replicas-manifest-reset-linkedin",
+  "watermark": "",
+  "voice": {
+    "name": "en-IN-NeerjaExpressiveNeural",
+    "rate": "+5%",
+    "pitch": "+0Hz"
+  },
+  "captions": {
+    "enabled": true,
+    "keywords": [
+      "HPA",
+      "replicas",
+      "apply",
+      "manifest",
+      "autoscaler"
+    ],
+    "keyword_color": "yellow",
+    "max_chars": 30
+  },
+  "cover_at": "why@remove+0.2",
+  "tail": 1.4,
+  "chapters": [
+    {
+      "id": "hook",
+      "text": "DEPLOY {{RESET HPA}}",
+      "color": "red"
+    },
+    {
+      "id": "bug",
+      "at": "bug:start",
+      "text": "12 PODS TO {{3}}",
+      "color": "red"
+    },
+    {
+      "id": "why",
+      "at": "why:start",
+      "text": "MANIFEST {{WINS}}",
+      "color": "red"
+    },
+    {
+      "id": "fix",
+      "at": "fix:start",
+      "text": "{{DROP}} REPLICAS",
+      "color": "cyan"
+    },
+    {
+      "id": "bait",
+      "at": "bait:start",
+      "text": "WHO {{OWNS}} IT?",
+      "color": "yellow"
+    }
+  ],
+  "voiceover": [
+    {
+      "id": "hook",
+      "text": "Every deploy resets your autoscaler. The HPA scaled to twelve pods, then CI ran kubectl apply."
+    },
+    {
+      "id": "bug",
+      "text": "The manifest still says replicas three. So pods scale down to three, right at peak."
+    },
+    {
+      "id": "why",
+      "text": "The Kubernetes docs say: with an HPA, remove spec replicas from the manifest. Otherwise every apply resets the count."
+    },
+    {
+      "id": "fix",
+      "text": "Let HPA min replicas own the floor. Clear it with edit last applied first, so you don't drop to one pod."
+    },
+    {
+      "id": "bait",
+      "text": "Who owns your replica count, the manifest or the HPA?"
+    },
+    {
+      "id": "follow",
+      "text": "Follow me for one DevOps fix every day."
+    }
+  ],
+  "elements": [
+    {
+      "id": "sub",
+      "type": "text",
+      "x": 540,
+      "y": 430,
+      "text": "HPA vs {{replicas: 3}}",
+      "font": "sans",
+      "size": 48,
+      "weight": "ExtraBold",
+      "color": "white",
+      "hl": "red",
+      "upper": true,
+      "start_visible": true
+    },
+    {
+      "id": "pager",
+      "type": "code",
+      "x": 540,
+      "y": 860,
+      "w": 1020,
+      "size": 44,
+      "min_lines": 4,
+      "title": "prod / api",
+      "hl": "red",
+      "border": "red",
+      "lines": [
+        "$ kubectl get hpa api",
+        "replicas: 12",
+        "$ kubectl apply -f deploy.yaml",
+        "{{replicas: 12 -> 3}}"
+      ],
+      "start_visible": true
+    },
+    {
+      "id": "xmark",
+      "type": "badge",
+      "kind": "x",
+      "x": 540,
+      "y": 510,
+      "r": 54,
+      "color": "red"
+    },
+    {
+      "id": "bug_txt",
+      "type": "text",
+      "x": 540,
+      "y": 670,
+      "text": "Scaled {{down at peak}}",
+      "font": "sans",
+      "size": 48,
+      "weight": "ExtraBold",
+      "color": "white",
+      "hl": "red",
+      "upper": true
+    },
+    {
+      "id": "bug_box",
+      "type": "code",
+      "x": 540,
+      "y": 1030,
+      "w": 1020,
+      "size": 44,
+      "min_lines": 3,
+      "title": "deploy.yaml",
+      "hl": "red",
+      "border": "red",
+      "lines": [
+        "spec:",
+        "  {{replicas: 3}}",
+        "pods: 12 -> 3"
+      ]
+    },
+    {
+      "id": "why_code",
+      "type": "code",
+      "x": 540,
+      "y": 740,
+      "w": 1020,
+      "size": 44,
+      "min_lines": 3,
+      "title": "kubernetes docs",
+      "hl": "red",
+      "border": "red",
+      "lines": [
+        "HPA enabled?",
+        "{{remove spec.replicas}}",
+        "from the manifest"
+      ]
+    },
+    {
+      "id": "why_win",
+      "type": "window",
+      "x": 540,
+      "y": 1130,
+      "w": 980,
+      "h": 200,
+      "title": "every apply",
+      "status": "red",
+      "body": "{{COUNT RESET}}",
+      "body_size": 44,
+      "hl": "red",
+      "border": "red"
+    },
+    {
+      "id": "fix1",
+      "type": "code",
+      "x": 540,
+      "y": 760,
+      "w": 1020,
+      "size": 44,
+      "min_lines": 4,
+      "title": "migrate safely",
+      "hl": "cyan",
+      "border": "cyan",
+      "lines": [
+        "$ kubectl apply \\",
+        "  edit-last-applied deploy/api",
+        "{{# delete spec.replicas}}",
+        "then remove it from git"
+      ]
+    },
+    {
+      "id": "fix2",
+      "type": "window",
+      "x": 540,
+      "y": 1250,
+      "w": 980,
+      "h": 190,
+      "title": "hpa.yaml",
+      "status": "cyan",
+      "body": "{{minReplicas}} owns the floor",
+      "body_size": 44,
+      "hl": "cyan",
+      "border": "cyan"
+    },
+    {
+      "id": "baitq",
+      "type": "text",
+      "x": 540,
+      "y": 560,
+      "text": "WHO {{OWNS}} REPLICAS?",
+      "font": "marker",
+      "size": 46,
+      "weight": "ExtraBold",
+      "color": "white",
+      "hl": "yellow",
+      "upper": true
+    },
+    {
+      "id": "yesbox",
+      "type": "window",
+      "x": 320,
+      "y": 880,
+      "w": 420,
+      "h": 200,
+      "title": "",
+      "status": "cyan",
+      "body": "{{THE HPA}}",
+      "body_size": 44,
+      "hl": "cyan",
+      "border": "cyan"
+    },
+    {
+      "id": "nobox",
+      "type": "window",
+      "x": 760,
+      "y": 880,
+      "w": 420,
+      "h": 200,
+      "title": "",
+      "status": "red",
+      "body": "{{MANIFEST}}",
+      "body_size": 44,
+      "hl": "red",
+      "border": "red"
+    },
+    {
+      "id": "follow",
+      "type": "text",
+      "x": 540,
+      "y": 1110,
+      "text": "Follow me for {{one DevOps fix}} every day",
+      "font": "sans",
+      "size": 44,
+      "weight": "ExtraBold",
+      "color": "white",
+      "hl": "cyan",
+      "upper": false
+    },
+    {
+      "id": "tags",
+      "type": "text",
+      "x": 540,
+      "y": 1240,
+      "text": "#Kubernetes #DevOps #SRE",
+      "font": "sans",
+      "size": 44,
+      "weight": "Bold",
+      "color": "white",
+      "hl": "purple",
+      "upper": false
+    }
+  ],
+  "timeline": [
+    {
+      "at": 0,
+      "do": "type",
+      "target": "pager",
+      "dur": 0.01
+    },
+    {
+      "at": 0.15,
+      "do": "color",
+      "target": [
+        "pager",
+        "pager:hl"
+      ],
+      "color": "red",
+      "dur": 0.25,
+      "sfx": "alert"
+    },
+    {
+      "at": 0.3,
+      "do": "shake",
+      "target": "pager",
+      "dur": 0.45
+    },
+    {
+      "at": "hook@scaled",
+      "do": "pulse",
+      "target": "sub"
+    },
+    {
+      "at": "hook@apply.",
+      "do": "shake",
+      "target": "pager",
+      "dur": 0.4
+    },
+    {
+      "at": "bug:start",
+      "do": "hide",
+      "target": [
+        "sub",
+        "pager"
+      ],
+      "dur": 0.2
+    },
+    {
+      "at": "bug:start",
+      "do": "show",
+      "target": [
+        "xmark",
+        "bug_txt"
+      ],
+      "anim": "pop",
+      "dur": 0.4,
+      "sfx": "whoosh",
+      "stagger": 0.08
+    },
+    {
+      "at": "bug@manifest",
+      "do": "show",
+      "target": "bug_box",
+      "anim": "slide_up",
+      "dur": 0.4
+    },
+    {
+      "at": "bug@scale",
+      "do": "shake",
+      "target": "bug_box",
+      "dur": 0.4,
+      "sfx": "alert"
+    },
+    {
+      "at": "bug@peak",
+      "do": "pulse",
+      "target": "bug_txt"
+    },
+    {
+      "at": "why:start",
+      "do": "hide",
+      "target": [
+        "xmark",
+        "bug_txt",
+        "bug_box"
+      ],
+      "dur": 0.25
+    },
+    {
+      "at": "why:start",
+      "do": "show",
+      "target": "why_code",
+      "anim": "pop",
+      "dur": 0.4,
+      "sfx": "whoosh"
+    },
+    {
+      "at": "why@remove",
+      "do": "pulse",
+      "target": "why_code"
+    },
+    {
+      "at": "why@Otherwise",
+      "do": "show",
+      "target": "why_win",
+      "anim": "slide_up",
+      "dur": 0.4,
+      "sfx": "alert"
+    },
+    {
+      "at": "why@count.",
+      "do": "shake",
+      "target": "why_win",
+      "dur": 0.4
+    },
+    {
+      "at": "fix:start",
+      "do": "hide",
+      "target": [
+        "why_code",
+        "why_win"
+      ],
+      "dur": 0.25
+    },
+    {
+      "at": "fix:start",
+      "do": "show",
+      "target": "fix2",
+      "anim": "slide_up",
+      "dur": 0.4,
+      "sfx": "ding"
+    },
+    {
+      "at": "fix@floor.",
+      "do": "pulse",
+      "target": "fix2"
+    },
+    {
+      "at": "fix@Clear",
+      "do": "show",
+      "target": "fix1",
+      "anim": "slide_up",
+      "dur": 0.4,
+      "sfx": "ding"
+    },
+    {
+      "at": "fix@drop",
+      "do": "pulse",
+      "target": "fix1"
+    },
+    {
+      "at": "bait:start",
+      "do": "hide",
+      "target": [
+        "fix1",
+        "fix2"
+      ],
+      "dur": 0.25
+    },
+    {
+      "at": "bait:start",
+      "do": "show",
+      "target": "baitq",
+      "anim": "pop",
+      "dur": 0.4
+    },
+    {
+      "at": "bait@manifest",
+      "do": "show",
+      "target": "nobox",
+      "anim": "slide_up",
+      "dur": 0.4
+    },
+    {
+      "at": "bait@HPA?",
+      "do": "show",
+      "target": "yesbox",
+      "anim": "slide_up",
+      "dur": 0.4
+    },
+    {
+      "at": "follow:start",
+      "do": "show",
+      "target": [
+        "follow",
+        "tags"
+      ],
+      "anim": "slide_up",
+      "dur": 0.4,
+      "stagger": 0.1
+    },
+    {
+      "at": "follow@DevOps",
+      "do": "pulse",
+      "target": [
+        "follow",
+        "tags"
+      ]
+    }
+  ]
+}

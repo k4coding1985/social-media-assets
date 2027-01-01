@@ -1,0 +1,22 @@
+Every deploy resets your autoscaler.
+
+Imagine this: the HPA has scaled your API to 12 pods during peak traffic.
+
+Then CI runs kubectl apply -f deploy.yaml.
+
+The manifest still says replicas: 3.
+
+Kubernetes does exactly what you asked. The Deployment drops to 3 pods, right when load is highest. The HPA scales back up a little later. Then the next deploy does it again.
+
+The Kubernetes docs call this out: when an HPA is enabled, remove spec.replicas from the Deployment manifest. Otherwise every apply of that object sets the pod count back to the manifest value, which can cause thrashing.
+
+How to fix it:
+→ Delete replicas from the manifest. Let minReplicas in the HPA own the floor.
+→ Migrate carefully. With client-side apply, just dropping the field can fall back to the default of 1 pod. First run kubectl apply edit-last-applied deployment/<name>, remove spec.replicas there, then remove it from Git.
+→ Using Helm? Render replicas only when autoscaling is disabled. The default chart from helm create already does this.
+
+Who owns the replica count in your clusters: the manifest or the HPA?
+
+Follow me for one DevOps fix every day.
+
+#Kubernetes #DevOps #SRE
