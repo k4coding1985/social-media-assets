@@ -1,0 +1,23 @@
+Retries turned a blip into an outage.
+
+Imagine this: your database slows down for 30 seconds under load.
+
+Every service in front of it is configured the "safe" way: retry 3 times on failure.
+
+Here's the math from AWS's Builders' Library article on timeouts and retries: a five-deep stack of service calls, three retries at each layer. If every layer retries on its own, the load on the database can grow 243x.
+
+The database was struggling. Now it can't recover.
+
+What helps:
+→ Retry at one layer of the stack, not at all of them.
+→ Use exponential backoff with jitter, so clients don't all retry at the same moment.
+→ Cap retries locally. AWS describes a token bucket for this and added it to its SDK back in 2016.
+→ Only retry calls that are idempotent. A timeout doesn't mean the side effect didn't happen.
+
+Retries are selfish: each one spends more of the server's time to raise your own chance of success. Fine for rare blips. Dangerous during overload.
+
+Where do your retries live today: one layer, or every layer?
+
+Follow me for one DevOps fix every day.
+
+#SRE #DevOps #Microservices

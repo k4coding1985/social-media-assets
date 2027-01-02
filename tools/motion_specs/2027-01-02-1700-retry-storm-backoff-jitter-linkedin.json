@@ -1,0 +1,471 @@
+{
+  "slug": "2027-01-02-1700-retry-storm-backoff-jitter-linkedin",
+  "watermark": "",
+  "voice": {
+    "name": "en-IN-NeerjaExpressiveNeural",
+    "rate": "+5%",
+    "pitch": "+0Hz"
+  },
+  "captions": {
+    "enabled": true,
+    "keywords": [
+      "retries",
+      "retry",
+      "jitter",
+      "backoff",
+      "layer",
+      "overload"
+    ],
+    "keyword_color": "yellow",
+    "max_chars": 30
+  },
+  "cover_at": "bug@forty+0.3",
+  "tail": 1.4,
+  "chapters": [
+    {
+      "id": "hook",
+      "text": "BLIP {{TO OUTAGE}}",
+      "color": "red"
+    },
+    {
+      "id": "bug",
+      "at": "bug:start",
+      "text": "{{243x}} DB LOAD",
+      "color": "red"
+    },
+    {
+      "id": "why",
+      "at": "why:start",
+      "text": "RETRIES ARE {{SELFISH}}",
+      "color": "red"
+    },
+    {
+      "id": "fix",
+      "at": "fix:start",
+      "text": "{{ONE}} LAYER + JITTER",
+      "color": "cyan"
+    },
+    {
+      "id": "bait",
+      "at": "bait:start",
+      "text": "ONE LAYER {{OR ALL}}?",
+      "color": "yellow"
+    }
+  ],
+  "voiceover": [
+    {
+      "id": "hook",
+      "text": "Retries turned a blip into an outage. The database slowed, and every service retried three times."
+    },
+    {
+      "id": "bug",
+      "text": "Five layers, three retries each. AWS shows the math: database load can grow two hundred forty three times."
+    },
+    {
+      "id": "why",
+      "text": "Retries are selfish. During overload, every retry makes it worse."
+    },
+    {
+      "id": "fix",
+      "text": "Retry at one layer. Use exponential backoff with jitter, cap retries with a token bucket, and retry only idempotent calls."
+    },
+    {
+      "id": "bait",
+      "text": "Where do your retries live: one layer, or every layer?"
+    },
+    {
+      "id": "follow",
+      "text": "Follow me for one DevOps fix every day."
+    }
+  ],
+  "elements": [
+    {
+      "id": "sub",
+      "type": "text",
+      "x": 540,
+      "y": 430,
+      "text": "retry x3 at {{every layer}}",
+      "font": "sans",
+      "size": 48,
+      "weight": "ExtraBold",
+      "color": "white",
+      "hl": "red",
+      "upper": true,
+      "start_visible": true
+    },
+    {
+      "id": "pager",
+      "type": "code",
+      "x": 540,
+      "y": 860,
+      "w": 1020,
+      "size": 44,
+      "min_lines": 4,
+      "title": "prod / checkout",
+      "hl": "red",
+      "border": "red",
+      "lines": [
+        "$ tail -f api.log",
+        "db timeout -> retry 1/3",
+        "db timeout -> retry 2/3",
+        "{{db timeout -> retry 3/3}}"
+      ],
+      "start_visible": true
+    },
+    {
+      "id": "xmark",
+      "type": "badge",
+      "kind": "x",
+      "x": 540,
+      "y": 510,
+      "r": 54,
+      "color": "red"
+    },
+    {
+      "id": "bug_txt",
+      "type": "text",
+      "x": 540,
+      "y": 670,
+      "text": "{{3 x 3 x 3 x 3 x 3}}",
+      "font": "sans",
+      "size": 56,
+      "weight": "ExtraBold",
+      "color": "white",
+      "hl": "red",
+      "upper": true
+    },
+    {
+      "id": "bug_box",
+      "type": "code",
+      "x": 540,
+      "y": 1030,
+      "w": 1020,
+      "size": 44,
+      "min_lines": 3,
+      "title": "5-deep call stack",
+      "hl": "red",
+      "border": "red",
+      "lines": [
+        "api > svc > svc > svc > db",
+        "3 retries per layer",
+        "{{db load: 243x}}"
+      ]
+    },
+    {
+      "id": "why_code",
+      "type": "code",
+      "x": 540,
+      "y": 740,
+      "w": 1020,
+      "size": 44,
+      "min_lines": 3,
+      "title": "aws builders' library",
+      "hl": "red",
+      "border": "red",
+      "lines": [
+        "retries are \"selfish\"",
+        "{{overload + retries}}",
+        "= more overload"
+      ]
+    },
+    {
+      "id": "why_win",
+      "type": "window",
+      "x": 540,
+      "y": 1130,
+      "w": 980,
+      "h": 200,
+      "title": "database",
+      "status": "red",
+      "body": "{{NO RECOVERY}}",
+      "body_size": 44,
+      "hl": "red",
+      "border": "red"
+    },
+    {
+      "id": "fix1",
+      "type": "code",
+      "x": 540,
+      "y": 760,
+      "w": 1020,
+      "size": 44,
+      "min_lines": 4,
+      "title": "retry rules",
+      "hl": "cyan",
+      "border": "cyan",
+      "lines": [
+        "retry at: one layer",
+        "backoff: exponential",
+        "{{+ jitter}}",
+        "cap: token bucket"
+      ]
+    },
+    {
+      "id": "fix2",
+      "type": "window",
+      "x": 540,
+      "y": 1250,
+      "w": 980,
+      "h": 190,
+      "title": "safe to retry?",
+      "status": "cyan",
+      "body": "{{idempotent}} calls only",
+      "body_size": 44,
+      "hl": "cyan",
+      "border": "cyan"
+    },
+    {
+      "id": "baitq",
+      "type": "text",
+      "x": 540,
+      "y": 560,
+      "text": "WHERE DO {{RETRIES}} LIVE?",
+      "font": "marker",
+      "size": 46,
+      "weight": "ExtraBold",
+      "color": "white",
+      "hl": "yellow",
+      "upper": true
+    },
+    {
+      "id": "yesbox",
+      "type": "window",
+      "x": 320,
+      "y": 880,
+      "w": 420,
+      "h": 200,
+      "title": "",
+      "status": "cyan",
+      "body": "{{ONE LAYER}}",
+      "body_size": 44,
+      "hl": "cyan",
+      "border": "cyan"
+    },
+    {
+      "id": "nobox",
+      "type": "window",
+      "x": 760,
+      "y": 880,
+      "w": 420,
+      "h": 200,
+      "title": "",
+      "status": "red",
+      "body": "{{EVERY LAYER}}",
+      "body_size": 44,
+      "hl": "red",
+      "border": "red"
+    },
+    {
+      "id": "follow",
+      "type": "text",
+      "x": 540,
+      "y": 1110,
+      "text": "Follow me for {{one DevOps fix}} every day",
+      "font": "sans",
+      "size": 44,
+      "weight": "ExtraBold",
+      "color": "white",
+      "hl": "cyan",
+      "upper": false
+    },
+    {
+      "id": "tags",
+      "type": "text",
+      "x": 540,
+      "y": 1240,
+      "text": "#SRE #DevOps #Microservices",
+      "font": "sans",
+      "size": 44,
+      "weight": "Bold",
+      "color": "white",
+      "hl": "purple",
+      "upper": false
+    }
+  ],
+  "timeline": [
+    {
+      "at": 0,
+      "do": "type",
+      "target": "pager",
+      "dur": 0.01
+    },
+    {
+      "at": 0.15,
+      "do": "color",
+      "target": [
+        "pager",
+        "pager:hl"
+      ],
+      "color": "red",
+      "dur": 0.25,
+      "sfx": "alert"
+    },
+    {
+      "at": 0.3,
+      "do": "shake",
+      "target": "pager",
+      "dur": 0.45
+    },
+    {
+      "at": "hook@slowed",
+      "do": "pulse",
+      "target": "sub"
+    },
+    {
+      "at": "hook@retried",
+      "do": "shake",
+      "target": "pager",
+      "dur": 0.4
+    },
+    {
+      "at": "bug:start",
+      "do": "hide",
+      "target": [
+        "sub",
+        "pager"
+      ],
+      "dur": 0.2
+    },
+    {
+      "at": "bug:start",
+      "do": "show",
+      "target": [
+        "xmark",
+        "bug_txt"
+      ],
+      "anim": "pop",
+      "dur": 0.4,
+      "sfx": "whoosh",
+      "stagger": 0.08
+    },
+    {
+      "at": "bug@AWS",
+      "do": "show",
+      "target": "bug_box",
+      "anim": "slide_up",
+      "dur": 0.4
+    },
+    {
+      "at": "bug@forty",
+      "do": "shake",
+      "target": "bug_box",
+      "dur": 0.4,
+      "sfx": "alert"
+    },
+    {
+      "at": "bug@grow",
+      "do": "pulse",
+      "target": "bug_txt"
+    },
+    {
+      "at": "why:start",
+      "do": "hide",
+      "target": [
+        "xmark",
+        "bug_txt",
+        "bug_box"
+      ],
+      "dur": 0.25
+    },
+    {
+      "at": "why:start",
+      "do": "show",
+      "target": "why_code",
+      "anim": "pop",
+      "dur": 0.4,
+      "sfx": "whoosh"
+    },
+    {
+      "at": "why@overload,",
+      "do": "pulse",
+      "target": "why_code"
+    },
+    {
+      "at": "why@worse.",
+      "do": "show",
+      "target": "why_win",
+      "anim": "slide_up",
+      "dur": 0.4,
+      "sfx": "alert"
+    },
+    {
+      "at": "fix:start",
+      "do": "hide",
+      "target": [
+        "why_code",
+        "why_win"
+      ],
+      "dur": 0.25
+    },
+    {
+      "at": "fix:start",
+      "do": "show",
+      "target": "fix1",
+      "anim": "slide_up",
+      "dur": 0.4,
+      "sfx": "ding"
+    },
+    {
+      "at": "fix@jitter,",
+      "do": "pulse",
+      "target": "fix1"
+    },
+    {
+      "at": "fix@idempotent",
+      "do": "show",
+      "target": "fix2",
+      "anim": "slide_up",
+      "dur": 0.4,
+      "sfx": "ding"
+    },
+    {
+      "at": "bait:start",
+      "do": "hide",
+      "target": [
+        "fix1",
+        "fix2"
+      ],
+      "dur": 0.25
+    },
+    {
+      "at": "bait:start",
+      "do": "show",
+      "target": "baitq",
+      "anim": "pop",
+      "dur": 0.4
+    },
+    {
+      "at": "bait@one",
+      "do": "show",
+      "target": "yesbox",
+      "anim": "slide_up",
+      "dur": 0.4
+    },
+    {
+      "at": "bait@every",
+      "do": "show",
+      "target": "nobox",
+      "anim": "slide_up",
+      "dur": 0.4
+    },
+    {
+      "at": "follow:start",
+      "do": "show",
+      "target": [
+        "follow",
+        "tags"
+      ],
+      "anim": "slide_up",
+      "dur": 0.4,
+      "stagger": 0.1
+    },
+    {
+      "at": "follow@DevOps",
+      "do": "pulse",
+      "target": [
+        "follow",
+        "tags"
+      ]
+    }
+  ]
+}
