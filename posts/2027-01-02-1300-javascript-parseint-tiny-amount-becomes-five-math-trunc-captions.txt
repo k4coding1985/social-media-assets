@@ -1,0 +1,23 @@
+=== INSTAGRAM ===
+Why does JavaScript parseInt turn 0.0000005 into 5?
+
+parseInt converts a number to a string first, and 0.0000005 becomes "5e-7", so parseInt reads only the 5. To drop decimals from a number, use Math.trunc: Math.trunc(0.0000005) returns 0.
+A: Math.trunc or B: Math.floor? Comment A or B.
+Send this to a dev who uses parseInt to round amounts.
+Save this for later.
+
+JS Gotchas, part 36
+#JavaScript #parseInt #WebDevelopment #CodingForBeginners
+Follow @k4coding for part 37 of JS Gotchas
+
+=== FACEBOOK ===
+In our Node demo, parseInt(0.0000005) returned 5, not 0. No error, just a wrong amount.
+
+The reason: parseInt works on strings. The number 0.0000005 is turned into the string "5e-7", and parseInt stops at the "e", so you get 5. For numbers, Math.trunc(0.0000005) returns 0 as expected.
+
+Which would you use? A: Math.trunc or B: Math.floor? Comment A or B.
+Share this with a developer who uses parseInt on numbers.
+
+JS Gotchas, part 36. Follow K4coding for part 37.
+
+#JavaScript #WebDevelopment #Programming
