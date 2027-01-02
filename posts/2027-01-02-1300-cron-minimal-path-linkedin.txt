@@ -1,0 +1,38 @@
+Works in terminal. Fails in cron.
+
+Imagine: your backup script runs fine when you test it.
+At 2 AM, cron runs it and nothing happens.
+
+No error on screen. No backup in the bucket.
+
+The cause is usually the environment, not the script.
+
+Cron starts your job with a minimal environment:
+→ PATH is often just /usr/bin:/bin
+→ SHELL is /bin/sh, not bash
+→ Your ~/.bashrc and ~/.profile are not loaded
+
+So aws, kubectl or node living in /usr/local/bin or ~/.local/bin is simply "command not found".
+
+What fixes it:
+
+1. Set PATH at the top of the crontab
+PATH=/usr/local/bin:/usr/bin:/bin
+
+2. Use absolute paths for every binary in the script
+
+3. Never throw the output away
+... >> /var/log/backup.log 2>&1
+
+4. Escape % in crontab lines (date +\%F). An unescaped % is treated as a newline.
+
+5. Test it the way cron runs it
+env -i /bin/sh -c '/opt/scripts/run-backup'
+
+For anything important, consider a systemd timer or a Kubernetes CronJob, so failures land in logs and alerts instead of disappearing.
+
+Do you still run cron jobs on servers, or have you moved to systemd timers?
+
+Follow me for one DevOps fix every day.
+
+#Linux #SRE #DevOps
