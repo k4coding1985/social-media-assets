@@ -1,0 +1,23 @@
+=== INSTAGRAM ===
+Did switching Git branches carry your uncommitted changes to main?
+
+Git can keep uncommitted changes when you switch branches, and a later git commit -am can save them on the new branch. Commit or stash your edits before switching. In a fresh copy of this demo, committing the test price on feature before switching kept main at price=100.
+A: commit or B: stash? Comment A or B.
+Send this to a dev who switches Git branches with uncommitted changes.
+Save this for later.
+
+Git Mistakes, part 33
+#Git #GitBranches #GitTips #VersionControl #CodingForBeginners
+Follow @k4coding for part 34 of Git Mistakes
+
+=== FACEBOOK ===
+A test price of zero ended up on the main branch after a simple Git switch. The edit was uncommitted on feature, so it traveled along, and committing on main saved it there.
+
+When we started again and committed that edit on feature before running git switch main, main kept price=100. Commit or stash your unfinished work before changing branches.
+
+What do you use? A: commit or B: stash? Comment A or B.
+Share this with a teammate who jumps between Git branches.
+
+Git Mistakes, part 33. Follow K4coding for part 34.
+
+#Git #GitBranches #VersionControl
