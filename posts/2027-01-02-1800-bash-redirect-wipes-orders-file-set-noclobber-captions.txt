@@ -1,0 +1,23 @@
+=== INSTAGRAM ===
+Why did one > in bash wipe every order in my file?
+
+In bash, > truncates the file before writing, so everything already in it is gone. Run set -o noclobber and bash refuses to overwrite an existing file with >. Use >> when you mean to append.
+A: noclobber or B: >> append? Comment A or B.
+Send this to a dev who writes to files with > in scripts.
+Save this for later.
+
+Backend Basics, part 37
+#Bash #Linux #ShellScripting #DevOps #CodingForBeginners
+Follow @k4coding for part 38 of Backend Basics
+
+=== FACEBOOK ===
+In our bash demo, one echo 'order 3' > orders.txt erased order 1 and order 2. No warning, no error.
+
+The reason: > empties the file first, then writes. Turn on set -o noclobber and bash stops with "cannot overwrite existing file" instead. If you want to add a line, use >> to append.
+
+Which would you use? A: noclobber or B: >> append? Comment A or B.
+Share this with a developer who writes files with > in scripts.
+
+Backend Basics, part 37. Follow K4coding for part 38.
+
+#Bash #Linux #DevOps
