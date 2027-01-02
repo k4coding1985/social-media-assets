@@ -1,0 +1,39 @@
+Port published. App up. curl fails.
+
+docker run -p 8080:5000 my-api
+Logs say "Running". docker ps shows the mapping.
+From the host, curl gets nothing back.
+
+The mapping is fine.
+The bind address is not.
+
+Inside the container, the app is listening on 127.0.0.1.
+That is the container's own loopback.
+
+Published traffic never arrives there. Docker forwards it to the container's network interface, where nothing is listening.
+
+Many dev servers default to localhost on purpose. Flask's "flask run" does, so a debug server isn't exposed to your network.
+Works on your laptop.
+Breaks the moment you containerise it.
+
+The fix is one setting:
+→ flask run --host=0.0.0.0
+→ or your framework's host / bind option set to 0.0.0.0
+
+Quick check inside the container:
+ss -ltn
+If the listen address starts with 127.0.0.1, no port mapping can reach it.
+(Slim image without ss? netstat -ltn does the same job.)
+
+Same trap in Kubernetes.
+Services and kubelet probes connect to the Pod IP, not the container's loopback.
+A loopback-only app fails readiness and never gets traffic, even though it is "running".
+
+Bind to 0.0.0.0 inside the container.
+Control exposure with what you publish, Services and NetworkPolicy, not with the app's bind address.
+
+Where did this bite you first: Docker Compose on your laptop, or a Kubernetes readiness probe?
+
+Follow me for one DevOps fix every day.
+
+#Docker #Kubernetes #DevOps
